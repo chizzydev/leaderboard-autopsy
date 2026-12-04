@@ -1,0 +1,986 @@
+{
+  "schema_version": "leaderboard-autopsy.token-catalog.v1",
+  "audit_id": "latest-audit-2026-12-02",
+  "tokens": [
+    {
+      "pool_address": "D7at5n6rLD9pdzbjUPZvVMyDobYjtze8wm5JR6DPKz9i",
+      "base_token_address": "DY2LwJHzCTv4NWgzsJ64g6waHGNHdDsDeQY9vTL1gmBk",
+      "base_token_symbol": "Jellykit",
+      "base_token_name": "Jellykit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "FYgiPufmMcV8KHaYFJiAun8WgQX2SPWLGgzmCJcgAkE5",
+      "base_token_address": "A7QYawG61m65CDw9LA46Cakb5rfKwssPFcLCxaEaYto",
+      "base_token_symbol": "DCTY",
+      "base_token_name": "DacityCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4NNtnfXBb5tYZxuYfwfuGRDUnCa5zV8a7esvCUbgFmwu",
+      "base_token_address": "GrrNsLqQiUzH2J7JYCDEoojLHvv4CMwSFKmgYhd9rroQ",
+      "base_token_symbol": "Moohan",
+      "base_token_name": "Moo Han",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "FvhAp2eFKiNC4yfrpNNHCnifUWU7w65JjKScWnhLnmnU",
+      "base_token_address": "7P5rSvToy2mtokbsJ97Ud6Q3VpJawjwjjhDLyD6SpWWW",
+      "base_token_symbol": "TIT",
+      "base_token_name": "Titcoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BMNRYvdX2gHew4ajYHBpaS8vM5LYtUZQHYy6ezzbNrTS",
+      "base_token_address": "3LH5uf1RyE7SFQhxpviwPqEYQLscMWDipTF3cGbwr7aQ",
+      "base_token_symbol": "BLACKOUT",
+      "base_token_name": "Blackout",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "FntcaJzESj2USwhu3R4cizd733sp2TsZjQx2yqGp1TVF",
+      "base_token_address": "5Ltn63xVvbQS3jNuj2fEanyTCyiqaSjwmgcSuL1hoHXr",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BVTfV6hh9BtuFdWoUZkQ3skc8nsq797G2KGtpBsrUsCm",
+      "base_token_address": "EFp6eejxuZ2iuYHMXcAjYkmvAgz25QHs3sFHEbn6yuY",
+      "base_token_symbol": "GREMLIN",
+      "base_token_name": "Gremlin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Au2y46cm974iwV5mDp6UVN3oHogvAJpKExSCyENVkBfX",
+      "base_token_address": "xpr2zRHLrjGAXanyv8KKy8EUogqFiRUooZLw8DWUXwM",
+      "base_token_symbol": "미피",
+      "base_token_name": "Miffy",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "gNQGSMJ1FyX4nRgBBpKUbL2SqgYK4L6oE2GHBZ7fjNf",
+      "base_token_address": "Ds8MtCc1Jt4zfXix9B2TteoCjSjptutfQwiPiFLzwPtP",
+      "base_token_symbol": "MOUSE",
+      "base_token_name": "Mouse Brain",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GNbQYBHyzV1vqdtt2ZjMnSSUpymd3jEA1QA6sXHgf3xm",
+      "base_token_address": "31fbBufLsfgyJUDFmcMMXApue1h5cogqC4qaTDBYR4v6",
+      "base_token_symbol": "CLAUDIA",
+      "base_token_name": "Claudia",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "435e9TcH1fF76ZGAXvH5PVMXmLFEE3jJsqocPDaihPmg",
+      "base_token_address": "Huvw9j4K6Mr6hR7jenhBA3Br377aW7inWWzeMv2zJu1X",
+      "base_token_symbol": "JOB",
+      "base_token_name": "DogWifJob",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GjYQ6upaeXKpQdZXgNqB7iugsGNkVyGmEvwmYBKtZr4j",
+      "base_token_address": "Gm9iqzYdCyJqbaneTpiC9VDbtjVwyWUAjq5yoH36rSFn",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BW6bfnytPCRTY5z77AaPE2Jt2iShRb8WQPq5Chx4AiyZ",
+      "base_token_address": "7Tx5qb6atLQManB23FP4jKRVngAzfNtM8wUcZtmgSEco",
+      "base_token_symbol": "ARS",
+      "base_token_name": "Academic Research Skill",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "8UHDWUKugrKQcvXMqzotvJqgjZ5LEvT9ixmLFt1APZr4",
+      "base_token_address": "7zBAJ8AieLVWMQrVPUZ8TidcthXC4imG4rXJJGMURfE8",
+      "base_token_symbol": "CNP",
+      "base_token_name": "Collect &amp; Praise",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7EoMoFALzxZHyGKSGo3M5uYsXiitZV8ryka6arGzo4MU",
+      "base_token_address": "53ozimXJy2KiSbgeoVRcF4P2BADRK2Kn8Eg9MnhJGACv",
+      "base_token_symbol": "ANSEM",
+      "base_token_name": "The Black Bull",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3Se1oULJDb59B9xna6jqc8zhBoZJkR1M3TsXvFZFEQr9",
+      "base_token_address": "Z47dPAkV6UBm4seqG4kNkvNoEDNTmjxZiWR53ArATCH",
+      "base_token_symbol": "BLACKOUT",
+      "base_token_name": "Blackout",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7axu8sTRMgeA8VJ7qSP3REDikBNNvPyoWTVLhpnxbSxA",
+      "base_token_address": "FsxSxnsSmroPjZS99B99v3EPLTaCjqU3a8kn4sJ6SakR",
+      "base_token_symbol": "2027",
+      "base_token_name": "2027",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2LJtz2huhnn6vtwFmXu13KezUkE4HLZobHUQEKy9EQnX",
+      "base_token_address": "ApeoDk16kxP9zZR67VUKMAVJSHqSxZ5FoXatAJ7kXZtk",
+      "base_token_symbol": "Appix0",
+      "base_token_name": "Appix0",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BXw9TMiKooQmm9LbaKVYNZD2SE5f1NLJ53XSwZ8iwAys",
+      "base_token_address": "6ZduFDxmN31WpMebnMdXKFujhBHRAojKJSJACUWQbtK8",
+      "base_token_symbol": "PUMPV1",
+      "base_token_name": "Pumpv1",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4UJU1stdJyee6umVkeWhb9tdndRs9kddvo2LdFvtPPrL",
+      "base_token_address": "FKr4r5tHATZEHq79VPdvMb66kYewQWaqiWTGiG324eqU",
+      "base_token_symbol": "AGI",
+      "base_token_name": "artificial gooner intelligence",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3FykCxAeyvagbMEDomQi5JEMa68XtE5V9FasiYugBaHp",
+      "base_token_address": "38atEJErnafVPYe5yY7Um82QQwDFgErxFvUGm2zQrbbu",
+      "base_token_symbol": "BYEBUFF",
+      "base_token_name": "Buffett's Last Exit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7T22BdbfTUj4JBY1SDxtqCyPswY1ANi9QrPnKWuu63vn",
+      "base_token_address": "FKAoZkz53taD68BoTiKKNjcic2Ws9MnK6WGPtpNhTiuG",
+      "base_token_symbol": "Bonded",
+      "base_token_name": "Bonded Launches",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "6U9LHUN9cH1XMrioTtSg5KaLYCyqKEPuT827D28v86Hv",
+      "base_token_address": "CXARPTWojZyz7mNht2PC1ufW9gFW65k6HKuFSx7zmZQc",
+      "base_token_symbol": "CLAUDIA",
+      "base_token_name": "Claudia",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Nr9HdGQfv2zfPbVqqKHS3a3SNZ8XTt5ZFZWw1uJTpee",
+      "base_token_address": "DtpdMvK6YcYgpHFkjvh6F8mKFmEy5GLnXb8X9k6Y4YRR",
+      "base_token_symbol": "SPLPerp",
+      "base_token_name": "SPL Perp",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4e8suMEx4nPQc3xTXjqBMqguEHeQrsjHj7V37L5ZBh19",
+      "base_token_address": "4FeiLvq4p73aSmK4WHvwTtuCbQP7C5Pfxn3QmgP87S7n",
+      "base_token_symbol": "MoonMan",
+      "base_token_name": "MoonMan",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "C7C6HdXB7yrcHx1XDr1gjtXFKh1SvCwDhveSyz2BYmCF",
+      "base_token_address": "3j54oWugKj2jGYbiAD93bQBStvU8QiSSkirXwVhLJ666",
+      "base_token_symbol": "ANSEM",
+      "base_token_name": "The Black Bull",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "23SbrEssi6hYjpxnfVLbA5gGmkfV8ikdpoc8v5ujAK63",
+      "base_token_address": "3g3ggBTQ9hfsKUHTmmcir5yJ95FdGyWoY5ZomQhfZmmv",
+      "base_token_symbol": "BYEBUFF",
+      "base_token_name": "Buffett's Last Exit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "JDxxDm5v6okPYPXpuwP6PzZ36656Uv2RcKGxv91JzQ1M",
+      "base_token_address": "ByevmbzZawmp76gSyj6tb3wRKsooTMQm8MnECqq7uqCN",
+      "base_token_symbol": "Bono",
+      "base_token_name": "Bonocoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "HB5CrkteCYry4GjMZqTXdJ9E9wErQKoBWVYoxvvhQyRr",
+      "base_token_address": "vMDVkb2DRfGhQHgH2GJXgVcbSbdBaWShNMJrpsShNG7",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2K7HmahAf66ryB4eLCCV8mBmotuG97SqMcmvFP5ciKYr",
+      "base_token_address": "72WhUfH939QMAu4H5iK8TdLYAgjRNVL8CK62Fb9w1rB5",
+      "base_token_symbol": "JEW",
+      "base_token_name": "The Jew",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "B9haw3sAd9mvu48B6gPHFYwDWQZjqD1ece2kwiJJS9L8",
+      "base_token_address": "DrGiCC3hE2X4uGDKSCqkAU57WEVoJpQum747bfgtdxom",
+      "base_token_symbol": "WCOIN",
+      "base_token_name": "My Warren",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7ZEocfXM5E5KPnLSjYprtXCUhUZGu7kPgCHwdSVtQLtV",
+      "base_token_address": "6exEVsyRWAqSvy6pF3nRCsKJHf1xfmjPCEEAHh7dkFrq",
+      "base_token_symbol": "CAN",
+      "base_token_name": "This Can Run",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "A79mkUDETwU25pMAM7LMNzXEpuDX6LCn8S8yTwvxME9s",
+      "base_token_address": "4gJ2efCJuNUCBvadzzW6LxRCeXrDn6uuWNdaGNf2CLYw",
+      "base_token_symbol": "B2H",
+      "base_token_name": "BACK 2 HUMANS",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5veTyd5iNHyrK26q5Pkf1vUu6mfgqBSsaSCutDEkx3xK",
+      "base_token_address": "HF1Ukx6arUj4SPBkz8AsDRBRKSe8RPBxbhAgEmWejkFw",
+      "base_token_symbol": "XORA",
+      "base_token_name": "Xora Agent",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "d72gJnv2VH1UzBmKKnKBSLVxRToeovfYrEidwAbeeoU",
+      "base_token_address": "14EnZWrhC7EXZeEwiFTqJN6tGz6fV1wkSBLpM4sgDV7U",
+      "base_token_symbol": "FLASET",
+      "base_token_name": "Flaset",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "AuTiqfyw2ck1GbHCej7jEo3Si8fW8HV2RrDvq5CSUQ7W",
+      "base_token_address": "7SvLb8mV92H3r9xvRh24XiS3ruJbVVXjAd9Sh1wxdoor",
+      "base_token_symbol": "DOORCAT",
+      "base_token_name": "Door Cat",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "6YpQXPEwsPFYHyLKrMH3TQVYBjKV4jiGJcvtnuHFe6DF",
+      "base_token_address": "9ba9JyKDzUPAWywUkgcM1vfHmB7A8iYagTrrzpTTJQHS",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "J8xDPhWFu4rGbBuEAAU5fziEz8icmuoUR7XK8ywTE5Sh",
+      "base_token_address": "CndkDtCQHWmP8F2jiiSajevFFKaeQtrEhyaNgdxcGkAg",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BvpYxpjzN7fhVkxsTn4zEhog71B9nnyPWM8Rr28n28er",
+      "base_token_address": "C2S8nbjYVwTk81kS5Xu9mMJU31iavBi4Fs1A73DgG2Pm",
+      "base_token_symbol": "HOOJA",
+      "base_token_name": "Hooja",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "72ZW2aJsGo1hg2NvzaRtZ3fuzua4vE1VohwewL9stBNj",
+      "base_token_address": "HNrEPU29pK7TUPiey8yXwBPeKyynE8k5fSLHRrWKHckz",
+      "base_token_symbol": "DEXDATA",
+      "base_token_name": "DexData.org",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "H2tT7x64MAQYZoiRTJYNArt14UQnuU2LiRCDRgbYsKCP",
+      "base_token_address": "9fRaaWD9JwStKqzZ8GoxcerXjuiRex3ZcWFMcUXh5fkT",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "FsqPEMXjgmpzSCK4eYTdDuiuGYK7kYztCGVdAjtdYs58",
+      "base_token_address": "9XEqtRY5xz9BFxSbSFvPt1FvamTdb5819nboGjdWx44d",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2vutCpxanZEWKdHgaiWaBhCCs8u6xFq7gghX1x5odgKj",
+      "base_token_address": "9hiEQ7j8szNtzWkXdzrnUKLU6rkBtqqiNSrT7t5Jz6Nm",
+      "base_token_symbol": "INFINITE",
+      "base_token_name": "FORTNITE INFINITE",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "35Ppy7pPt9BC6iAWp2RQnDZq2akwTjKe3WDDe6a34fi2",
+      "base_token_address": "5aurBwEfdH5ky8jB8kg12SxMwpaoWHvjCZ4iCc7wRJ4S",
+      "base_token_symbol": "FLOCK",
+      "base_token_name": "FLOCK",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BG7ASHFg5sV1McgPBgk4ekfyTBvzVYFmgEUPoBwmhAqA",
+      "base_token_address": "49ntCYsojzgyt25kx3bZEbgT7mm712JJUviEQBGi4Lb6",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GtHiateuQ5RpD3o6oLvPJ1a6pPhMLjygLt5Wg6rpdrs7",
+      "base_token_address": "662FLYc7dPUoT33BND9tAhT3iTUimmjAjUgwJNz44FRT",
+      "base_token_symbol": "PRESS",
+      "base_token_name": "Presspad",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "C1obphmZG8Quu5B2VZK8R7c8jPAaBtYiyXBApVc9By7B",
+      "base_token_address": "AcEGP8qWx5TfWcW89YXSTcqKyPA8AtBBRHN9inznPiV6",
+      "base_token_symbol": "BUFFETTCOIN",
+      "base_token_name": "BUFFETTCOIN",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "8WqbvcgumbFQ3zMitx96xDFKDuH5v5LruJWyQ5JnyB1W",
+      "base_token_address": "6Qc9RpJqUUYTgCRPQnThay64vDCXJYHMCw5JF9Z2edaE",
+      "base_token_symbol": "CYBERCAB",
+      "base_token_name": "Cybercab Miami",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7ZoNfzuFDHckp2uEV2von3kNz5ZmcZhAaVL8GoC1FSEc",
+      "base_token_address": "2RWgfRgyHqwe5fo3XXuBjAbPGB1SAJriMZ8v8AWiHoiZ",
+      "base_token_symbol": "JEW",
+      "base_token_name": "The Jew",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Hgm8xf15qFJkoLhhpRjA35xEF2d29fwCNwhwuXHdCaJm",
+      "base_token_address": "4GAfWUBUD9V5At8bBA7W5tfrjE8FJBSeL8BmWN92AYmx",
+      "base_token_symbol": "MOMENTUM",
+      "base_token_name": "Momentum",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "CJXkKDx4mKezUvqSNgseXjbvgsLKJgPaMz7nnibUXPtY",
+      "base_token_address": "3bTju4tNdTB7KmetsjAksezNiondp5iJGLBE18mQSnan",
+      "base_token_symbol": "berd",
+      "base_token_name": "berd",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5Y3pXdsRNYiN2wh54XhoJ9hKX3sNMUnsSVyvzKpfQCZr",
+      "base_token_address": "B3stUYfdJKEPKPyFKLEb4fGTXsBtUmBX1Zsgciktxcvc",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4JPs34vG6c2VF814ekYCtc4TUSUypAVnQyswRQxQFqcB",
+      "base_token_address": "GUrrbJN3Wuk6wcAhiVdGvLaaxNCMyJHUahxqnvEiTcvZ",
+      "base_token_symbol": "DELULU",
+      "base_token_name": "Delulu",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "AgPsBfzpaYAfnd5xQaAPKn79tq1vu5yHAMAxf9kDJRTH",
+      "base_token_address": "B9NYFZf7bdtugeESD4u6f7s4rSqHCDxXb8w9VyB2QYPB",
+      "base_token_symbol": "MRUB",
+      "base_token_name": "Microrubels",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5i3RpEwnxMDSEhGbJ5QHZnB1J3ZqF4wPU7tPjwQ64TNE",
+      "base_token_address": "Gbud5pcYcj1vMT6dJc5Hx6KaqezwErkDUQxXpAZaVGkW",
+      "base_token_symbol": "BUTTHOLE",
+      "base_token_name": "BUTTHOLE",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "6YMSwHyevetNLeT7tvqRpM8KrhUCK4hcaJjQd1LhJcP6",
+      "base_token_address": "2HYLTuPbQbHybDAM47S757MmSsMpDVYPwckMwMGU9ms2",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "G9qxF1y2qU2M6qePfnd3NbAZa5D6r7YTTWEaVqVbax7m",
+      "base_token_address": "7XRcy2gAi1yxuU6zFJyvxZGmnMu52kKGqHM7nRcsSoLp",
+      "base_token_symbol": "BLACKOUT",
+      "base_token_name": "Blackout",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7jHgGBEwUNcdVChmf9vjaYBPESQtqtZUf2f1YyaX99TF",
+      "base_token_address": "7YQXQXWQqrfgT6ULE6ZhnEYE5r79qQfz6UMR8CDquant",
+      "base_token_symbol": "QUANTASM",
+      "base_token_name": "quantasm",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7Rkf9zPB2LPFTtbNMZJfViYVYgYDSshqjUX2W5MXRav5",
+      "base_token_address": "C6z1w1y3NA4XYpWcCncd2fvga9o5KSjpUmL5wjkCGMbA",
+      "base_token_symbol": "INFINITE",
+      "base_token_name": "FORTNITE INFINITE",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3Dty9E3sGtn8CkPZwsNuNACAm3aoSDeL1yzkNyH9vkwN",
+      "base_token_address": "3uHrCr9KfARVDccX1HPnhKWcmkeMWz9gcR9uH1n8gyso",
+      "base_token_symbol": "Elios",
+      "base_token_name": "Elios",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "F6FX9UfcHbJsd3XKUTG296YuQsqie4cDoVkJUb9fS3oU",
+      "base_token_address": "HLGd9iQsvZzzhgFzMdufu9mwVEpf8G78BKBJjGmJ2hry",
+      "base_token_symbol": "Solkit",
+      "base_token_name": "Solkit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GeUEAZwn7uJ6CzE6duqxKGQEWk6YiTdoHe1aH4Z4ToGF",
+      "base_token_address": "3FHavrKybkCv3G4Dv9ZFCLojXtaPCnheQMci9FHaJJPU",
+      "base_token_symbol": "Jellykit",
+      "base_token_name": "Jellykit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9uuzFykiv78umRwbc5GDbTqinfX5CpXw6HWcR2f3eyiv",
+      "base_token_address": "SomeLpcbTt74EbN17ZQN5drQvvzfG7U2QiMpv6A6FeF",
+      "base_token_symbol": "Someone",
+      "base_token_name": "Someone",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Eh8MGrAEDppe1J3nrcKmHbQ8NuNaqRybQoVc3S3QgSpm",
+      "base_token_address": "8wuKpNY5PhHz1122YtDWnTA5dyQJpVWf5CDSXaXhvnBC",
+      "base_token_symbol": "DAYBREAK",
+      "base_token_name": "Daybreak",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "BjKHSgjzNj8Znhnv1aXCdv8rF6cnBDbdLertvAPuczJ8",
+      "base_token_address": "EC3mDwaBLe87rLnkWRhWh13a1CYirQwgBPwuhMRVujPA",
+      "base_token_symbol": "STONK",
+      "base_token_name": "STONK",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GQcday7F6cNeCiaSVu52BVN1EFc5yTppA1ZfZrBD6eGm",
+      "base_token_address": "Sg1aFS4QmvbvqByL9Teujvq5pdqndSi5kdpnXATaLGD",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Fc413hbUoFyqK1shSFBSQzQRd4bMXt8Zmen3NLujdzk2",
+      "base_token_address": "GJsGZdfz6hmVecN4BtK5AU2tdJ4JTqPC2nT64nfE5ccX",
+      "base_token_symbol": "ROGMON",
+      "base_token_name": "Rogue Mongoose",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "74LibhNaVhcFYNheK5RraNqkMKSUWS1NcTcqwWMBCgrh",
+      "base_token_address": "DMJQAzA1LSpgSYnbN5fLVTzr3xJiMUQdtogPs8sf1uDz",
+      "base_token_symbol": "FUNNY",
+      "base_token_name": "Funny Money",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4p1HHpRhEYjYuJm28Ump7mEdETMtEAJ6naX8ieVXq9fC",
+      "base_token_address": "BZNWXmuutbtmAybXnV4CHCwTkdGcyUSQH5eQQz98Hfys",
+      "base_token_symbol": "Anthropic",
+      "base_token_name": "Anthropic",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "c3zhaSbGRuDok6KtDTrfWriPYAKfY7kjKM5TkeP77kE",
+      "base_token_address": "1B9yEXRADPtbwKtwUxuS9upQyLJUkZ5PrMBmnjMEk3H",
+      "base_token_symbol": "2027",
+      "base_token_name": "2027",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5FhHvxbBb66eD8UTonQ4L3UYzrfdmhyvZmLN1WcqUd4j",
+      "base_token_address": "B4uLZKaeWz9Kdz2Knh8ANDAEfWAPNjsPm79feWyLYbEr",
+      "base_token_symbol": "LYBER",
+      "base_token_name": "LyberAI",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7eDAxSjo58H7yM2ucCXcTYA4FBSH38NAccATr6UdUD5V",
+      "base_token_address": "2miZd4BSh3C3BX5j6whGs9h685Xzdh1dt8u3DvimsrRH",
+      "base_token_symbol": "Boat",
+      "base_token_name": "Boat",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4xchdZLgWRfkFvRvwcJRDvUniAPQpTCTmPMr4Jgq3svL",
+      "base_token_address": "HVGvuTDGjif8DiJqxR1gFRSyHRmN3VmyPX6gYMVw4RTf",
+      "base_token_symbol": "boofet",
+      "base_token_name": "woren boofet",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7Eor2FDV1z2zUQojJtjgjfbYNy9G7ursqRLKsu3Ph6PB",
+      "base_token_address": "F5SMwMPZx53zrbBHi1Zzzd8dKuezQg2wVjdDWQFEjJrX",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4rRPPT55sZ61xHqdLkLem9QNPgDokhRGrEBZj1UKqBH1",
+      "base_token_address": "E3xb47ziR8KV2VVNJKpmhXHMCDigdswecTJQoDez8Uwp",
+      "base_token_symbol": "HUSHCAT",
+      "base_token_name": "Hush Cat",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7q3wZHsocXVMookhTK3HEhKjtqTZJ6JJXVKyug65kbMZ",
+      "base_token_address": "32ZrWPQbniVSNUxWxGpHThF1TQQnW2itjuwtj2NSE999",
+      "base_token_symbol": "TOM",
+      "base_token_name": "Tom1990_0101",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9whrWAwBiHByWCNB85FDrsM6HacE5YFvb5U3wmgWShJg",
+      "base_token_address": "6XCRb4KysrPLqhTpSJyFcLr1hPUJWtXaoZmGeei4qdUR",
+      "base_token_symbol": "GROKSIE",
+      "base_token_name": "Groksie",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "HKrHDdoeo6tKgD9sayQtnHVFrKR8Mg4xec8sQGpVCBcj",
+      "base_token_address": "C2wHctz8b7syCKwutNnK8nXjjTKvMS7GwYtS9Qnw6XLu",
+      "base_token_symbol": "BIBBLOOP",
+      "base_token_name": "BIBBLOOP",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9CEyhXzJQw2YYxdzPyVGSpD7nKYZ3sAPCLNDTGUTmE2e",
+      "base_token_address": "Aquxd7RdnL7teUw8JaA5T8SGsE3sSn1h9LBbZYXypUKC",
+      "base_token_symbol": "JEW",
+      "base_token_name": "The Jew",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "6EGhwF6NnJETSnUFdXjv4EUYw1JrqXhBMWCXkmqUQMgm",
+      "base_token_address": "HUcFA1ioPrjuSqRQnTnFFpBQTPAbckDosPuBMoLFEHts",
+      "base_token_symbol": "OKCAT",
+      "base_token_name": "Ok Cat",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "GY3WrTArR9PujmjYYsy3dFo7a8pgR7ceorY8ediYCbdo",
+      "base_token_address": "3shSdCRw2pKbW4J6oT8mtDGXs1TMRtgThYh9LppFAg2K",
+      "base_token_symbol": "charity",
+      "base_token_name": "coins.charity",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "8g6DkuUYUvQPLRKwgxw7vfD2cEr9th1QqcQogAkjEGNP",
+      "base_token_address": "FiUwWTmaskLJJWwMELLK5VmymqwN5gA3S9iwBWbGFtVB",
+      "base_token_symbol": "RIP.BUFFETT",
+      "base_token_name": "RIP Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "EvrERKyDCqHXbVu5ZcCZkwaAo6etT9UCE4qbyBmQGmMT",
+      "base_token_address": "FWWW7EWfudFYxn2fySTh4h9AehBVsno1AXt7SBvxVqCN",
+      "base_token_symbol": "NOM",
+      "base_token_name": "nom nom nom",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "HTtwsaXkQdvnSqrkGoFE5knNEgUSaR41eV54pY83ckaR",
+      "base_token_address": "mffUFthHzDHE8tqRdpo1WJWkKKfBcVDPeqKGNeMaoPS",
+      "base_token_symbol": "Christmas",
+      "base_token_name": "Christmas",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "G1fwSuZsWSe9PhPGTMsrVXsNWoD1f4m37cck3zaypoFL",
+      "base_token_address": "BgdqoiAQd9Wg7SbYbEBPTZTPuo5MvxB55Ub3SWB8cbzz",
+      "base_token_symbol": "A10",
+      "base_token_name": "Ascend Index",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2LReTe2qHAH3pTeUz7qR3MNs994P5y8QRTJ7AwSfgArR",
+      "base_token_address": "5METjL9m6sZLhjkxn45wXeutEqc53rv5tv8L5jMXRseu",
+      "base_token_symbol": "pеrp",
+      "base_token_name": "pеrp",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4TVK8bj9LuXr4s6vU1ZJgjF6eiVbFtVKPmjCwFMu9gSn",
+      "base_token_address": "7nCiujgd2R8UPNtWCVj1iBfcq9HwpxZ5KpMLyvbRDkcq",
+      "base_token_symbol": "PAWW",
+      "base_token_name": "Hypaww",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "AraBN6cb97xKZWH42vGGTcXrwAVeM6Nhi9RYNoiEAQ33",
+      "base_token_address": "FpAb9KMDfrPEoNTrtvJa1PwmctHcXtURFefpqRW5XVgN",
+      "base_token_symbol": "WBH",
+      "base_token_name": "Warren Buffett House",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Ar7NnvxUtVWfHV7UsDueKbRdJM6oN6tgvmrovv5XpfDM",
+      "base_token_address": "GmrgjK7VXbn5oQhkSrn3Fu1em4sC77aoGomTM8QEqMYb",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "CST2soWfAMGos9WBCY6apGAtocbH52aBUWFjFCqMGnSC",
+      "base_token_address": "KGXbqXW1hvHx1hT5N6hHB4YmWNMdKzzYGES5zF7f7TE",
+      "base_token_symbol": "ishoespeed",
+      "base_token_name": "I Shoe Speed",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3oqtUCa43JAxkftkB5LWvJtKDFw8etnadqArJP4b5Ynx",
+      "base_token_address": "4CzeZsXTjTSUz6kVHnNQK5tFGZjHPoGP8gPemKofwieA",
+      "base_token_symbol": "2027",
+      "base_token_name": "2027",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "DwYRuUAbUqLWsvN5J2qNuW1BNyNjcrayqj4zobce4yqa",
+      "base_token_address": "8kchhRpVaysoAPiiHzizmKnzr18eCdgREzp3eP6USitT",
+      "base_token_symbol": "ANSEM",
+      "base_token_name": "The Black Bull",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "F9y15xTAHm2tEL3qZTqzDFJ959YB1bu6A8PbVUez4KtF",
+      "base_token_address": "F83HK3SWwSNSnsMLV15GpahA2CKZRhsG7bA7DpG2UMMy",
+      "base_token_symbol": "TERMINUS",
+      "base_token_name": "TERMINUSCOIN",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5rj838s7o8rtT3zuC8AXiE8rxsQWPTHmRJ3KvFm8DWhg",
+      "base_token_address": "14VDg8b2Yz4wKCxa8NjLsiNzZHoPQxQB9zaanUnpdAzQ",
+      "base_token_symbol": "ANSEM",
+      "base_token_name": "The Black Bull",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7iGQfDuLku83ZuPJ4S7HFdZw4wT7WmxCtguSUKQ6F8Mp",
+      "base_token_address": "EQZLNzHWx4yq7PmTduQHXSjiH5Stwen74EPTSiB5dXHD",
+      "base_token_symbol": "ONE",
+      "base_token_name": "One Coin To Hold Forever",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9cfih7bioFr9GzwUc9tF2oMFRCD3BxvzfHD4YEanAbmn",
+      "base_token_address": "AH7zxL3yDAmt6wnzSm5uguMWfgjDbLoTq6dg9s92Kct5",
+      "base_token_symbol": "pup",
+      "base_token_name": "pup",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9SNubPvPuYNeL69XBiN3f8oNgjFYn8z4rXZgAD1Q5Ztm",
+      "base_token_address": "6pjm3iy8p3BqpLjnMWfsLmxVnemBesoyhxidN5AShJZT",
+      "base_token_symbol": "Moohan",
+      "base_token_name": "Moo Han",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2gR8YR6PJx5LspyqngGTtxjTjNPyYAbDof1PjCEJn8g7",
+      "base_token_address": "5npnFfSHEKwxzN11mLohwSWrWwAztqgjxh1QbwMi37zW",
+      "base_token_symbol": "BILL",
+      "base_token_name": "Buy the Bill",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "G9aYqG68wdVBd8wbwHiis6HRzs34ZKTxshyNY2FHjjMM",
+      "base_token_address": "6hQaK4cZE4MSkaJaGo7sbqeFZRi3jCHCiUyU9ob6B6y4",
+      "base_token_symbol": "VCH",
+      "base_token_name": "Vouched",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "CbeePmCXFczkVM5Si4AGCSQ8Rhif6iKj9Zvhi226Szhe",
+      "base_token_address": "6fcB6UdtRXqyznCWADUwLDSZ9yuszNQce9qzaZZS8kHH",
+      "base_token_symbol": "NTT6",
+      "base_token_name": "Nippin Test Token 006",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "96qSotfPD7vRQ6yfcenugSynTvaDtBnsiqCyXGDXRinz",
+      "base_token_address": "69EEwdX3cDXAo2WxRLwbFHZBJqD8EFcrrvLijbmqgbbb",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "D2m7A7n4uFEtrX9czYKiUagS4uKFqwmVjs3VJkTrRQ2B",
+      "base_token_address": "7tNx2ePjKTZyidsRh8RuggMxwKq7ng46RW17j8Rh9XDW",
+      "base_token_symbol": "Abyss",
+      "base_token_name": "Abyss",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "G32bQDwZyYWX4bvtJq8UGESQ4fq6i54FjnU3ndhLpLH4",
+      "base_token_address": "DRqiQvrxznXH9NtNSDemTo32y7a9dYF1FfNFccEQpzHd",
+      "base_token_symbol": "RESPAWN",
+      "base_token_name": "Respawn",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4NY2z5GnPo1FrapAoyDFtxQrzXtT4jnaxpRxf1pWxREF",
+      "base_token_address": "E7W3rmtVo9C8WqJr8DAuiNwZo6fDrPEVk8xdomaD4bnC",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "FUyBEs1pCY4GvpNgNS2rbfaHk7cnW4Le8SSbc88kvhLt",
+      "base_token_address": "Dmczv4sZY87cXYWB2UbUrUAajZpSacdimUS1GLghj4oV",
+      "base_token_symbol": "BUPE",
+      "base_token_name": "Bull Pepe",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "7gq5sRs3g5tnC6pzPndxK2JELKUY8S6tVQQmJ9tbdzqs",
+      "base_token_address": "7jgAvqvroJk2jmq8hHhPrVHnFhYRHvC5zC3jAV5Q2uX1",
+      "base_token_symbol": "FOMO",
+      "base_token_name": "FomoFamily | Offical Team",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "CWmJ3DbPQfP255UEdo1y2MAndbMcyiUprcERm5Zht57X",
+      "base_token_address": "2uSDhMS73bH9ZYU8LNfVD7SqV3s1BwDCt79wM4EjXttt",
+      "base_token_symbol": "BUFFET",
+      "base_token_name": "Warren Buffet",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "37dwZskbYELeqbU4XZnvLZPqtJTFg8vTSMzkumPmuGA2",
+      "base_token_address": "6La4fmuRuqDWh6GHDbT4TfGLB8b8E5sghp6hS4KQfnuH",
+      "base_token_symbol": "RIP.BUFFETT",
+      "base_token_name": "RIP Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "C5CQE8h18eaonBXd64qnG4xUN5PYersqjL3PxJGgQ4i6",
+      "base_token_address": "FhMg2PdYnHDKL6vohEcYCJkMbxaif8m9ZJrcn1LptQ9X",
+      "base_token_symbol": "FUNNY",
+      "base_token_name": "Funny Money",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "8o3kwqkY1mjpR2BWu8vJgLFpB4nMTWwTy7J86MWfQioG",
+      "base_token_address": "4G1xcSn2HwzZeKeJ4tb7dFkvRzzUUmGzvxiYxRGb8Y65",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5WdgDxtJiVyLUHXV3BZT6fvyKLGgZThWpUmCcEbCTr5Y",
+      "base_token_address": "7tnNvGJD47YtQjYUAgQvuy7PU344PnzyKT1QN7AfLVki",
+      "base_token_symbol": "B2H",
+      "base_token_name": "BACK 2 HUMANS",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Df11GjXVLnMZvTnyXJjpr8nibVsMNmAkzjGdGB1ZDod2",
+      "base_token_address": "Ri3iV1GFwnfeaDhegrhs4N8cpZz2PuuXAuF2oYBNNSk",
+      "base_token_symbol": "MI",
+      "base_token_name": "Meme Inu",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "8ECa4XZbbRJH3BXzc6ijPRmvgzV2b89EMH6iMpwFbP7N",
+      "base_token_address": "3nfNk6xwhYLdg1Xzem6HS93zJULWBxgYsYdFnGZt2r9E",
+      "base_token_symbol": "NTT7",
+      "base_token_name": "Nippin Test Token 007",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "E8MBxhyHdb3h3VNkEeGrwgf9X9HABBvUQ2gSUaBLbq3T",
+      "base_token_address": "DVq6WUJW3uMGkDYS2XnjoCTADFzFF55LNF91mW3ZuDJU",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "Warren Buffett",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "B3eEkFteKkHaa7szeS46pYYUXr96B9rqPY5aqETXMhfj",
+      "base_token_address": "6Ry2QF3VuA3maza1mMBPotcYZ71Ab61GEyvZeiZFpfX3",
+      "base_token_symbol": "KNOB",
+      "base_token_name": "Knob",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9rRKMm9wz5q7eXJako3DyQFxpK4uiCo9gGbNB7VY65Sd",
+      "base_token_address": "EQKA51N92nZtEn1LHVXFd1apQcqvur3s2wHnJ8fc3RGY",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5NYXzboMnAf9ySRzAu9mrUKb3pJEVfTzNsJVfTidw7Qc",
+      "base_token_address": "7nM9dTKW64Aqq4U69AkdQH2gLbMMQqS4ryfP6Msd7gcx",
+      "base_token_symbol": "BALUN",
+      "base_token_name": "BALUN",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Aj5X8d59Koea9mFSxMELi1aJhgNcfry8pDnU9yUwkLzo",
+      "base_token_address": "HN6jFSN5wW3JWmSUGDgRibKHhVi4y8BNQaXgz59e3RXU",
+      "base_token_symbol": "2027",
+      "base_token_name": "2027",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2kSXqJqHFvgCE9NpspKxEB39fZ6TPYNPsMzRhu5sD2zZ",
+      "base_token_address": "6qqoW8rAYRvjDeCfFkQM6cuL1DXx3djmWfoiPN9bMCRc",
+      "base_token_symbol": "INFINITE",
+      "base_token_name": "FORTNITE INFINITE",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "CNQNu2vu9BrqCUp9ozJSgxH3rJ588MUrGKcDzoofj9by",
+      "base_token_address": "HFddyLxSfgVArLs74ssoVCScnMK2R6uPxYDAPRgJ8gPf",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "J2Bek1xm98ocLAR9iBECJjJbikXnfZPnMP6v7rj6FrTt",
+      "base_token_address": "CbYfJ6Q8HmXB3kZDQ7wEFa4PwRmf2Dg92uAgjLE9vGDh",
+      "base_token_symbol": "UNCRUSTABLES",
+      "base_token_name": "Uncrustables",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "DSHE1kyGgngyzPAtxXqSsRRACNnMWhUA5qqS1SVDehAy",
+      "base_token_address": "89dXyGQr1UvNCJMBUMqPjtkmqLu29uAEFgbA9FrukiVM",
+      "base_token_symbol": "LYBERAI",
+      "base_token_name": "Lyber",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "EXmLap8dyhj4LRtT3Quz17JQ5BXbwczZHtXaSbJZ6t42",
+      "base_token_address": "3fas9vD2xZu81AVSfDuhvqcgiTBWsD3E5jqxXH8ZPydx",
+      "base_token_symbol": "2$",
+      "base_token_name": "2 $ and a dream",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4rqwu8sebX4R4HipTxom37dbtcN5N3LFLy7YuFg1ow5t",
+      "base_token_address": "HkmzBixzcRp3MLav6vm6iqK5EbehHc3kkXMSTcPFCLcW",
+      "base_token_symbol": "bofet",
+      "base_token_name": "wuren bofet",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "2wRYUMRP3bzdYnVG4gYieGaDBBVKJ86YkXEwG3XMzsn2",
+      "base_token_address": "BTvtpj8ZzjBBzUwN8zJKwBsZV8kuKVSoDgZcFHXPXw2",
+      "base_token_symbol": "wPUMP",
+      "base_token_name": "Wrapped Pump",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "6PXvMqDVkQ9V1N74goaSvKJcskyGRtDa4XePWC9rLP51",
+      "base_token_address": "BgKinSkcw1SPxJrXybBJ57b3frneZnX2TTdJEZMN83np",
+      "base_token_symbol": "BABYMIHAO",
+      "base_token_name": "ni hao kitten",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "Ffu2khGamDUctH5x4HNZ2DGtyjyZtNcJ6cntvKSkeL2c",
+      "base_token_address": "BgmR1KGxGFuvjiuJZjaYRxq4xqNNb7ST9JSHQsXcH8Ek",
+      "base_token_symbol": "DCTY",
+      "base_token_name": "DacityCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4fAhfQiksvjqB3io7dq5ssgrWGqNbT4jGFbGaWVgFXjp",
+      "base_token_address": "Cak5ZGyNvuqn84WS9g8gM3GLoCQR8uwe3FK3YN25NQ4y",
+      "base_token_symbol": "SIE",
+      "base_token_name": "SIE",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "9V8M8cLVLfWVk5whDAXaBZnBDNZMyXyqbzCKS47oRth1",
+      "base_token_address": "Aq6Xd162dFYxRVRsPU46xY5YNmGxMxKv27eKn3zki2XN",
+      "base_token_symbol": "Warren",
+      "base_token_name": "Warren Currency",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "5ALc6nc7767TpwPc5YCqk3ju2hC8sgt5pCeTSwAJbNHm",
+      "base_token_address": "9x6QVnytvfdb5vmVR33c7kXz9mA2saYfHEzXJPyVq71k",
+      "base_token_symbol": "NVDGE",
+      "base_token_name": "NVDA Doge",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "C6eRN6MgHACfGCFCHi72aSdF8HgWBufmEM5UjUHkQwoU",
+      "base_token_address": "CRH6XpRcHkHa6uiG43LkruwejhcM26qAs37Cm24rdpFN",
+      "base_token_symbol": "2027",
+      "base_token_name": "2027",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3orK3nKNSsrrXQgPg85MuyfS95Y7bReZj28uJbTKEdDk",
+      "base_token_address": "4wy8EzTbd1giNoxbzbcoyBjkY9C9vFJ8tjVNazndwXrH",
+      "base_token_symbol": "BUFFETT",
+      "base_token_name": "BuffettCoin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "3gLNyJENGYpKG69o313N2GTysTc14tLAcVwMKkj8HRuV",
+      "base_token_address": "Ey3FEHzyg5im3owiLerGBv99qgXcGCP3gEi4LuMj5LmX",
+      "base_token_symbol": "STONK",
+      "base_token_name": "STONK",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4jHYvXqBRw7i6Mmc3qqJdDC4AK54GQjurLTZUNjmNj9z",
+      "base_token_address": "gbgrfc2G8bJ5XLF7pQmbzKsn8VfKCaNVLE12X2Z1uge",
+      "base_token_symbol": "Jellykit",
+      "base_token_name": "Jellykit",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "DX2PaaXc5MkwugDmtLFPydUa6dJ6b8JvQRWv5NqJ9JUU",
+      "base_token_address": "BdpgVgNcU3QbXP2ERrDkxohpWARNARwoqpFu9FeCH77i",
+      "base_token_symbol": "BALUN",
+      "base_token_name": "BALUN",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "AUnfgQeWnaRbLJh1mNriNTHqrX2DUDnskk67b1FDCFSd",
+      "base_token_address": "EPu7T6Kqa3qvfVamEFGk1ZaNdnLuYnrqwLkCFpypVCFJ",
+      "base_token_symbol": "SI",
+      "base_token_name": "Stupid Inu",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "YFBkQmdNU8eCY2ja8ahy745L4UPcLiuVQQsdU764TBW",
+      "base_token_address": "3HqjobpvaiVn5AYUJdtiTJaGU7qHxWS3i48jiTij2bsi",
+      "base_token_symbol": "PWC42",
+      "base_token_name": "PigeonWifCigar42",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "4xDGA82hoVHJt9UYsSr6P4M6VRqb8ZmGhC6i9jVpxuDK",
+      "base_token_address": "57FskBS518BPFdcuZmLR5Q84JviHgQtVKTxgXcXwnGb3",
+      "base_token_symbol": "CRIME",
+      "base_token_name": "Crime onchain",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "cqr7PApVDX7RsddtSbWLbmynZL7RxN5Dt21EUgd42q8",
+      "base_token_address": "AuAvnrK4S5tk4TqGRim1gFiNSyzJxrmww7KDVz8h4N8S",
+      "base_token_symbol": "GREMLIN",
+      "base_token_name": "Gremlin",
+      "pool_created_at": null
+    },
+    {
+      "pool_address": "ETEXP4o3fS2gPogPc9HrLV8RXWfSV2FiUXQBY3ZvmHp2",
+      "base_token_address": "2heSBbDNjqULgf6jTc6kCq5tahYSyVEvTUp8E3i3EqLW",
+      "base_token_symbol": "BRIFENO",
+      "base_token_name": "Brifeno",
+      "pool_created_at": null
+    }
+  ]
+}

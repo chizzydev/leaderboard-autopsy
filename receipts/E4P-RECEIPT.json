@@ -1,0 +1,23 @@
+{
+  "version": "LeaderboardAutopsy-E4P-v1.0.0",
+  "generated_at": "2026-12-03",
+  "automated_outcome": "PASS",
+  "promotion_status": "HOST_VISUAL_REVIEW_PENDING",
+  "parent_e4_host_visual_status": "FAIL_PLAIN_ENGLISH",
+  "scientific_parent": {
+    "r3c_result_lock_sha256": "90802A77F21C6F8F7CDC7D204A46968D2B823FB47F1BF75852AC96EC05939D3D",
+    "sealed_benchmark_audit_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5"
+  },
+  "plain_english_repairs": {
+    "homepage": "PASS",
+    "tabs": "PASS",
+    "capital": "PASS",
+    "chain": "PASS",
+    "why": "PASS",
+    "hero_cases": "PASS",
+    "caveat": "PASS",
+    "jargon_firewall": "PASS"
+  },
+  "next": "HOST_E4P_SCREEN_RECORDING",
+  "tests_expected": 20
+}

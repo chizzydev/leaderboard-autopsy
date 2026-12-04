@@ -1,0 +1,29 @@
+{
+  "name": "leaderboard-autopsy-e10",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:benchmark": "node src/build-sealed-benchmark.mjs",
+    "build:catalog": "node src/build-token-catalog.mjs",
+    "build:browser-model": "node src/build-browser-model.mjs",
+    "build": "npm run build:benchmark && npm run build:catalog && npm run build:latest && npm run build:resilience && npm run build:browser-model",
+    "verify": "node src/verify-sealed-benchmark.mjs && node src/verify-e3.mjs && node src/verify-e4.mjs && node src/verify-e4s.mjs && node src/verify-e5.mjs && node src/verify-e6c.mjs && node src/verify-e7.mjs && node src/verify-e8.mjs && node src/verify-e9.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm run verify && npm run e5:fixture && npm test",
+    "dev": "node src/serve.mjs 4173",
+    "serve": "node src/serve.mjs 4173",
+    "e5:fixture": "node src/e5/run-fixture-pipeline.mjs",
+    "e5:host-preflight": "node src/e5/host-preflight.mjs",
+    "build:latest": "node src/build-latest-audit.mjs",
+    "build:resilience": "node src/build-resilience-manifest.mjs",
+    "secret:scan": "node src/e10/secret-scan.mjs",
+    "verify:e10": "node src/verify-e10.mjs",
+    "ci": "npm run secret:scan && npm run check && npm run verify:e10",
+    "build:prod": "npm run build && npm run secret:scan",
+    "start": "node src/serve.mjs"
+  }
+}

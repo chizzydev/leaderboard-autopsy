@@ -1,0 +1,31 @@
+{
+  "version": "LeaderboardAutopsy-E7-v1.0.0",
+  "date": "2026-12-04",
+  "outcome": "PASS_PENDING_HOST_VISUAL",
+  "parent": {
+    "e6c": "PROMOTED",
+    "latest_audit_sha256": "B7000F602A6AAE5D59FF2C003170957EDF2905F0D6E3594CAB446E4F890F9927",
+    "sealed_benchmark_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5"
+  },
+  "features": {
+    "token_autopsy": true,
+    "claim_check": true,
+    "copy_supported_sentence": true,
+    "fifth_primary_stage": false,
+    "runtime_api_calls": false,
+    "trading_score": false
+  },
+  "claim_boundaries": {
+    "total_demand": false,
+    "manipulation": false,
+    "coingecko_wrong": false,
+    "future_returns": false,
+    "trading_signal": false
+  },
+  "promotion": "HOST_VISUAL_REVIEW_PENDING",
+  "next": "HOST_E7_VISUAL_REVIEW",
+  "tests_expected": 72,
+  "manifest_entries_expected": 86,
+  "sealed_benchmark_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5",
+  "latest_audit_sha256": "B7000F602A6AAE5D59FF2C003170957EDF2905F0D6E3594CAB446E4F890F9927"
+}

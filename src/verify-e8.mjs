@@ -1,0 +1,20 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { buildWinnerAudit, winnerAuditSvg } from './ui-model.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const readJson = async rel => JSON.parse(await readFile(resolve(root, rel), 'utf8'));
+const latest = await readJson('public/audits/latest-audit-2026-12-02.json');
+const catalog = await readJson('public/catalog/latest-token-metadata-2026-12-02.json');
+const pool = latest.hero_cases.demotion.pool_address;
+const card = buildWinnerAudit(latest, catalog, pool);
+const svg = winnerAuditSvg(card);
+if (card.price.rankLabel !== '#1' || card.capital.rankLabel !== '#111' || card.chain.rankLabel !== '#1') throw new Error('E8_WINNER_AUDIT_HERO_DRIFT');
+if (card.changedLabel !== '19 of 20') throw new Error('E8_WINNER_AUDIT_HEADLINE_DRIFT');
+if (card.sameSetupLabel !== '0%' || card.differentSetupLabel !== '56.88%') throw new Error('E8_WINNER_AUDIT_MECHANISM_DRIFT');
+if (!svg.includes('width="1200" height="630"')) throw new Error('E8_SHARE_SVG_SHAPE_DRIFT');
+if (/true demand|buy now|sell now|price target/i.test(`${card.shareText}\n${svg}`)) throw new Error('E8_SHARE_CLAIM_BOUNDARY_FAIL');
+console.log('E8_VERIFY=PASS');
+console.log('WINNER_AUDIT_HERO=#1->#111_SOLANA_#1');
+console.log('WINNER_AUDIT_CONTEXT=19_OF_20');
+console.log('SHARE_ARTIFACT=1200x630_SVG_LOCAL_ONLY');

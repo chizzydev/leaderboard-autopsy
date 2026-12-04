@@ -1,0 +1,566 @@
+const VIEW_META = Object.freeze({
+  market: {
+    label: 'Price',
+    eyebrow: 'WHAT COINGECKO SHOWED',
+    title: 'Price winners',
+    source: 'CoinGecko trade prices',
+    metricLabel: 'Price change',
+    metricNote: 'Price change is measured from CoinGecko trades in the first 30 seconds.',
+  },
+  capital: {
+    label: 'SOL in curve',
+    eyebrow: 'HOW MUCH SOL WAS STILL IN THE CURVE',
+    title: 'SOL-in-curve winners',
+    source: 'Solana + Meteora launch-curve state',
+    metricLabel: 'SOL in curve',
+    metricNote: 'This is the SOL still held in the launch curve at the 30-second mark. It is not total money spent.',
+  },
+  chain: {
+    label: 'Solana check',
+    eyebrow: 'CHECKING THE PRICE RANKING ON SOLANA',
+    title: 'Solana price winners',
+    source: 'Solana + Meteora price state',
+    metricLabel: 'Solana price change',
+    metricNote: 'This is a ranking check, not a percentage check. We use Solana’s own price state to see whether the same launches still appear near the top.',
+  },
+  mechanism: {
+    label: 'Why',
+    eyebrow: 'WHY DID THE LISTS SPLIT?',
+    title: 'The rankings split when launch setups differed',
+    source: 'Comparing launches that used the same setup with launches that used different setups',
+    metricLabel: '',
+    metricNote: 'We ask a simple question: when two launches are ranked by price and by SOL in the curve, do they stay in the same order?',
+  },
+});
+
+
+export function auditContext(audit) {
+  const fresh = audit?.kind === 'latest_audit';
+  const pools = Number(audit?.cohort?.sealed_pools ?? 0);
+  const dates = audit?.cohort?.dates_utc ?? [];
+  const dateLabel = fresh ? 'Dec 2, 2026' : 'Nov 28–30, 2026';
+  return {
+    fresh,
+    badgeLabel: fresh ? 'Fresh audit' : 'Locked benchmark',
+    badgeTone: fresh ? 'fresh' : 'sealed',
+    dateLabel,
+    heroProof: fresh
+      ? `${pools} launches. Same locked method. New completed day.`
+      : `${pools} launches. Rules locked before results.`,
+    noteLabel: fresh ? 'FRESH AUDIT' : 'LOCKED TEST SET',
+    noteStrong: fresh
+      ? `${dateLabel}. ${pools} launches. Evidence sealed before publication.`
+      : `${pools} launches. Rules locked before results.`,
+    noteText: fresh
+      ? 'We selected the launches before calculating the rankings, then sealed the Solana and CoinGecko evidence before analysis.'
+      : 'We chose the launches and locked the rules before calculating any winner rankings.',
+    marketKicker: fresh ? 'FRESH AUDIT · DEC 2, 2026' : 'LOCKED TEST SET',
+    scopeText: fresh
+      ? `${pools} eligible Meteora launches from Dec 2, 2026; not a trading signal`
+      : 'this locked Meteora test set; not a trading signal',
+    evidenceTitle: fresh ? 'A new completed day, sealed before the result.' : 'The rules were locked before the results.',
+    evidenceBody: fresh
+      ? 'This Dec 2 audit reused the locked selection rules and exact analysis math. The cohort, evidence and result were sealed in order before this result was approved for the product.'
+      : 'We chose the 420 launches and locked the timing and analysis rules before calculating any winner rankings. The full technical proof, hashes and method are available in the repository.',
+    dates,
+  };
+}
+
+function pct(value) {
+  if (value == null || Number.isNaN(Number(value))) return '—';
+  const n = Number(value) * 100;
+  const abs = Math.abs(n);
+  const digits = abs >= 1000 ? 0 : abs >= 100 ? 1 : 2;
+  return `${n >= 0 ? '+' : ''}${n.toFixed(digits)}%`;
+}
+
+function ratePct(value, digits = 2) {
+  if (value == null || Number.isNaN(Number(value))) return '—';
+  return `${(Number(value) * 100).toFixed(digits)}%`;
+}
+
+function sol(value) {
+  if (value == null || Number.isNaN(Number(value))) return '—';
+  const n = Number(value);
+  const digits = n >= 100 ? 1 : n >= 10 ? 2 : 3;
+  return `${n.toFixed(digits)} SOL`;
+}
+
+function compactAddress(value, lead = 5, tail = 4) {
+  const s = String(value ?? '');
+  if (s.length <= lead + tail + 1) return s;
+  return `${s.slice(0, lead)}…${s.slice(-tail)}`;
+}
+
+function cleanText(value, fallback = 'Unnamed launch') {
+  const s = String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  return s || fallback;
+}
+
+function rankFor(row, view) {
+  if (view === 'market') return row.market_rank;
+  if (view === 'chain') return row.chain_rank;
+  return row.capital_rank;
+}
+
+function metricFor(row, view) {
+  if (view === 'market') return pct(row.market_return);
+  if (view === 'chain') return pct(row.chain_return);
+  return sol(row.retained_sol);
+}
+
+export function top20For(audit, view) {
+  const key = `${view}_top20`;
+  if (!(key in audit.leaderboards)) throw new Error(`Missing leaderboard: ${key}`);
+  return audit.leaderboards[key];
+}
+
+export function overlapCount(audit, leftView, rightView) {
+  const left = new Set(top20For(audit, leftView));
+  return top20For(audit, rightView).filter((address) => left.has(address)).length;
+}
+
+export function changedCount(audit, leftView, rightView) {
+  return 20 - overlapCount(audit, leftView, rightView);
+}
+
+export function overlapPositions(audit, rightView) {
+  const right = new Set(top20For(audit, rightView));
+  return top20For(audit, 'market').map((poolAddress, index) => ({
+    marketRank: index + 1,
+    poolAddress,
+    survives: right.has(poolAddress),
+  }));
+}
+
+function rowContext(row, token) {
+  return {
+    poolAddress: row.pool_address,
+    symbol: cleanText(token.base_token_symbol, compactAddress(token.base_token_address ?? row.pool_address)),
+    name: cleanText(token.base_token_name, 'Unnamed launch'),
+    baseMint: token.base_token_address ?? null,
+    createdAt: token.pool_created_at ?? null,
+    marketRank: row.market_rank,
+    chainRank: row.chain_rank,
+    capitalRank: row.capital_rank,
+    retainedSol: sol(row.retained_sol),
+    retainedSolRaw: Number(row.retained_sol),
+    marketReturn: pct(row.market_return),
+    chainReturn: pct(row.chain_return),
+    marketTop20: row.market_rank != null && row.market_rank <= 20,
+    chainTop20: row.chain_rank != null && row.chain_rank <= 20,
+    capitalTop20: row.capital_rank != null && row.capital_rank <= 20,
+    config: row.economic_config_signature,
+    tokenType: row.token_type,
+    nativeSwaps: row.native_swaps,
+    visibleTrades: row.visible_trades,
+    visibleSignatures: row.visible_signatures,
+    uniqueVisibleTraders: row.unique_visible_traders,
+  };
+}
+
+
+function rankLabel(value) {
+  return value == null ? '—' : `#${value}`;
+}
+
+function tokenStandardLabel(tokenType) {
+  return String(tokenType) === '1' ? 'Token-2022' : 'SPL token';
+}
+
+function autopsySummary(context) {
+  if (context.marketRank == null || context.capitalRank == null) {
+    return 'This launch does not have a complete 30-second comparison in this audit.';
+  }
+  if (context.marketTop20 && !context.capitalTop20) {
+    return `Price put ${context.symbol} in the Top 20. SOL in curve put it at ${rankLabel(context.capitalRank)}.`;
+  }
+  if (!context.marketTop20 && context.capitalTop20) {
+    return `Price kept ${context.symbol} outside the Top 20. SOL in curve put it at ${rankLabel(context.capitalRank)}.`;
+  }
+  if (context.marketTop20 && context.capitalTop20) {
+    return `${context.symbol} stays in the Top 20 on both the price and SOL-in-curve lists.`;
+  }
+  return `${context.symbol} ranks ${rankLabel(context.marketRank)} by price and ${rankLabel(context.capitalRank)} by SOL in curve.`;
+}
+
+function supportedClaim(audit, context) {
+  const ctx = auditContext(audit);
+  const scope = ctx.fresh ? `the Dec 2, 2026 audit` : `the Nov 28–30, 2026 locked test set`;
+  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change.`;
+}
+
+export function buildTokenAutopsy(audit, catalog, poolAddress) {
+  const row = audit.rows.find((item) => item.pool_address === poolAddress);
+  if (!row) throw new Error(`Token autopsy pool missing from audit rows: ${poolAddress}`);
+  const token = (catalog?.tokens ?? []).find((item) => item.pool_address === poolAddress) ?? {};
+  const context = rowContext(row, token);
+  const setupGroupSize = audit.rows.filter((item) => item.economic_config_signature === row.economic_config_signature).length;
+  const observationNote = row.observation_divergent
+    ? 'This launch has a market-vs-chain observation flag, so its CoinGecko comparison deserves extra caution.'
+    : 'No market-vs-chain observation difference was flagged for this launch in this audit.';
+  return {
+    ...context,
+    dateUtc: row.date_utc ?? null,
+    active: Boolean(row.active),
+    marketObservable: Boolean(row.market_observable),
+    observationDivergent: Boolean(row.observation_divergent),
+    setupGroupSize,
+    tokenStandard: tokenStandardLabel(row.token_type),
+    summary: autopsySummary(context),
+    price: {
+      rankLabel: rankLabel(context.marketRank),
+      metric: context.marketReturn,
+      label: 'CoinGecko price change',
+    },
+    capital: {
+      rankLabel: rankLabel(context.capitalRank),
+      metric: context.retainedSol,
+      label: 'SOL in curve after 30s',
+    },
+    chain: {
+      rankLabel: rankLabel(context.chainRank),
+      metric: context.chainReturn,
+      label: 'Solana-native price change',
+    },
+    observationNote,
+    supportedClaim: supportedClaim(audit, context),
+    claimBoundary: 'This supports a scoped audit statement. It does not prove total demand, manipulation, that CoinGecko was wrong, or what the token will do next.',
+    technical: {
+      poolAddress: row.pool_address,
+      baseMint: token.base_token_address ?? row.base_token_address ?? null,
+      setupId: row.economic_config_signature,
+      dateUtc: row.date_utc ?? null,
+    },
+  };
+}
+
+
+function winnerAuditTakeaway(context) {
+  if (context.marketTop20 && !context.capitalTop20 && context.chainTop20) {
+    return 'Price and Solana-native price agreed. SOL in curve told a very different ranking story.';
+  }
+  if (!context.marketTop20 && context.capitalTop20) {
+    return 'Price left this launch outside the Top 20. SOL in curve moved it into the Top 20.';
+  }
+  if (context.marketTop20 && context.capitalTop20) {
+    return 'This launch stayed in the Top 20 on both the price and SOL-in-curve lists.';
+  }
+  return 'The same launch lands in a different place depending on what the leaderboard ranks.';
+}
+
+function safeFileToken(value) {
+  return cleanText(value, 'launch').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 42) || 'launch';
+}
+
+export function buildWinnerAudit(audit, catalog, poolAddress) {
+  const autopsy = buildTokenAutopsy(audit, catalog, poolAddress);
+  const ctx = auditContext(audit);
+  const mechanism = audit.mechanism?.['30'];
+  if (!mechanism) throw new Error('Winner Audit requires the 30-second mechanism result.');
+  const changed = changedCount(audit, 'market', 'capital');
+  const chainOverlap = overlapCount(audit, 'market', 'chain');
+  const scope = ctx.fresh ? 'Dec 2, 2026 audit' : 'Nov 28–30, 2026 locked test set';
+  const scopeLabel = ctx.fresh ? 'LATEST AUDIT · DEC 2, 2026' : 'LOCKED TEST SET · NOV 28–30, 2026';
+  const shareText = `Leaderboard Autopsy — ${scope}: ${autopsy.symbol} ranked ${autopsy.price.rankLabel} by CoinGecko price change, ${autopsy.capital.rankLabel} by SOL in its Meteora launch curve after 30 seconds, and ${autopsy.chain.rankLabel} by Solana-native price change. In the same audit, ${changed} of 20 price winners changed when ranked by SOL in curve. Scoped audit result; not a trading signal.`;
+  return {
+    ...autopsy,
+    kind: 'winner_audit',
+    scope,
+    scopeLabel,
+    takeaway: winnerAuditTakeaway(autopsy),
+    changedCount: changed,
+    changedLabel: `${changed} of 20`,
+    chainOverlap,
+    chainOverlapLabel: `${chainOverlap} of 20`,
+    sameSetupLabel: ratePct(mechanism.within_config_inversion_rate, 0),
+    sameSetupPairs: Number(mechanism.within_config_pairs),
+    differentSetupLabel: ratePct(mechanism.cross_config_inversion_rate, 2),
+    differentSetupPairs: Number(mechanism.cross_config_pairs),
+    shareText,
+    fileName: `leaderboard-autopsy-${safeFileToken(autopsy.symbol)}-${ctx.fresh ? '2026-12-02' : '2026-11-28_30'}.svg`,
+    proof: {
+      cohort: audit.methodology?.cohort_lock_sha256 ?? '',
+      evidence: audit.methodology?.evidence_lock_sha256 ?? '',
+      result: audit.methodology?.result_lock_sha256 ?? '',
+    },
+    attribution: 'Price: CoinGecko API · SOL in curve + Solana check: Solana + Meteora',
+    boundary: 'Scoped completed-audit result. Not a trading signal or prediction.',
+  };
+}
+
+function escapeXml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function shortHash(value) {
+  const s = String(value ?? '');
+  if (!s) return '—';
+  return s.length <= 18 ? s : `${s.slice(0, 10)}…${s.slice(-8)}`;
+}
+
+export function winnerAuditSvg(card) {
+  const e = escapeXml;
+  const symbol = e(card.symbol);
+  const name = e(card.name);
+  const scope = e(card.scopeLabel);
+  const takeaway = e(card.takeaway);
+  const priceRank = e(card.price.rankLabel);
+  const capitalRank = e(card.capital.rankLabel);
+  const chainRank = e(card.chain.rankLabel);
+  const changed = e(card.changedLabel);
+  const sameSetup = e(card.sameSetupLabel);
+  const differentSetup = e(card.differentSetupLabel);
+  const attribution = e(card.attribution);
+  const boundary = e(card.boundary);
+  const cohort = e(shortHash(card.proof.cohort));
+  const evidence = e(shortHash(card.proof.evidence));
+  const result = e(shortHash(card.proof.result));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Leaderboard Autopsy Winner Audit for ${symbol}">
+  <rect width="1200" height="630" rx="36" fill="#f4f1e9"/>
+  <rect x="34" y="34" width="1132" height="562" rx="28" fill="#fbfaf6" stroke="#d8d4c9" stroke-width="2"/>
+  <text x="78" y="88" fill="#68695f" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WINNER AUDIT · ${scope}</text>
+  <text x="78" y="150" fill="#161813" font-family="Georgia, serif" font-size="66">${symbol}</text>
+  <text x="78" y="184" fill="#68695f" font-family="Arial, sans-serif" font-size="18">${name}</text>
+  <text x="78" y="246" fill="#68695f" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">PRICE RANK</text>
+  <text x="78" y="332" fill="#1d6b4d" font-family="Georgia, serif" font-size="82">${priceRank}</text>
+  <text x="292" y="310" fill="#68695f" font-family="Georgia, serif" font-size="48">→</text>
+  <text x="390" y="246" fill="#68695f" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">SOL-IN-CURVE RANK</text>
+  <text x="390" y="332" fill="#9b5d16" font-family="Georgia, serif" font-size="82">${capitalRank}</text>
+  <rect x="742" y="218" width="376" height="126" rx="20" fill="#eee9f8" stroke="#c2b2e0"/>
+  <text x="770" y="258" fill="#6546a5" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">SOLANA PRICE CHECK</text>
+  <text x="770" y="320" fill="#6546a5" font-family="Georgia, serif" font-size="54">${chainRank}</text>
+  <text x="78" y="392" fill="#161813" font-family="Arial, sans-serif" font-size="22" font-weight="700">${takeaway}</text>
+  <rect x="78" y="426" width="334" height="92" rx="18" fill="#f8e7e2" stroke="#e6c0b7"/>
+  <text x="100" y="458" fill="#9f3828" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">PRICE WINNERS THAT CHANGED</text>
+  <text x="100" y="500" fill="#9f3828" font-family="Georgia, serif" font-size="40">${changed}</text>
+  <rect x="430" y="426" width="262" height="92" rx="18" fill="#e7f0e9" stroke="#b9d7c7"/>
+  <text x="452" y="458" fill="#1d6b4d" font-family="Arial, sans-serif" font-size="13" font-weight="700">SAME SETUP</text>
+  <text x="452" y="499" fill="#1d6b4d" font-family="Georgia, serif" font-size="36">${sameSetup}</text>
+  <text x="548" y="498" fill="#68695f" font-family="Arial, sans-serif" font-size="14">changed order</text>
+  <rect x="710" y="426" width="408" height="92" rx="18" fill="#f7ead8" stroke="#d9b783"/>
+  <text x="732" y="458" fill="#9b5d16" font-family="Arial, sans-serif" font-size="13" font-weight="700">DIFFERENT SETUPS</text>
+  <text x="732" y="499" fill="#9b5d16" font-family="Georgia, serif" font-size="36">${differentSetup}</text>
+  <text x="866" y="498" fill="#68695f" font-family="Arial, sans-serif" font-size="14">changed order</text>
+  <text x="78" y="552" fill="#68695f" font-family="Arial, sans-serif" font-size="13">${attribution}</text>
+  <text x="78" y="576" fill="#68695f" font-family="Arial, sans-serif" font-size="12">Cohort ${cohort} · Evidence ${evidence} · Result ${result}</text>
+  <text x="1120" y="576" text-anchor="end" fill="#9f3828" font-family="Arial, sans-serif" font-size="12" font-weight="700">${boundary}</text>
+</svg>`;
+}
+
+export function buildLeaderboard(audit, catalog, view) {
+  if (!VIEW_META[view] || view === 'mechanism') throw new Error(`Unknown leaderboard view: ${view}`);
+  const rowByPool = new Map(audit.rows.map((row) => [row.pool_address, row]));
+  const metaByPool = new Map((catalog?.tokens ?? []).map((row) => [row.pool_address, row]));
+
+  return top20For(audit, view).map((poolAddress, index) => {
+    const row = rowByPool.get(poolAddress);
+    if (!row) throw new Error(`Leaderboard pool missing from audit rows: ${poolAddress}`);
+    const token = metaByPool.get(poolAddress) ?? {};
+    return {
+      ...rowContext(row, token),
+      rank: index + 1,
+      nativeRank: rankFor(row, view),
+      metric: metricFor(row, view),
+    };
+  });
+}
+
+export function buildCapitalAutopsy(audit, catalog) {
+  const rowByPool = new Map(audit.rows.map((row) => [row.pool_address, row]));
+  const metaByPool = new Map((catalog?.tokens ?? []).map((row) => [row.pool_address, row]));
+  return top20For(audit, 'market').map((poolAddress, index) => {
+    const row = rowByPool.get(poolAddress);
+    if (!row) throw new Error(`Market pool missing from audit rows: ${poolAddress}`);
+    const token = metaByPool.get(poolAddress) ?? {};
+    const survives = row.capital_rank != null && row.capital_rank <= 20;
+    return {
+      ...rowContext(row, token),
+      rank: index + 1,
+      marketPosition: index + 1,
+      targetRank: row.capital_rank,
+      targetRankLabel: row.capital_rank == null ? '—' : `#${row.capital_rank}`,
+      status: survives ? 'STAYS TOP 20' : 'OUT OF TOP 20',
+      survives,
+      metric: sol(row.retained_sol),
+    };
+  });
+}
+
+function buildHeroCase(audit, catalog, kind) {
+  const chosen = audit.hero_cases?.[kind];
+  if (!chosen) throw new Error(`Missing deterministic hero case: ${kind}`);
+  const row = audit.rows.find((item) => item.pool_address === chosen.pool_address);
+  if (!row) throw new Error(`Hero case missing from audit rows: ${chosen.pool_address}`);
+  const token = (catalog?.tokens ?? []).find((item) => item.pool_address === chosen.pool_address) ?? {};
+  const context = rowContext(row, token);
+  return {
+    kind,
+    label: kind === 'demotion' ? 'BIGGEST DROP' : 'BIGGEST RISE',
+    selectionRule: 'Chosen automatically using rules locked before the results.',
+    ...context,
+    marketRankLabel: row.market_rank == null ? '—' : `#${row.market_rank}`,
+    chainRankLabel: row.chain_rank == null ? '—' : `#${row.chain_rank}`,
+    capitalRankLabel: row.capital_rank == null ? '—' : `#${row.capital_rank}`,
+  };
+}
+
+export function buildMechanismReveal(audit, catalog) {
+  const m = audit.mechanism?.['30'];
+  if (!m) throw new Error('Missing 30s mechanism result');
+  return {
+    within: {
+      label: 'SAME LAUNCH SETUP',
+      inversionRate: Number(m.within_config_inversion_rate),
+      inversionLabel: ratePct(m.within_config_inversion_rate, 0),
+      measureLabel: 'changed order',
+      pairs: Number(m.within_config_pairs),
+      detail: 'When two launches used the same setup, their order by price matched their order by SOL in the curve.',
+    },
+    cross: {
+      label: 'DIFFERENT LAUNCH SETUPS',
+      inversionRate: Number(m.cross_config_inversion_rate),
+      inversionLabel: ratePct(m.cross_config_inversion_rate, 2),
+      measureLabel: 'changed order',
+      pairs: Number(m.cross_config_pairs),
+      detail: 'Across different setups, that order flipped about half the time.',
+    },
+    delta: Number(m.cross_minus_within),
+    deltaLabel: ratePct(m.cross_minus_within, 2),
+    heroes: {
+      demotion: buildHeroCase(audit, catalog, 'demotion'),
+      promotion: buildHeroCase(audit, catalog, 'promotion'),
+    },
+    caveat: audit.kind === 'latest_audit'
+      ? 'This result comes from the completed Dec 2 fresh audit. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.'
+      : 'This result comes from this tested set of Meteora launches, most of which used Token-2022. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.',
+  };
+}
+
+export function buildComparison(audit, stage) {
+  if (stage === 'capital-autopsy' || stage === 'capital') {
+    const overlap = overlapCount(audit, 'market', 'capital');
+    return {
+      tone: 'shock',
+      kicker: 'PRICE → SOL IN CURVE',
+      headline: `${20 - overlap} of 20 winners changed`,
+      detail: `Only ${overlap} of the original price Top 20 is still in the Top 20 when all launches eligible at 30 seconds are ranked by the SOL still in their launch curves.`,
+      overlap,
+      changed: 20 - overlap,
+      nextAction: stage === 'capital-autopsy' ? 'capital' : 'chain',
+      nextLabel: stage === 'capital-autopsy' ? 'Show the Top 20 by SOL in curve' : 'Check the price ranking on Solana',
+      positions: overlapPositions(audit, 'capital'),
+    };
+  }
+  if (stage === 'chain') {
+    const overlap = overlapCount(audit, 'market', 'chain');
+    return {
+      tone: 'control',
+      kicker: 'COINGECKO PRICE → SOLANA PRICE',
+      headline: `${overlap} of 20 price winners remain`,
+      detail: 'The two price rankings mostly agree. The large split appears only when we rank launches by the SOL still in their curves.',
+      overlap,
+      changed: 20 - overlap,
+      nextAction: 'mechanism',
+      nextLabel: 'So why did the lists split?',
+      positions: overlapPositions(audit, 'chain'),
+    };
+  }
+  if (stage === 'mechanism') {
+    const m = audit.mechanism?.['30'];
+    return {
+      tone: 'mechanism',
+      kicker: 'PRICE ORDER → SOL-IN-CURVE ORDER',
+      headline: `Same setup: ${ratePct(m.within_config_inversion_rate, 0)} changed order. Different setups: ${ratePct(m.cross_config_inversion_rate, 2)}.`,
+      detail: 'When launches used the same setup, the two rankings stayed in the same order. Across different setups, the order flipped about half the time.',
+      overlap: null,
+      changed: null,
+      nextAction: 'market',
+      nextLabel: 'Restart the audit',
+      positions: [],
+    };
+  }
+  return {
+    tone: 'neutral',
+    kicker: auditContext(audit).marketKicker,
+    headline: 'The familiar price-winner list',
+    detail: 'Start with the launches that rose fastest in CoinGecko trades. Then rank the eligible launches by how much SOL was still in their launch curves after 30 seconds.',
+    overlap: 20,
+    changed: 0,
+    nextAction: 'capital-autopsy',
+    nextLabel: 'See if the winners survive',
+    positions: [],
+  };
+}
+
+export function buildViewModel(audit, catalog, stage = 'market') {
+  if (stage === 'capital-autopsy') {
+    return {
+      stage,
+      view: 'capital',
+      meta: {
+        ...VIEW_META.capital,
+        eyebrow: 'THE ORIGINAL PRICE TOP 20',
+        title: 'Where did the price winners land?',
+        source: 'Original price Top 20, showing each launch’s SOL-in-curve rank among all launches eligible at 30 seconds',
+        metricLabel: 'SOL in curve',
+      },
+      leaderboard: buildCapitalAutopsy(audit, catalog),
+      comparison: buildComparison(audit, stage),
+      mode: 'autopsy',
+      mechanism: null,
+      benchmark: {
+        title: audit.title,
+        sealedPools: audit.cohort.sealed_pools,
+        marketObservable: audit.cohort.primary_market_observable,
+        primaryRiskSet: audit.cohort.primary_bc_risk_set,
+        horizon: audit.primary_horizon_seconds,
+        resultLock: audit.methodology.result_lock_sha256,
+      },
+    };
+  }
+  if (stage === 'mechanism') {
+    return {
+      stage,
+      view: stage,
+      meta: VIEW_META.mechanism,
+      leaderboard: [],
+      comparison: buildComparison(audit, stage),
+      mode: 'mechanism',
+      mechanism: buildMechanismReveal(audit, catalog),
+      benchmark: {
+        title: audit.title,
+        sealedPools: audit.cohort.sealed_pools,
+        marketObservable: audit.cohort.primary_market_observable,
+        primaryRiskSet: audit.cohort.primary_bc_risk_set,
+        horizon: audit.primary_horizon_seconds,
+        resultLock: audit.methodology.result_lock_sha256,
+      },
+    };
+  }
+  if (!VIEW_META[stage] || stage === 'mechanism') throw new Error(`Unknown stage: ${stage}`);
+  return {
+    stage,
+    view: stage,
+    meta: VIEW_META[stage],
+    leaderboard: buildLeaderboard(audit, catalog, stage),
+    comparison: buildComparison(audit, stage),
+    mode: 'leaderboard',
+    mechanism: null,
+    benchmark: {
+      title: audit.title,
+      sealedPools: audit.cohort.sealed_pools,
+      marketObservable: audit.cohort.primary_market_observable,
+      primaryRiskSet: audit.cohort.primary_bc_risk_set,
+      horizon: audit.primary_horizon_seconds,
+      resultLock: audit.methodology.result_lock_sha256,
+    },
+  };
+}
+
+export { VIEW_META, compactAddress, pct, ratePct, sol };

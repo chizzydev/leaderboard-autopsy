@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leaderboard-autopsy.local/schema/audit.v1.json",
+  "title": "Leaderboard Autopsy Audit v1",
+  "type": "object",
+  "required": ["schema_version", "audit_id", "kind", "status", "primary_horizon_seconds", "methodology", "cohort", "headline", "overall", "mechanism", "leaderboards", "rows"],
+  "properties": {
+    "schema_version": { "const": "leaderboard-autopsy.audit.v1" },
+    "audit_id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["sealed_benchmark", "latest", "historical"] },
+    "status": { "enum": ["SEALED", "FRESH", "STALE", "INCOMPLETE"] },
+    "primary_horizon_seconds": { "const": 30 },
+    "horizons_seconds": { "type": "array", "const": [30, 60, 120] },
+    "methodology": {
+      "type": "object",
+      "required": ["protocol_lock_sha256", "implementation_annex_lock_sha256", "cohort_lock_sha256", "evidence_lock_sha256", "analysis_implementation_lock_sha256", "result_lock_sha256"]
+    },
+    "cohort": { "type": "object" },
+    "headline": { "type": "object" },
+    "overall": { "type": "object" },
+    "mechanism": { "type": "object" },
+    "leaderboards": { "type": "object" },
+    "hero_cases": { "type": "object" },
+    "caveats": { "type": "object" },
+    "rows": { "type": "array", "minItems": 420, "maxItems": 420 }
+  },
+  "additionalProperties": true
+}

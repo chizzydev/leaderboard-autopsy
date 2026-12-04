@@ -1,0 +1,13 @@
+{
+  "version": "LeaderboardAutopsy-E4S-v1.0.0",
+  "recorded_at": "2026-12-03",
+  "host_visual_review": "PASS",
+  "promotion": "PASS",
+  "recording": "LongTail(5).mp4",
+  "recording_seconds": 142.5,
+  "scientific_parent": {
+    "r3c_result_lock_sha256": "90802A77F21C6F8F7CDC7D204A46968D2B823FB47F1BF75852AC96EC05939D3D",
+    "sealed_benchmark_audit_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5"
+  },
+  "next": "E5_FRESH_COHORT_ACQUISITION_PIPELINE"
+}

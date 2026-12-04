@@ -1,0 +1,33 @@
+{
+  "schema_version": "leaderboard-autopsy.audit-index.v1",
+  "default_audit_id": "latest-audit-2026-12-02",
+  "audits": [
+    {
+      "audit_id": "latest-audit-2026-12-02",
+      "kind": "latest_audit",
+      "status": "FRESH",
+      "label": "Latest Audit",
+      "date_label": "Dec 2, 2026",
+      "short_note": "140 launches · new completed day",
+      "audit_url": "./audits/latest-audit-2026-12-02.json",
+      "catalog_url": "./catalog/latest-token-metadata-2026-12-02.json"
+    },
+    {
+      "audit_id": "sealed-benchmark-2026-11-28_30",
+      "kind": "sealed_benchmark",
+      "status": "SEALED",
+      "label": "Locked Benchmark",
+      "date_label": "Nov 28–30, 2026",
+      "short_note": "420 launches · locked test set",
+      "audit_url": "./audits/sealed-benchmark.json",
+      "catalog_url": "./catalog/sealed-token-metadata.json"
+    }
+  ],
+  "continuity": {
+    "sealed_benchmark_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5",
+    "latest_candidate_sha256": "2B93933A256EC49702BFE6200BD96409382B2C0FBD2EA4D4C21D28DDE5187112",
+    "latest_cohort_lock_sha256": "6CA283EFA90919FA619148E21AEFEDD63B9DA339512E0A25EC011F819932DE79",
+    "latest_evidence_lock_sha256": "266DA5C55A6ACA4BCED4EEA05395C0A16B82B3AD52DFFF9273369BA32E490F63",
+    "latest_result_lock_sha256": "C26C2D0F13789AA0D186556A30F2BDA479F5AC444C76C9D4F65AE61E3A025F4B"
+  }
+}

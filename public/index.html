@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leaderboard Autopsy checks completed Solana launch cohorts to see whether the biggest price winners also had the most SOL in their launch curves.">
+  <title>Leaderboard Autopsy — Did the price winners also have the most SOL in their launch curves?</title>
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#audit-workspace">Skip to leaderboard audit</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Leaderboard Autopsy home">
+        <span class="brand-mark" aria-hidden="true">LA</span>
+        <span>
+          <strong>Leaderboard Autopsy</strong>
+          <small>Leaderboard audit</small>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="sealed-badge fresh" id="audit-status-badge"><span class="dot"></span><span id="audit-status-text">Fresh audit</span></span>
+        <span class="method-pill">First 30 seconds</span>
+      </div>
+    </header>
+
+    <section class="delivery-state" id="delivery-state" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <div>
+        <p class="delivery-label" id="delivery-label">AUDIT STATUS</p>
+        <strong id="delivery-headline">Audit delivery status</strong>
+        <p id="delivery-detail"></p>
+      </div>
+      <button id="retry-delivery" type="button">Retry</button>
+    </section>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">SOLANA LAUNCH LEADERBOARD CHECK</p>
+          <h1 id="page-title">Did the biggest price winners also have <em>the most SOL in their launch curves?</em></h1>
+          <p class="hero-deck" id="hero-deck">CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. We compare those rankings on a completed audit set.</p>
+          <p class="user-job"><strong>For market analysts and data writers</strong> checking a “top launch winners” list before they publish or repeat it.</p>
+          <div class="audit-picker-wrap" aria-labelledby="audit-picker-label">
+            <p class="picker-label" id="audit-picker-label">CHOOSE AUDIT</p>
+            <div class="audit-picker" id="audit-picker" role="group" aria-label="Choose completed audit set"></div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-action" id="audit-button" type="button">
+              <span>Check this leaderboard</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <span class="hero-proof" id="hero-proof">Loading completed audit…</span>
+          </div>
+        </div>
+
+        <aside class="hero-note" aria-label="Test-set status">
+          <p class="note-label" id="hero-note-label">FRESH AUDIT</p>
+          <strong id="hero-note-strong">Loading audit status…</strong>
+          <p id="hero-note-text">Loading method status…</p>
+          <button class="evidence-link" id="evidence-button" type="button">See evidence & method</button>
+        </aside>
+      </section>
+
+      <section class="audit-workspace" id="audit-workspace" aria-label="Leaderboard audit" aria-busy="true" tabindex="-1">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow" id="view-eyebrow">WHAT COINGECKO SHOWED</p>
+            <h2 id="view-title">Price winners</h2>
+            <p class="view-source" id="view-source">CoinGecko trade prices</p>
+            <p class="metric-note" id="metric-note">Price change is measured from CoinGecko trades in the first 30 seconds.</p>
+            <p class="identity-note" id="identity-note">Each row is one launch. The same token symbol can appear more than once because different pools can use the same symbol.</p>
+          </div>
+
+          <div class="audit-progress" role="tablist" aria-label="Audit sequence">
+            <button class="view-tab active" role="tab" aria-selected="true" aria-controls="audit-panel" tabindex="0" data-stage="market" type="button"><span>01</span> Price</button>
+            <button class="view-tab" role="tab" aria-selected="false" aria-controls="audit-panel" tabindex="-1" data-stage="capital" type="button"><span>02</span> SOL in curve</button>
+            <button class="view-tab locked" role="tab" aria-selected="false" aria-disabled="true" data-stage="chain" aria-controls="audit-panel" tabindex="-1" type="button"><span>03</span> Solana check</button>
+            <button class="view-tab locked" role="tab" aria-selected="false" aria-disabled="true" data-stage="mechanism" aria-controls="audit-panel" tabindex="-1" type="button"><span>04</span> Why</button>
+          </div>
+        </div>
+
+        <div id="audit-panel" role="tabpanel" aria-live="polite">
+        <div class="comparison-banner neutral" id="comparison-banner" aria-live="polite">
+          <div class="comparison-copy">
+            <p class="comparison-kicker" id="comparison-kicker">LOCKED TEST SET</p>
+            <strong class="comparison-headline" id="comparison-headline">The familiar price-winner list</strong>
+            <p id="comparison-detail">Start with the launches that rose fastest in CoinGecko trades. Then rank the same launches by how much SOL stayed in their launch curves.</p>
+            <div class="overlap-strip" id="overlap-strip" aria-label="Top-20 overlap visualization" hidden></div>
+          </div>
+          <button class="banner-action" id="comparison-action" type="button">See if the winners survive</button>
+        </div>
+
+        <section class="mechanism-panel" id="mechanism-panel" hidden aria-label="Why the ranking changed">
+          <div class="mechanism-grid" id="mechanism-grid"></div>
+          <div class="hero-cases" id="hero-cases"></div>
+          <p class="mechanism-caveat" id="mechanism-caveat"></p>
+          <aside class="replication-note" id="replication-note" hidden>
+            <p class="eyebrow">NEW DAY CHECK</p>
+            <strong>The original locked test set also changed 19 of 20.</strong>
+            <p>Same locked analysis math, separate cohort. The Dec 2 audit repeated the headline result without replacing the benchmark.</p>
+          </aside>
+        </section>
+
+        <div class="board-frame" id="board-frame">
+          <div class="board-header" id="board-header" aria-hidden="true">
+            <span>Rank</span>
+            <span>Launch</span>
+            <span class="comparison-column" id="comparison-column-label" hidden>SOL-in-curve rank</span>
+            <span id="metric-label">Price change</span>
+          </div>
+          <ol class="leaderboard" id="leaderboard" aria-label="Top 20 launches"></ol>
+        </div>
+
+        <div class="source-strip">
+          <span><strong>Price:</strong> Data by CoinGecko API</span>
+          <span><strong>SOL in curve + Solana check:</strong> Solana + Meteora</span>
+          <span><strong>Scope:</strong> <span id="scope-text">this tested set of Meteora launches; not a trading signal</span></span>
+        </div>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="What the four audit stages answer">
+        <article>
+          <span class="proof-number">01</span>
+          <p class="eyebrow">PRICE</p>
+          <h3>What did CoinGecko show?</h3>
+          <p>The launches with the biggest price gains in CoinGecko trades.</p>
+        </article>
+        <article>
+          <span class="proof-number">02</span>
+          <p class="eyebrow">SOL IN CURVE</p>
+          <h3>Did they also have the most SOL in their launch curves?</h3>
+          <p>We rank the same launches by the SOL still in each launch curve after 30 seconds.</p>
+        </article>
+        <article>
+          <span class="proof-number">03</span>
+          <p class="eyebrow">SOLANA CHECK</p>
+          <h3>Did Solana show a different price-winner list?</h3>
+          <p>We check the price ranking again using Solana's own price state. We compare the order, not the raw percentages.</p>
+        </article>
+        <article>
+          <span class="proof-number">04</span>
+          <p class="eyebrow">WHY</p>
+          <h3>Why did the order change?</h3>
+          <p>We compare launches using the same launch setup with launches using different setups.</p>
+        </article>
+      </section>
+    </main>
+
+    <dialog class="evidence-dialog" id="evidence-dialog" aria-labelledby="evidence-title">
+      <button class="dialog-close" id="evidence-close" type="button" aria-label="Close evidence panel">×</button>
+      <p class="eyebrow">EVIDENCE & METHOD</p>
+      <h2 id="evidence-title">The rules were locked before the results.</h2>
+      <p id="evidence-body">Loading evidence status…</p>
+      <details class="technical-proof">
+        <summary>Technical proof</summary>
+        <div class="lock-grid">
+          <p class="evidence-lock" id="cohort-lock-short">Cohort lock loading…</p>
+          <p class="evidence-lock" id="evidence-lock-short">Evidence lock loading…</p>
+          <p class="evidence-lock" id="lock-short">Result lock loading…</p>
+        </div>
+      </details>
+    </dialog>
+
+
+    <dialog class="autopsy-dialog" id="token-autopsy-dialog" aria-labelledby="token-autopsy-title">
+      <button class="dialog-close" id="token-autopsy-close" type="button" aria-label="Close token autopsy">×</button>
+      <p class="eyebrow" id="token-autopsy-eyebrow">TOKEN AUTOPSY</p>
+      <h2 id="token-autopsy-title">Launch details</h2>
+      <p class="autopsy-identity" id="token-autopsy-identity"></p>
+      <p class="autopsy-summary" id="token-autopsy-summary"></p>
+
+      <div class="autopsy-rank-path" aria-label="Price, SOL in curve and Solana price ranks">
+        <article>
+          <span>PRICE</span>
+          <strong id="autopsy-price-rank">—</strong>
+          <small id="autopsy-price-metric">—</small>
+        </article>
+        <b aria-hidden="true">→</b>
+        <article>
+          <span>SOL IN CURVE</span>
+          <strong id="autopsy-capital-rank">—</strong>
+          <small id="autopsy-capital-metric">—</small>
+        </article>
+        <b aria-hidden="true">·</b>
+        <article>
+          <span>SOLANA CHECK</span>
+          <strong id="autopsy-chain-rank">—</strong>
+          <small id="autopsy-chain-metric">—</small>
+        </article>
+      </div>
+
+      <div class="autopsy-facts">
+        <article><span>Activity</span><strong id="autopsy-activity">—</strong><small>native swaps · visible trades · visible traders</small></article>
+        <article><span>Launch setup</span><strong id="autopsy-setup-group">—</strong><small>launches in this audit used the same setup</small></article>
+      </div>
+      <p class="observation-note" id="autopsy-observation-note"></p>
+
+      <section class="claim-check" aria-labelledby="claim-check-title">
+        <p class="eyebrow">CLAIM CHECK</p>
+        <h3 id="claim-check-title">What can you safely say?</h3>
+        <div class="supported-claim">
+          <span>SUPPORTED BY THIS AUDIT</span>
+          <p id="supported-claim-text"></p>
+          <button id="copy-claim" type="button">Copy supported sentence</button>
+          <small id="copy-claim-status" role="status" aria-live="polite"></small>
+        </div>
+        <div class="claim-boundary">
+          <span>DO NOT STRETCH IT INTO</span>
+          <p id="claim-boundary-text"></p>
+        </div>
+      </section>
+
+      <div class="winner-audit-launcher">
+        <div>
+          <p class="eyebrow">SHARE THE RESULT</p>
+          <strong>Turn this launch into a one-glance Winner Audit.</strong>
+          <p>Built from this completed audit only. No new API call and no extra claim.</p>
+        </div>
+        <button id="winner-audit-from-autopsy" type="button">Open Winner Audit</button>
+      </div>
+
+      <details class="technical-proof autopsy-technical">
+        <summary>Technical details</summary>
+        <dl>
+          <div><dt>Pool</dt><dd id="autopsy-pool"></dd></div>
+          <div><dt>Mint</dt><dd id="autopsy-mint"></dd></div>
+          <div><dt>Setup ID</dt><dd id="autopsy-config"></dd></div>
+          <div><dt>Token standard</dt><dd id="autopsy-standard"></dd></div>
+        </dl>
+      </details>
+    </dialog>
+
+    <dialog class="winner-audit-dialog" id="winner-audit-dialog" aria-labelledby="winner-audit-symbol">
+      <button class="dialog-close" id="winner-audit-close" type="button" aria-label="Close Winner Audit">×</button>
+      <div class="winner-audit-card" id="winner-audit-card" aria-label="Shareable Winner Audit card">
+        <div class="winner-audit-brand-row">
+          <div>
+            <span class="winner-audit-brand">LA</span>
+            <strong>Leaderboard Autopsy</strong>
+          </div>
+          <span class="winner-audit-scope" id="winner-audit-scope">LATEST AUDIT</span>
+        </div>
+        <div class="winner-audit-token">
+          <p class="eyebrow">WINNER AUDIT</p>
+          <h2 id="winner-audit-symbol">—</h2>
+          <p id="winner-audit-name">—</p>
+        </div>
+        <div class="winner-audit-rank-story" aria-label="Price rank compared with SOL in curve rank">
+          <article>
+            <span>PRICE RANK</span>
+            <strong id="winner-audit-price-rank">—</strong>
+          </article>
+          <b aria-hidden="true">→</b>
+          <article>
+            <span>SOL-IN-CURVE RANK</span>
+            <strong id="winner-audit-capital-rank">—</strong>
+          </article>
+          <aside>
+            <span>SOLANA PRICE CHECK</span>
+            <strong id="winner-audit-chain-rank">—</strong>
+          </aside>
+        </div>
+        <p class="winner-audit-takeaway" id="winner-audit-takeaway">—</p>
+        <div class="winner-audit-context">
+          <article class="changed"><span>PRICE WINNERS THAT CHANGED</span><strong id="winner-audit-changed">—</strong></article>
+          <article class="same"><span>SAME SETUP</span><strong id="winner-audit-same-setup">—</strong><small>changed order</small></article>
+          <article class="different"><span>DIFFERENT SETUPS</span><strong id="winner-audit-different-setup">—</strong><small>changed order</small></article>
+        </div>
+        <div class="winner-audit-foot">
+          <p id="winner-audit-attribution">—</p>
+          <p class="winner-audit-proof" id="winner-audit-proof">—</p>
+          <strong id="winner-audit-boundary">—</strong>
+        </div>
+      </div>
+      <div class="winner-audit-actions">
+        <button id="copy-winner-audit" type="button">Copy share text</button>
+        <small id="copy-winner-audit-status" role="status" aria-live="polite"></small>
+        <button id="download-winner-audit" type="button">Save share card (.svg)</button>
+        <small id="download-winner-audit-status" role="status" aria-live="polite"></small>
+      </div>
+      <p class="winner-audit-note">The saved card is generated locally from the selected completed audit. It does not fetch new market data.</p>
+    </dialog>
+
+    <footer>
+      <span>Leaderboard Autopsy · E8 Winner Audit</span>
+      <span>Fresh audit + locked benchmark · Token Autopsy + Winner Audit</span>
+    </footer>
+  </div>
+  <noscript>This audit experience requires JavaScript to show the locked test set.</noscript>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

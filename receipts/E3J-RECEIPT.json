@@ -1,0 +1,39 @@
+{
+  "version": "LeaderboardAutopsy-E3J-v1.0.0",
+  "engineering_round": "E3J_JUDGE_EXPERIENCE_REPAIR",
+  "validated_at_utc": "2026-12-03T16:08:22Z",
+  "automated_outcome": "PASS",
+  "promotion_status": "HOST_VISUAL_REVIEW_PENDING",
+  "scientific_parent": {
+    "r3c_result_lock_sha256": "90802A77F21C6F8F7CDC7D204A46968D2B823FB47F1BF75852AC96EC05939D3D",
+    "sealed_benchmark_audit_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5"
+  },
+  "product_gates": {
+    "tests_pass": 13,
+    "tests_fail": 0,
+    "token_catalog_rows": 420,
+    "market_to_capital_changed": 19,
+    "market_to_chain_remain": 18,
+    "J1_future_rank_leak": "FIXED",
+    "J2_cta_delivery": "PASS",
+    "J3_guided_order": "MARKET_CAPITAL_CHAIN",
+    "J4_original_top20_autopsy": "PASS",
+    "J5_k_abbreviation": "REMOVED",
+    "J6_rank_agreement_wording": "PASS",
+    "J7_primary_user_above_fold": "PASS",
+    "J8_research_jargon_demoted": "PASS",
+    "J9_return_baseline_explanation": "PASS",
+    "J10_editorial_language": "PRESERVED",
+    "mobile_capital_destination_rank": "PRESERVED",
+    "host_visual_review": "PENDING"
+  },
+  "hashes": {
+    "app_js_sha256": "A862230D094CD8DD4E90B66936090AF8A47232C0ECD165290A69EB3F5E6D3B3C",
+    "app_css_sha256": "7EC0AD4E2C53CED0A338EE3A92BEE4D838AFA002ADFE3DBD517CD27E91EB1FC0",
+    "browser_ui_model_sha256": "DEDABE233CEA4DF4F0457C76393C9D58D87A263B341127BEAC877938BA410769",
+    "source_ui_model_sha256": "DEDABE233CEA4DF4F0457C76393C9D58D87A263B341127BEAC877938BA410769",
+    "token_catalog_sha256": "F31C6190389ADEF6DB1A1A533E745150D08F0B9EA3529DCB69FF327EB78AE14E"
+  },
+  "browser_qa_note": "Container browser navigation is administrator-blocked in this environment; authoritative visual promotion is intentionally delegated to the real Windows host screen recording.",
+  "next_if_visual_pass": "E4_MECHANISM_REVEAL_AND_DETERMINISTIC_HERO_AUTOPSIES"
+}
