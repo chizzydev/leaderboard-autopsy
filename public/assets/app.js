@@ -1,4 +1,4 @@
-import { auditContext, buildReplicationNote, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
+import { auditContext, buildReplicationNote, buildRobustnessView, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
 import { RESILIENCE_FILES } from './resilience-data.js';
 import { cacheAgeLabel, cacheKey, deliveryState, makeCacheRecord, sha256Hex, validateCacheRecord } from './reliability.js';
 
@@ -14,6 +14,8 @@ const state = {
   currentWinnerAudit: null,
   deliveryMode: 'live',
   pendingAuditId: null,
+  robustnessHorizon: 30,
+  robustnessSetup: 'cross',
 };
 
 const els = {
@@ -21,6 +23,7 @@ const els = {
   leaderboard: document.querySelector('#leaderboard'),
   boardFrame: document.querySelector('#board-frame'),
   mechanismPanel: document.querySelector('#mechanism-panel'),
+  robustnessLab: document.querySelector('#robustness-lab'),
   mechanismGrid: document.querySelector('#mechanism-grid'),
   heroCases: document.querySelector('#hero-cases'),
   mechanismCaveat: document.querySelector('#mechanism-caveat'),
@@ -299,11 +302,414 @@ function makeHeroCase(item) {
   return card;
 }
 
-function renderMechanism(vm) {
-  els.mechanismGrid.replaceChildren(
-    makeMechanismCard(vm.mechanism.within, 'within'),
-    makeMechanismCard(vm.mechanism.cross, 'cross'),
+function makeRobustnessChoice(text, active, onClick) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'robustness-choice';
+  button.textContent = text;
+  button.setAttribute('aria-pressed', String(active));
+  button.classList.toggle('active', active);
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+function makeRobustnessControl(labelText) {
+  const group = document.createElement('section');
+  group.className = 'robustness-control';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', labelText);
+
+  const label = document.createElement('p');
+  label.className = 'robustness-control-label';
+  label.textContent = labelText;
+
+  const choices = document.createElement('div');
+  choices.className = 'robustness-choice-row';
+
+  group.append(label, choices);
+
+  return {
+    group,
+    choices,
+  };
+}
+
+function makeRobustnessSummary(item, selected) {
+  const article = document.createElement('article');
+  article.className = `robustness-summary ${selected ? 'selected' : ''}`;
+
+  const label = document.createElement('span');
+  label.textContent = item.label;
+
+  const rate = document.createElement('strong');
+  rate.textContent = item.rateLabel;
+
+  const measure = document.createElement('p');
+  measure.textContent = 'changed order';
+
+  const pairs = document.createElement('small');
+  pairs.textContent = `${item.pairs.toLocaleString('en-US')} pair comparisons`;
+
+  article.append(
+    label,
+    rate,
+    measure,
+    pairs,
   );
+
+  return article;
+}
+
+function renderRobustness() {
+  const view =
+    buildRobustnessView(
+      state.audit,
+      state.catalog,
+      state.robustnessHorizon,
+      state.robustnessSetup,
+      state.selectedAuditEntry,
+    );
+
+  const fragment =
+    document.createDocumentFragment();
+
+  const intro =
+    document.createElement('div');
+
+  intro.className =
+    'robustness-intro';
+
+  const eyebrow =
+    document.createElement('p');
+
+  eyebrow.className =
+    'eyebrow';
+
+  eyebrow.textContent =
+    'TRY TO BREAK THE EXPLANATION';
+
+  const title =
+    document.createElement('h3');
+
+  title.textContent =
+    'Change the audit, time window, or setup.';
+
+  const introText =
+    document.createElement('p');
+
+  introText.textContent =
+    'These controls only read already sealed audit results. ' +
+    'Changing the time window does not call CoinGecko, Solana, or Meteora again.';
+
+  intro.append(
+    eyebrow,
+    title,
+    introText,
+  );
+
+  const controls =
+    document.createElement('div');
+
+  controls.className =
+    'robustness-controls';
+
+  const auditControl =
+    makeRobustnessControl(
+      'AUDIT',
+    );
+
+  for (
+    const entry of
+      state.auditIndex.audits ?? []
+  ) {
+    const active =
+      entry.audit_id ===
+      state.selectedAuditId;
+
+    const button =
+      makeRobustnessChoice(
+        `${entry.label} · ${entry.date_label}`,
+        active,
+        () => {
+          if (active) return;
+
+          selectAudit(
+            entry.audit_id,
+            {
+              preserveStage:
+                'mechanism',
+            },
+          ).catch(() => {
+            // Existing delivery-state handling owns the visible error.
+          });
+        },
+      );
+
+    auditControl.choices.append(
+      button,
+    );
+  }
+
+  const horizonControl =
+    makeRobustnessControl(
+      'TIME WINDOW',
+    );
+
+  for (const horizon of [30, 60, 120]) {
+    const active =
+      horizon ===
+      state.robustnessHorizon;
+
+    horizonControl.choices.append(
+      makeRobustnessChoice(
+        `${horizon} sec`,
+        active,
+        () => {
+          state.robustnessHorizon =
+            horizon;
+
+          renderRobustness();
+        },
+      ),
+    );
+  }
+
+  const setupControl =
+    makeRobustnessControl(
+      'COMPARE',
+    );
+
+  for (const option of [
+    {
+      key: 'within',
+      label: 'Same setup',
+    },
+    {
+      key: 'cross',
+      label: 'Different setups',
+    },
+  ]) {
+    const active =
+      option.key ===
+      state.robustnessSetup;
+
+    setupControl.choices.append(
+      makeRobustnessChoice(
+        option.label,
+        active,
+        () => {
+          state.robustnessSetup =
+            option.key;
+
+          renderRobustness();
+        },
+      ),
+    );
+  }
+
+  controls.append(
+    auditControl.group,
+    horizonControl.group,
+    setupControl.group,
+  );
+
+  const result =
+    document.createElement('section');
+
+  result.className =
+    'robustness-result';
+
+  const resultScope =
+    document.createElement('p');
+
+  resultScope.className =
+    'robustness-result-scope';
+
+  resultScope.textContent =
+    `${view.scopeLabel} · ${view.horizonSeconds} SECONDS`;
+
+  const resultNumber =
+    document.createElement('strong');
+
+  resultNumber.textContent =
+    `${view.selected.rateLabel} changed order`;
+
+  const resultText =
+    document.createElement('p');
+
+  resultText.textContent =
+    view.explanation;
+
+  const resultSource =
+    document.createElement('small');
+
+  resultSource.textContent =
+    view.aggregateSource;
+
+  result.append(
+    resultScope,
+    resultNumber,
+    resultText,
+    resultSource,
+  );
+
+  const summaries =
+    document.createElement('div');
+
+  summaries.className =
+    'robustness-summary-grid';
+
+  summaries.append(
+    makeRobustnessSummary(
+      view.within,
+      view.setup === 'within',
+    ),
+    makeRobustnessSummary(
+      view.cross,
+      view.setup === 'cross',
+    ),
+  );
+
+  const pair =
+    document.createElement('section');
+
+  pair.className =
+    'pair-explorer';
+
+  const pairEyebrow =
+    document.createElement('p');
+
+  pairEyebrow.className =
+    'eyebrow';
+
+  pairEyebrow.textContent =
+    'DETERMINISTIC PAIR CHECK';
+
+  const pairTitle =
+    document.createElement('h4');
+
+  const pairText =
+    document.createElement('p');
+
+  pair.append(
+    pairEyebrow,
+    pairTitle,
+    pairText,
+  );
+
+  if (view.pairExample) {
+    pairTitle.textContent =
+      `${view.pairExample.setupLabel} · ${view.pairExample.resultLabel}`;
+
+    pairText.textContent =
+      view.pairExample.selectionRule;
+
+    const orders =
+      document.createElement('div');
+
+    orders.className =
+      'pair-order-grid';
+
+    const price =
+      document.createElement('article');
+
+    const priceLabel =
+      document.createElement('span');
+
+    priceLabel.textContent =
+      'SOLANA PRICE ORDER';
+
+    const priceOrder =
+      document.createElement('strong');
+
+    priceOrder.textContent =
+      view.pairExample.chainPriceOrderLabel;
+
+    price.append(
+      priceLabel,
+      priceOrder,
+    );
+
+    const capital =
+      document.createElement('article');
+
+    const capitalLabel =
+      document.createElement('span');
+
+    capitalLabel.textContent =
+      'SOL-IN-CURVE ORDER';
+
+    const capitalOrder =
+      document.createElement('strong');
+
+    capitalOrder.textContent =
+      view.pairExample.capitalOrderLabel;
+
+    capital.append(
+      capitalLabel,
+      capitalOrder,
+    );
+
+    orders.append(
+      price,
+      capital,
+    );
+
+    pair.append(
+      orders,
+    );
+  } else {
+    pairTitle.textContent =
+      `Aggregate proof only at ${view.horizonSeconds} seconds`;
+
+    pairText.textContent =
+      view.pairNote;
+
+    pair.classList.add(
+      'aggregate-only',
+    );
+  }
+
+  const boundary =
+    document.createElement('p');
+
+  boundary.className =
+    'robustness-boundary';
+
+  boundary.textContent =
+    view.boundary;
+
+  fragment.append(
+    intro,
+    controls,
+    result,
+    summaries,
+    pair,
+    boundary,
+  );
+
+  els.robustnessLab.replaceChildren(
+    fragment,
+  );
+
+  els.headline.textContent =
+    `${view.setupLabel}: ${view.selected.rateLabel} changed order at ${view.horizonSeconds}s`;
+
+  els.detail.textContent =
+    view.explanation;
+
+  document.documentElement.dataset.robustnessHorizon =
+    String(
+      view.horizonSeconds,
+    );
+
+  document.documentElement.dataset.robustnessSetup =
+    view.setup;
+}
+function renderMechanism(vm) {
+  renderRobustness();
+  els.mechanismGrid.replaceChildren();
+  els.mechanismGrid.hidden = true;
 
   const heading = document.createElement('div');
   heading.className = 'hero-cases-heading';
@@ -314,7 +720,7 @@ function renderMechanism(vm) {
   const heroItems = [vm.mechanism.heroes.demotion, vm.mechanism.heroes.promotion].filter(Boolean);
 
   if (heroItems.length) {
-    eyebrow.textContent = 'REAL CASES — CHOSEN AUTOMATICALLY';
+    eyebrow.textContent = 'ORIGINAL COINGECKO LEADERBOARD CASES';
     h3.textContent = heroItems.length === 2
       ? 'See what the ranking change looks like for two launches.'
       : 'See one ranking change found by the locked rules.';
@@ -336,14 +742,8 @@ function renderMechanism(vm) {
   } else {
     els.heroCases.replaceChildren(heading);
   }
-  els.mechanismCaveat.textContent = vm.mechanism.caveat;
-  const replication = buildReplicationNote(state.audit, state.auditIndex);
-  els.replicationNote.hidden = !replication;
-  if (replication) {
-    els.replicationEyebrow.textContent = replication.eyebrow;
-    els.replicationStrong.textContent = replication.strong;
-    els.replicationText.textContent = replication.text;
-  }
+  els.mechanismCaveat.hidden = true;
+  els.replicationNote.hidden = true;
 }
 
 function animateAutopsyRows() {
@@ -708,7 +1108,7 @@ function setWorkspaceBusy(busy) {
   els.auditPicker?.setAttribute('aria-busy', String(Boolean(busy)));
 }
 
-async function selectAudit(auditId, { initial = false, force = false, inheritedStaleDetail = '' } = {}) {
+async function selectAudit(auditId, { initial = false, force = false, inheritedStaleDetail = '', preserveStage = null } = {}) {
   const entry = state.auditIndex.audits.find((item) => item.audit_id === auditId);
   if (!entry) throw new Error(`Unknown audit set: ${auditId}`);
   if (!force && !initial && auditId === state.selectedAuditId) return;
@@ -725,8 +1125,18 @@ async function selectAudit(auditId, { initial = false, force = false, inheritedS
     state.selectedAuditId = auditId;
     state.selectedAuditEntry = entry;
     state.pendingAuditId = null;
-    state.stage = 'market';
-    state.unlocked = new Set(['market', 'capital']);
+
+    const targetStage =
+      preserveStage === 'mechanism'
+        ? 'mechanism'
+        : 'market';
+
+    state.stage = targetStage;
+
+    state.unlocked =
+      targetStage === 'mechanism'
+        ? new Set(['market', 'capital', 'chain', 'mechanism'])
+        : new Set(['market', 'capital']);
 
     const cachedLoads = [auditLoaded, catalogLoaded].filter((item) => item.source === 'cache');
     const staleDetail = cachedLoads.length
@@ -738,7 +1148,7 @@ async function selectAudit(auditId, { initial = false, force = false, inheritedS
 
     updateAuditContext();
     refreshAuditStatusBadge();
-    render('market', { animate: false });
+    render(targetStage, { animate: false });
     els.auditButton.disabled = false;
   } catch (error) {
     state.pendingAuditId = auditId;

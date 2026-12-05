@@ -450,6 +450,241 @@ function buildHeroCase(audit, catalog, kind) {
   };
 }
 
+export const ROBUSTNESS_HORIZONS = Object.freeze([30, 60, 120]);
+
+function completePrimaryPairRow(row) {
+  return Boolean(
+    row?.economic_config_signature &&
+    Number.isFinite(Number(row?.chain_rank)) &&
+    Number.isFinite(Number(row?.capital_rank)),
+  );
+}
+
+function pairDisplayLabel(context) {
+  return `${context.symbol} (${compactAddress(context.poolAddress, 4, 3)})`;
+}
+
+function deterministicPrimaryPair(audit, catalog, setup) {
+  const rows = [...(audit?.rows ?? [])]
+    .filter(completePrimaryPairRow)
+    .sort((a, b) => String(a.pool_address).localeCompare(String(b.pool_address)));
+
+  const metaByPool = new Map(
+    (catalog?.tokens ?? []).map((item) => [item.pool_address, item]),
+  );
+
+  for (let i = 0; i < rows.length; i += 1) {
+    for (let j = i + 1; j < rows.length; j += 1) {
+      const left = rows[i];
+      const right = rows[j];
+
+      const sameSetup =
+        String(left.economic_config_signature) ===
+        String(right.economic_config_signature);
+
+      if (setup === 'within' && !sameSetup) continue;
+      if (setup === 'cross' && sameSetup) continue;
+
+      const chainPriceDelta =
+        Number(left.chain_rank) -
+        Number(right.chain_rank);
+
+      const capitalDelta =
+        Number(left.capital_rank) -
+        Number(right.capital_rank);
+
+      if (chainPriceDelta === 0 || capitalDelta === 0) continue;
+
+      const leftContext =
+        rowContext(
+          left,
+          metaByPool.get(left.pool_address) ?? {},
+        );
+
+      const rightContext =
+        rowContext(
+          right,
+          metaByPool.get(right.pool_address) ?? {},
+        );
+
+      const chainPriceFirst =
+        chainPriceDelta < 0
+          ? leftContext
+          : rightContext;
+
+      const chainPriceSecond =
+        chainPriceDelta < 0
+          ? rightContext
+          : leftContext;
+
+      const capitalFirst =
+        capitalDelta < 0
+          ? leftContext
+          : rightContext;
+
+      const capitalSecond =
+        capitalDelta < 0
+          ? rightContext
+          : leftContext;
+
+      const flipped =
+        Math.sign(chainPriceDelta) !==
+        Math.sign(capitalDelta);
+
+      const setupLabel =
+        setup === 'within'
+          ? 'SAME SETUP'
+          : 'DIFFERENT SETUPS';
+
+      return {
+        setup,
+        setupLabel,
+        poolAddresses: [
+          left.pool_address,
+          right.pool_address,
+        ],
+        chainPriceOrderLabel:
+          `${pairDisplayLabel(chainPriceFirst)} ${rankLabel(chainPriceFirst.chainRank)} ahead of ` +
+          `${pairDisplayLabel(chainPriceSecond)} ${rankLabel(chainPriceSecond.chainRank)}`,
+        capitalOrderLabel:
+          `${pairDisplayLabel(capitalFirst)} ${rankLabel(capitalFirst.capitalRank)} ahead of ` +
+          `${pairDisplayLabel(capitalSecond)} ${rankLabel(capitalSecond.capitalRank)}`,
+        flipped,
+        resultLabel:
+          flipped
+            ? 'ORDER FLIPPED'
+            : 'ORDER STAYED THE SAME',
+        selectionRule:
+          `First eligible ${setup === 'within' ? 'same-setup' : 'different-setup'} pair after sorting pool addresses. ` +
+          'The observed outcome is not used to choose the example.',
+      };
+    }
+  }
+
+  return null;
+}
+
+export function buildRobustnessView(
+  audit,
+  catalog,
+  horizon = 30,
+  setup = 'cross',
+  indexEntry = null,
+) {
+  const horizonSeconds = Number(horizon);
+
+  if (!ROBUSTNESS_HORIZONS.includes(horizonSeconds)) {
+    throw new Error(`Unsupported robustness horizon: ${horizon}`);
+  }
+
+  if (!['within', 'cross'].includes(setup)) {
+    throw new Error(`Unsupported robustness setup: ${setup}`);
+  }
+
+  const m =
+    audit.mechanism?.[String(horizonSeconds)];
+
+  if (!m) {
+    throw new Error(
+      `Missing sealed mechanism result for ${horizonSeconds}s`,
+    );
+  }
+
+  const withinRate =
+    Number(m.within_config_inversion_rate);
+
+  const crossRate =
+    Number(m.cross_config_inversion_rate);
+
+  const within = {
+    key: 'within',
+    label: 'SAME SETUP',
+    rate: withinRate,
+    rateLabel: ratePct(
+      withinRate,
+      withinRate === 0 ? 0 : 2,
+    ),
+    pairs: Number(m.within_config_pairs),
+  };
+
+  const cross = {
+    key: 'cross',
+    label: 'DIFFERENT SETUPS',
+    rate: crossRate,
+    rateLabel: ratePct(
+      crossRate,
+      crossRate === 0 ? 0 : 2,
+    ),
+    pairs: Number(m.cross_config_pairs),
+  };
+
+  const selected =
+    setup === 'within'
+      ? within
+      : cross;
+
+  const pairExample =
+    horizonSeconds === 30
+      ? deterministicPrimaryPair(
+          audit,
+          catalog,
+          setup,
+        )
+      : null;
+
+  const pairNote =
+    horizonSeconds === 30
+      ? (
+          pairExample
+            ? pairExample.selectionRule
+            : 'No complete primary-30s pair is available for this setup in this audit.'
+        )
+      : (
+          `Pair-level public rows are intentionally primary-30s only. ` +
+          `${horizonSeconds}s therefore shows sealed aggregate evidence without inventing pair-level detail.`
+        );
+
+  const setupWords =
+    setup === 'within'
+      ? 'same-setup'
+      : 'different-setup';
+
+  return {
+    horizonSeconds,
+    setup,
+    setupLabel: selected.label,
+    scopeLabel:
+      auditScopeLabel(
+        audit,
+        indexEntry,
+      ),
+    within,
+    cross,
+    selected,
+    delta:
+      Number(
+        m.cross_minus_within,
+      ),
+    deltaLabel:
+      ratePct(
+        Number(
+          m.cross_minus_within,
+        ),
+        2,
+      ),
+    explanation:
+      `At ${horizonSeconds} seconds, ${selected.rateLabel} of the ` +
+      `${selected.pairs.toLocaleString('en-US')} ${setupWords} pair comparisons ` +
+      'changed order between Solana price and SOL in curve.',
+    aggregateSource:
+      'Read directly from the sealed audit result. The browser does not recalculate the aggregate.',
+    pairExample,
+    pairNote,
+    boundary:
+      'Observed ranking pattern only. It does not prove that launch setup caused the split, ' +
+      'that CoinGecko was wrong, manipulation, or what any token will do next.',
+  };
+}
 export function buildMechanismReveal(audit, catalog, indexEntry = null) {
   const m = audit.mechanism?.['30'];
   if (!m) throw new Error('Missing 30s mechanism result');
@@ -460,7 +695,7 @@ export function buildMechanismReveal(audit, catalog, indexEntry = null) {
       inversionLabel: ratePct(m.within_config_inversion_rate, 0),
       measureLabel: 'changed order',
       pairs: Number(m.within_config_pairs),
-      detail: 'When two launches used the same setup, their order by price matched their order by SOL in the curve.',
+      detail: 'When two launches used the same setup, their order by Solana price matched their order by SOL in the curve.',
     },
     cross: {
       label: 'DIFFERENT LAUNCH SETUPS',
@@ -515,9 +750,9 @@ export function buildComparison(audit, stage) {
     const m = audit.mechanism?.['30'];
     return {
       tone: 'mechanism',
-      kicker: 'PRICE ORDER → SOL-IN-CURVE ORDER',
+      kicker: 'SOLANA PRICE ORDER → SOL-IN-CURVE ORDER',
       headline: `Same setup: ${ratePct(m.within_config_inversion_rate, 0)} changed order. Different setups: ${ratePct(m.cross_config_inversion_rate, 2)}.`,
-      detail: 'When launches used the same setup, the two rankings stayed in the same order. Across different setups, the order flipped about half the time.',
+      detail: 'Using Solana price from Step 3, same-setup launches stayed in the same order against SOL in curve. Across different setups, the order flipped about half the time.',
       overlap: null,
       changed: null,
       nextAction: 'market',

@@ -20,7 +20,7 @@
       </a>
       <div class="header-meta">
         <span class="sealed-badge fresh" id="audit-status-badge"><span class="dot"></span><span id="audit-status-text">Fresh audit</span></span>
-        <span class="method-pill">First 30 seconds</span>
+        <span class="method-pill">30s primary · 60/120s checks</span>
       </div>
     </header>
 
@@ -91,6 +91,9 @@
         </div>
 
         <section class="mechanism-panel" id="mechanism-panel" hidden aria-label="Why the ranking changed">
+          <section class="robustness-lab" id="robustness-lab" aria-label="Interactive robustness check">
+            <p class="robustness-loading">Loading sealed robustness evidence…</p>
+          </section>
           <div class="mechanism-grid" id="mechanism-grid"></div>
           <div class="hero-cases" id="hero-cases"></div>
           <p class="mechanism-caveat" id="mechanism-caveat"></p>
@@ -283,8 +286,8 @@
     </dialog>
 
     <footer>
-      <span>Leaderboard Autopsy · E8 Winner Audit</span>
-      <span>Fresh audit + locked benchmark · Token Autopsy + Winner Audit</span>
+      <span>Leaderboard Autopsy · Verified launch leaderboard audit</span>
+      <span>CoinGecko + Solana + Meteora · Completed audits with sealed evidence</span>
     </footer>
   </div>
   <noscript>This audit experience requires JavaScript to show the locked test set.</noscript>
