@@ -35,9 +35,10 @@ test('latest audit stays separate from the sealed benchmark', async () => {
   assert.equal(await sha('public/audits/sealed-benchmark.json'), '70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5');
 });
 
-test('date selector defaults to Latest Audit but preserves the benchmark option', () => {
-  assert.equal(index.default_audit_id, fresh.audit_id);
-  assert.deepEqual(index.audits.map(x => x.audit_id), ['latest-audit-2026-12-02','sealed-benchmark-2026-11-28_30']);
+test('audit selector preserves the original verified audit and locked benchmark while allowing living history', () => {
+  assert.ok(index.audits.some(x => x.audit_id === fresh.audit_id));
+  assert.ok(index.audits.some(x => x.audit_id === sealed.audit_id));
+  assert.ok(index.audits.some(x => x.audit_id === index.default_audit_id && x.kind !== 'sealed_benchmark'));
 });
 
 test('fresh audit reproduces 19 of 20 market-to-capital changes', () => {

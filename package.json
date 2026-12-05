@@ -1,6 +1,6 @@
 {
   "name": "leaderboard-autopsy-e10",
-  "version": "1.0.2",
+  "version": "1.2.4",
   "private": true,
   "type": "module",
   "engines": {
@@ -22,8 +22,14 @@
     "build:resilience": "node src/build-resilience-manifest.mjs",
     "secret:scan": "node src/e10/secret-scan.mjs",
     "verify:e10": "node src/verify-e10.mjs",
-    "ci": "npm run secret:scan && npm run check && npm run verify:e10",
+    "ci": "npm run secret:scan && npm run check && npm run verify:e10 && npm run verify:e105a && npm run verify:e105b",
     "build:prod": "npm run build && npm run secret:scan",
-    "start": "node src/serve.mjs"
+    "start": "node src/serve.mjs",
+    "verify:e105a": "node src/verify-e105a.mjs",
+    "live:prepare": "npm ci --ignore-scripts --prefix vendor/live-audit/r3a && npm ci --ignore-scripts --prefix vendor/live-audit/r3b",
+    "live:vendor:verify": "node src/e105b/verify-vendor.mjs",
+    "live:audit": "node src/e105b/run-living-audit.mjs",
+    "live:publish": "node src/e105b/publish-living-audit.mjs",
+    "verify:e105b": "node src/verify-e105b.mjs"
   }
 }

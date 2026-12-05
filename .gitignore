@@ -9,3 +9,4 @@ coverage/
 dist/
 .vercel/
 .e5-fixture-run/
+.living-audit-runs/

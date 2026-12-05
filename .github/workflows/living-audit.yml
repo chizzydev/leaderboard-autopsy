@@ -1,0 +1,125 @@
+name: Daily Verified Audit
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+    - cron: '43 10 * * *'
+  workflow_dispatch:
+    inputs:
+      audit_date:
+        description: 'Completed UTC day to audit (YYYY-MM-DD). Leave blank for newest completed day.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: leaderboard-autopsy-living-audit
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || vars.LIVING_AUDIT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+      INPUT_AUDIT_DATE: ${{ inputs.audit_date }}
+      LIVING_AUDIT_WORK_ROOT: ${{ runner.temp }}/leaderboard-autopsy-living
+      LIVING_AUDIT_RPC_GAP_MS: '750'
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+
+      - name: Install product dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Resolve completed UTC day
+        id: target
+        run: node src/e105b/workflow-target.mjs
+
+      - name: Verify vendored scientific worker
+        if: steps.target.outputs.should_run == 'true'
+        run: npm run live:vendor:verify
+
+      - name: Install frozen R3A worker dependencies
+        if: steps.target.outputs.should_run == 'true'
+        run: npm ci --ignore-scripts --prefix vendor/live-audit/r3a
+
+      - name: Install frozen R3B worker dependencies
+        if: steps.target.outputs.should_run == 'true'
+        run: npm ci --ignore-scripts --prefix vendor/live-audit/r3b
+
+      - name: Acquire and seal completed-day evidence
+        if: steps.target.outputs.should_run == 'true'
+        run: npm run live:audit -- --date "${{ steps.target.outputs.target_date }}"
+
+      - name: Apply outcome-blind publication candidate to ephemeral worktree
+        if: steps.target.outputs.should_run == 'true'
+        run: >
+          npm run live:publish --
+          --date "${{ steps.target.outputs.target_date }}"
+          --handoff "${LIVING_AUDIT_WORK_ROOT}/${{ steps.target.outputs.target_date }}/handoff"
+          --apply
+
+      - name: Full product CI before publication commit
+        if: steps.target.outputs.should_run == 'true'
+        run: npm run ci
+
+      - name: Verify publication changed only allowed paths
+        if: steps.target.outputs.should_run == 'true'
+        run: node src/e105b/verify-publication-diff.mjs "${{ steps.target.outputs.target_date }}"
+
+      - name: Commit immutable verified audit
+        if: steps.target.outputs.should_run == 'true'
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "leaderboard-autopsy-bot"
+          git config user.email "leaderboard-autopsy-bot@users.noreply.github.com"
+          git add public/audits public/catalog public/resilience-manifest.json public/assets/resilience-data.js "data/verified-audits/${{ steps.target.outputs.target_date }}"
+          git diff --cached --quiet && { echo "No publication diff to commit"; exit 1; }
+          git commit -m "Publish verified audit ${{ steps.target.outputs.target_date }}"
+          git push origin HEAD:main
+          SHA="$(git rev-parse HEAD)"
+          echo "publication_sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "PUBLICATION_COMMIT_SHA=$SHA"
+
+      - name: Dispatch remote CI for exact publication commit
+        if: steps.target.outputs.should_run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SHA="${{ steps.commit.outputs.publication_sha }}"
+          gh workflow run ci.yml --ref main
+          RUN_ID=""
+          for attempt in $(seq 1 60); do
+            RUN_ID="$(gh run list --workflow ci.yml --event workflow_dispatch --branch main --limit 20 --json databaseId,headSha --jq ".[] | select(.headSha == \"$SHA\") | .databaseId" | head -n 1)"
+            if [ -n "$RUN_ID" ]; then break; fi
+            sleep 2
+          done
+          if [ -z "$RUN_ID" ]; then
+            echo "No workflow_dispatch CI run found for $SHA" >&2
+            exit 1
+          fi
+          echo "REMOTE_CI_RUN_ID=$RUN_ID"
+          gh run watch "$RUN_ID" --exit-status
+
+      - name: No-op receipt
+        if: steps.target.outputs.should_run != 'true'
+        run: |
+          echo "LIVING_AUDIT_NOOP=YES"
+          echo "AUDIT_DATE=${{ steps.target.outputs.target_date }}"
+          echo "REASON=IMMUTABLE_DATE_ALREADY_PUBLISHED"

@@ -75,15 +75,15 @@ test('failed audit switch preserves current verified audit in copy', () => {
   assert.match(state.headline, /current verified audit is unchanged/i);
 });
 
-test('resilience manifest covers every browser data payload', async () => {
+test('resilience manifest covers every browser data payload named by the living audit index', async () => {
   const manifest = JSON.parse(await read('public/resilience-manifest.json'));
-  assert.deepEqual(Object.keys(manifest.files).sort(), [
-    './audits/index.json',
-    './audits/latest-audit-2026-12-02.json',
-    './audits/sealed-benchmark.json',
-    './catalog/latest-token-metadata-2026-12-02.json',
-    './catalog/sealed-token-metadata.json',
-  ]);
+  const index = JSON.parse(await read('public/audits/index.json'));
+  const expected = new Set(['./audits/index.json']);
+  for (const entry of index.audits) {
+    expected.add(entry.audit_url);
+    expected.add(entry.catalog_url);
+  }
+  assert.deepEqual(Object.keys(manifest.files).sort(), [...expected].sort());
 });
 
 test('resilience manifest hashes match exact payload bytes', async () => {

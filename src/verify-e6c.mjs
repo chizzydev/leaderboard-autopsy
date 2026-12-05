@@ -34,8 +34,8 @@ assert(fresh.methodology?.cohort_lock_sha256 === '6CA283EFA90919FA619148E21AEFED
 assert(fresh.methodology?.evidence_lock_sha256 === '266DA5C55A6ACA4BCED4EEA05395C0A16B82B3AD52DFFF9273369BA32E490F63', 'Fresh evidence lock drift');
 assert(fresh.methodology?.result_lock_sha256 === 'C26C2D0F13789AA0D186556A30F2BDA479F5AC444C76C9D4F65AE61E3A025F4B', 'Fresh result lock drift');
 assert(handoff.candidate_sha256 === fresh.freshness?.source_candidate_sha256, 'Fresh public audit lost candidate provenance');
-assert(index.default_audit_id === 'latest-audit-2026-12-02' && index.audits?.length === 2, 'Audit selector index drift');
-assert(index.audits.some(x => x.audit_id === 'sealed-benchmark-2026-11-28_30') && index.audits.some(x => x.audit_id === 'latest-audit-2026-12-02'), 'Audit selector missing benchmark or latest audit');
+assert(index.audits?.some(x => x.audit_id === index.default_audit_id && x.kind !== 'sealed_benchmark'), 'Audit selector default must be a completed non-benchmark audit');
+assert(index.audits.some(x => x.audit_id === 'sealed-benchmark-2026-11-28_30') && index.audits.some(x => x.audit_id === 'latest-audit-2026-12-02'), 'Audit selector missing benchmark or original Dec-2 verified audit');
 assert(await shaFile('public/audits/sealed-benchmark.json') === '70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5', 'Sealed benchmark was mutated');
 assert(sealed.cohort?.sealed_pools === 420 && sealed.cohort?.dates_utc?.join(',') === '2026-11-28,2026-11-29,2026-11-30', 'Sealed benchmark scope drift');
 
@@ -48,7 +48,7 @@ assert(!/Spearman|Kendall|pairwise inversion/i.test(html), 'Public first-layer c
 assert(html.includes('Price') && html.includes('SOL in curve') && html.includes('Solana check') && html.includes('Why'), 'Plain-English four-stage flow drift');
 
 console.log('E6C_VERIFY=PASS');
-console.log('DEFAULT_AUDIT=LATEST_2026-12-02');
+console.log(`DEFAULT_AUDIT=${index.default_audit_id}`);
 console.log('FRESH_COHORT=140');
 console.log('FRESH_MARKET_TO_CAPITAL_CHANGED=19');
 console.log('FRESH_MARKET_TO_CHAIN_REMAIN=19');

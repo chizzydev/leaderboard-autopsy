@@ -1,4 +1,4 @@
-import { auditContext, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
+import { auditContext, buildReplicationNote, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
 import { RESILIENCE_FILES } from './resilience-data.js';
 import { cacheAgeLabel, cacheKey, deliveryState, makeCacheRecord, sha256Hex, validateCacheRecord } from './reliability.js';
 
@@ -7,6 +7,7 @@ const state = {
   catalog: null,
   auditIndex: null,
   selectedAuditId: null,
+  selectedAuditEntry: null,
   stage: 'market',
   unlocked: new Set(['market', 'capital']),
   currentAutopsy: null,
@@ -56,6 +57,9 @@ const els = {
   evidenceTitle: document.querySelector('#evidence-title'),
   evidenceBody: document.querySelector('#evidence-body'),
   replicationNote: document.querySelector('#replication-note'),
+  replicationEyebrow: document.querySelector('#replication-eyebrow'),
+  replicationStrong: document.querySelector('#replication-strong'),
+  replicationText: document.querySelector('#replication-text'),
   tokenAutopsyDialog: document.querySelector('#token-autopsy-dialog'),
   tokenAutopsyClose: document.querySelector('#token-autopsy-close'),
   tokenAutopsyEyebrow: document.querySelector('#token-autopsy-eyebrow'),
@@ -305,22 +309,41 @@ function renderMechanism(vm) {
   heading.className = 'hero-cases-heading';
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
-  eyebrow.textContent = 'REAL CASES — CHOSEN AUTOMATICALLY';
   const h3 = document.createElement('h3');
-  h3.textContent = 'See what the ranking change looks like for two launches.';
   const p = document.createElement('p');
-  p.textContent = 'These are the biggest drop and biggest rise found by rules that were locked before the results.';
+  const heroItems = [vm.mechanism.heroes.demotion, vm.mechanism.heroes.promotion].filter(Boolean);
+
+  if (heroItems.length) {
+    eyebrow.textContent = 'REAL CASES — CHOSEN AUTOMATICALLY';
+    h3.textContent = heroItems.length === 2
+      ? 'See what the ranking change looks like for two launches.'
+      : 'See one ranking change found by the locked rules.';
+    p.textContent = heroItems.length === 2
+      ? 'These are the biggest drop and biggest rise found by rules that were locked before the results.'
+      : 'Only one qualifying direction was present in this completed audit, so no second example is manufactured.';
+  } else {
+    eyebrow.textContent = 'NO FORCED EXAMPLE';
+    h3.textContent = 'This completed audit produced no qualifying rank-change hero.';
+    p.textContent = 'The audit remains published as observed. Leaderboard Autopsy never invents a dramatic case to make a daily result look stronger.';
+  }
   heading.append(eyebrow, h3, p);
 
-  const caseGrid = document.createElement('div');
-  caseGrid.className = 'hero-case-grid';
-  caseGrid.append(
-    makeHeroCase(vm.mechanism.heroes.demotion),
-    makeHeroCase(vm.mechanism.heroes.promotion),
-  );
-  els.heroCases.replaceChildren(heading, caseGrid);
+  if (heroItems.length) {
+    const caseGrid = document.createElement('div');
+    caseGrid.className = 'hero-case-grid';
+    for (const item of heroItems) caseGrid.append(makeHeroCase(item));
+    els.heroCases.replaceChildren(heading, caseGrid);
+  } else {
+    els.heroCases.replaceChildren(heading);
+  }
   els.mechanismCaveat.textContent = vm.mechanism.caveat;
-  els.replicationNote.hidden = state.audit?.kind !== 'latest_audit';
+  const replication = buildReplicationNote(state.audit, state.auditIndex);
+  els.replicationNote.hidden = !replication;
+  if (replication) {
+    els.replicationEyebrow.textContent = replication.eyebrow;
+    els.replicationStrong.textContent = replication.strong;
+    els.replicationText.textContent = replication.text;
+  }
 }
 
 function animateAutopsyRows() {
@@ -368,8 +391,12 @@ function updateTabs(stage) {
 function openTokenAutopsy(poolAddress, opener = document.activeElement) {
   const autopsy = buildTokenAutopsy(state.audit, state.catalog, poolAddress);
   state.currentAutopsy = autopsy;
-  const ctx = auditContext(state.audit);
-  els.tokenAutopsyEyebrow.textContent = ctx.fresh ? 'TOKEN AUTOPSY · LATEST AUDIT' : 'TOKEN AUTOPSY · LOCKED TEST SET';
+  const ctx = auditContext(state.audit, state.selectedAuditEntry);
+  els.tokenAutopsyEyebrow.textContent = ctx.locked
+    ? 'TOKEN AUTOPSY · LOCKED TEST SET'
+    : ctx.historical
+      ? 'TOKEN AUTOPSY · VERIFIED AUDIT'
+      : 'TOKEN AUTOPSY · LATEST AUDIT';
   els.tokenAutopsyTitle.textContent = `${autopsy.symbol} — launch autopsy`;
   els.tokenAutopsyIdentity.textContent = `${autopsy.name} · mint ${compactAddress(autopsy.baseMint)} · pool ${compactAddress(autopsy.poolAddress)}`;
   els.tokenAutopsySummary.textContent = autopsy.summary;
@@ -404,7 +431,7 @@ async function copySupportedClaim() {
 
 
 function openWinnerAudit(poolAddress, opener = document.activeElement) {
-  const card = buildWinnerAudit(state.audit, state.catalog, poolAddress);
+  const card = buildWinnerAudit(state.audit, state.catalog, poolAddress, state.selectedAuditEntry);
   state.currentWinnerAudit = card;
   els.winnerAuditScope.textContent = card.scopeLabel;
   els.winnerAuditSymbol.textContent = card.symbol;
@@ -452,7 +479,7 @@ function downloadWinnerAuditCard() {
 
 function render(stage, { animate = true } = {}) {
   state.stage = stage;
-  const vm = buildViewModel(state.audit, state.catalog, stage);
+  const vm = buildViewModel(state.audit, state.catalog, stage, state.selectedAuditEntry);
   const activeView = vm.view;
 
   els.viewEyebrow.textContent = vm.meta.eyebrow;
@@ -540,8 +567,9 @@ function pickerButton(entry) {
   const label = document.createElement('strong');
   label.textContent = entry.label;
   const status = document.createElement('span');
-  status.className = `choice-status ${entry.status === 'FRESH' ? 'fresh' : 'sealed'}`;
-  status.textContent = entry.status === 'FRESH' ? 'FRESH' : 'SEALED';
+  const statusTone = entry.status === 'FRESH' ? 'fresh' : 'sealed';
+  status.className = `choice-status ${statusTone}`;
+  status.textContent = entry.status === 'FRESH' ? 'FRESH' : entry.status === 'VERIFIED' ? 'VERIFIED' : 'SEALED';
   top.append(label, status);
 
   const date = document.createElement('span');
@@ -556,11 +584,27 @@ function pickerButton(entry) {
 
 function renderAuditPicker() {
   els.auditPicker.replaceChildren();
-  for (const entry of state.auditIndex.audits) els.auditPicker.append(pickerButton(entry));
+  const entries = state.auditIndex.audits ?? [];
+  const primary = entries.filter((entry) => entry.kind !== 'verified_audit');
+  const history = entries.filter((entry) => entry.kind === 'verified_audit');
+
+  for (const entry of primary) els.auditPicker.append(pickerButton(entry));
+
+  if (history.length) {
+    const details = document.createElement('details');
+    details.className = 'audit-history';
+    const summary = document.createElement('summary');
+    summary.textContent = `Previous verified audits (${history.length})`;
+    const list = document.createElement('div');
+    list.className = 'audit-history-list';
+    for (const entry of history) list.append(pickerButton(entry));
+    details.append(summary, list);
+    els.auditPicker.append(details);
+  }
 }
 
 function updateAuditContext() {
-  const ctx = auditContext(state.audit);
+  const ctx = auditContext(state.audit, state.selectedAuditEntry);
   els.auditStatusBadge.classList.toggle('fresh', ctx.fresh);
   els.auditStatusBadge.classList.toggle('sealed', !ctx.fresh);
   els.auditStatusText.textContent = ctx.badgeLabel;
@@ -571,9 +615,18 @@ function updateAuditContext() {
   els.scopeText.textContent = ctx.scopeText;
   els.evidenceTitle.textContent = ctx.evidenceTitle;
   els.evidenceBody.textContent = ctx.evidenceBody;
-  els.heroDeck.textContent = ctx.fresh
-    ? 'CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. This audit applies the same locked method to a new completed day.'
-    : 'CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. This locked benchmark is the original proof set.';
+  const replication = buildReplicationNote(state.audit, state.auditIndex);
+  els.replicationNote.hidden = !replication;
+  if (replication) {
+    els.replicationEyebrow.textContent = replication.eyebrow;
+    els.replicationStrong.textContent = replication.strong;
+    els.replicationText.textContent = replication.text;
+  }
+  els.heroDeck.textContent = ctx.locked
+    ? 'CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. This locked benchmark is the original proof set.'
+    : ctx.historical
+      ? 'CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. This verified audit applied the same locked method to an earlier completed day.'
+      : 'CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. This audit applies the same locked method to a new completed day.';
 
   const methodology = state.audit.methodology ?? {};
   els.cohortLock.textContent = `Cohort lock ${compactAddress(methodology.cohort_lock_sha256, 10, 8)}`;
@@ -627,7 +680,7 @@ async function loadVerifiedJson(url, { kind, id }) {
 
 function refreshAuditStatusBadge() {
   if (!state.audit) return;
-  const ctx = auditContext(state.audit);
+  const ctx = auditContext(state.audit, state.selectedAuditEntry);
   els.auditStatusBadge.classList.toggle('fresh', state.deliveryMode === 'live' && ctx.fresh);
   els.auditStatusBadge.classList.toggle('sealed', state.deliveryMode === 'live' && !ctx.fresh);
   els.auditStatusBadge.classList.toggle('stale', state.deliveryMode === 'stale');
@@ -670,6 +723,7 @@ async function selectAudit(auditId, { initial = false, force = false, inheritedS
     state.audit = auditLoaded.data;
     state.catalog = catalogLoaded.data;
     state.selectedAuditId = auditId;
+    state.selectedAuditEntry = entry;
     state.pendingAuditId = null;
     state.stage = 'market';
     state.unlocked = new Set(['market', 'capital']);

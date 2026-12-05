@@ -119,3 +119,49 @@ Railway production settings:
 - Public website runtime secrets: none
 
 Railway injects `PORT`; the server binds to `0.0.0.0` in that environment. CoinGecko and Solana RPC credentials remain outside the public website.
+
+
+## E10.5-A — Dynamic Audit Foundation
+
+E10.5-A removes judge-facing assumptions that “Latest Audit” always means Dec 2. Audit dates, scope copy, Claim Check, Winner Audit scope/file names, mechanism caveats and replication wording now derive from the selected immutable audit artifact.
+
+The resilience manifest also discovers audit and catalog payloads from `public/audits/index.json` instead of hard-coding one latest-audit filename. This is the foundation required for later immutable daily verified audits.
+
+The Dec 2 scientific artifact remains byte-identical at SHA-256 `B7000F602A6AAE5D59FF2C003170957EDF2905F0D6E3594CAB446E4F890F9927`; the Locked Benchmark remains `70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5`.
+
+E10.5-A does **not** add a new audit, schedule, Pump experiment or fifth stage. It only fixes the abstraction beneath the existing product.
+
+## E10.5-B — Living Verified Audit
+
+E10.5-B adds the repository-owned machinery for completed-day audits while keeping the browser secret-free and the four-stage story unchanged.
+
+The key rule is simple: **a valid audit is published because its evidence is valid, not because its result is favorable.** A future result that differs from Dec 2 is reported as observed.
+
+The live pipeline is split into separate authorities:
+
+1. `npm run live:prepare` installs the frozen R3A/R3B worker dependencies.
+2. `npm run live:audit -- --date YYYY-MM-DD` acquires and seals one completed UTC day into a non-public handoff.
+3. `npm run live:publish -- --date YYYY-MM-DD --handoff <path>` independently verifies the handoff and performs a dry-run publication check.
+4. `--apply` mutates only the immutable dated audit/catalog/evidence history and index; it still does not commit.
+5. Full repository CI must pass before the guarded GitHub workflow may commit.
+
+Scheduled runs are present but dormant until repository variable `LIVING_AUDIT_ENABLED=true` is deliberately enabled after the first manual live audit has been reviewed.
+
+Only GitHub Actions secrets hold `COINGECKO_API_KEY` and `SOLANA_RPC_URL`. The public Railway service still requires neither credential.
+
+
+## E10.5-B1 selection-proof hardening
+
+Living handoffs now include the exact effect-blind CoinGecko discovery inventory, full wSOL selection-hash order, and consumed static-classification prefix. Publication independently proves the 140 sealed pools are exactly the first 140 eligible launches in that frozen hash order before any result can be applied.
+
+## E10.5-B3 — Historical audit presentation repair
+
+A previous verified daily audit is now a distinct judge-facing state rather than falling through to Locked Benchmark copy.
+
+The UI contract is explicitly three-state:
+
+- Latest Audit — current verified completed day;
+- Verified Audit — previous immutable daily audit;
+- Locked Benchmark — Nov 28–30 original proof set.
+
+Historical audits retain their own completed-day date, 140-launch scope, verified evidence language, Token Autopsy label and Why-stage caveat. They never inherit `LOCKED TEST SET`, 420-launch benchmark scope, or `fresh audit` wording.

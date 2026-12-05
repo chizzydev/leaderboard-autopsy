@@ -1,0 +1,102 @@
+{
+  "version": "LT-R6X-R2GA-Implementation-Annex-v1.0.0",
+  "status": "FROZEN_BEFORE_HOLDOUT_ACQUISITION",
+  "parent_protocol_lock_sha256": "5BAAEA5DF1FD562369F0CE284DD6109A64B0030CFAB96478F91ED0D5D6263CE7",
+  "scope": "Implementation-completeness annex only. It does not change the R2G population, horizons, A/B/C boards, primary questions, or kill rule.",
+  "board_state_rules": {
+    "native_t0": "first successful EvtSwap2 state transition whose inferred pre-swap quote reserve is zero",
+    "native_horizon_state": "last successful EvtSwap2 in native reserve-chain order at or before native T0 + horizon; if no later swap exists, use the T0 post-swap state",
+    "board_b_return": "native spot price at horizon / config start price - 1",
+    "board_c_capital": "native quote_reserve_amount at horizon in SOL",
+    "board_a_window": "CoinGecko-visible trade signatures that map to successful native EvtSwap2 events from native T0 through the horizon inclusive, ordered by native state order",
+    "board_a_return": "CoinGecko execution price of first mapped visible trade to CoinGecko execution price of last mapped visible trade within the window",
+    "board_a_minimum_visible_trades": 2,
+    "board_a_insufficient_rule": "If fewer than 2 mapped CoinGecko-visible trades exist in the horizon, Board A is UNOBSERVABLE for that pool. Do not impute zero return. Report the count/rate and retain the pool for B-vs-C if otherwise eligible.",
+    "unmapped_coingecko_signature_rule": "A CoinGecko signature without a reconciled native EvtSwap2 is excluded from primary Board A until reconciled and is reported as an observation-integrity exception."
+  },
+  "analysis_sets": {
+    "lifecycle_population": "all static-eligible pools with valid native first state",
+    "bc_risk_set": "static-eligible pools still DBC-active through the horizon with valid native B and C states",
+    "ac_ab_risk_set": "BC risk-set pools for which Board A is observable under the >=2 mapped-visible-trade rule",
+    "graduation_rule": "graduation before horizon remains a reported competing lifecycle event and is not imputed into DBC state"
+  },
+  "ranking_rules": {
+    "direction": "descending: larger return or larger retained SOL ranks higher",
+    "top_n": 20,
+    "top_n_exact_tie_rule": "Sort by metric descending; exact numeric ties are resolved by canonical pool address ascending solely to keep Top-N size exactly N. Report whether an exact tie crossed the N boundary.",
+    "spearman": "Pearson correlation of average ranks; exact metric ties receive average ranks",
+    "kendall": "Kendall tau-b with tie correction",
+    "pairwise_inversion": "For each unordered pair, compare metric-order signs. Exclude a pair from the inversion denominator if either metric is exactly tied; report tie-excluded pair count and denominator. Inversion means the two nonzero signs disagree.",
+    "top_n_overlap": "intersection size divided by N after the frozen deterministic Top-N tie rule",
+    "jaccard_top_n": "intersection size divided by union size after the frozen deterministic Top-N tie rule"
+  },
+  "mechanism_rules": {
+    "economic_config_signature": "Canonical hash of decoded native config state after removing only feeClaimer and leftoverReceiver recipient pubkeys; no other config field removed.",
+    "within_config_pair": "both pools have the same economic_config_signature",
+    "cross_config_pair": "pools have different economic_config_signature values",
+    "creator_cluster": "exact native pool creator address only; no inferred funding graph"
+  },
+  "strata_reporting": {
+    "always_report_each_date": true,
+    "per_date_metrics": "Spearman rho, Kendall tau-b, pairwise inversion, lifecycle/Board-A availability; Top-20 metrics also reported when analyzable N >= 20",
+    "no_stratum_suppression": true
+  },
+  "holdout_selection": {
+    "timezone": "UTC",
+    "primary_date_strata": [
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
+    ],
+    "backup_date_stratum": "2026-11-27",
+    "date_interval": "[00:00:00Z, next-day 00:00:00Z)",
+    "disjoint_from_r1": true,
+    "discovery_source": "CoinGecko Megafilter, Solana network, meteora-dbc DEX, exact pool_created_at post-filter",
+    "effect_blind_discovery": "Persist identity/creation/quote fields only during cohort selection; do not persist or summarize price-change, return, volume, reserve-USD, FDV, or ranking fields from Megafilter.",
+    "hash_seed": "parent protocol lock SHA-256 + UTC stratum date + pool address",
+    "hash_function": "SHA-256",
+    "hash_order": "ascending hexadecimal digest",
+    "initial_wsol_presample_per_primary_date": 320,
+    "presample_expansion_chunk": 160,
+    "static_eligible_target_per_primary_date": 140,
+    "static_eligible_selection": "After deterministic hash ordering, decode successive wSOL candidates until 140 static-eligible pools are obtained or the stratum is exhausted. Selection never uses price/return/volume/activity outcomes.",
+    "backup_activation": "Activate 2026-11-27 only if the three primary strata yield fewer than 360 static-selected pools in total; use the same deterministic algorithm to bring static-selected total toward 420.",
+    "minimum_static_selected_to_continue": 330,
+    "preferred_static_selected": 420,
+    "no_single_date_share_over": 0.5
+  },
+  "static_eligibility": {
+    "network": "solana",
+    "dex_id": "meteora-dbc",
+    "quote_mint": "So11111111111111111111111111111111111111112",
+    "minimum_migration_quote_threshold_sol": 1,
+    "transfer_fee_bps": 0,
+    "token_types_allowed": [
+      0,
+      1
+    ],
+    "require_native_pool_decode": true,
+    "effect_fields_forbidden_for_selection": true
+  },
+  "sensitivity_rules": {
+    "participant_activity": [
+      ">=2 unique visible traders",
+      ">=3 native swaps"
+    ],
+    "token_type_split": "report SPL and Token-2022 separately",
+    "observation_divergence": "report with and without pools that have CoinGecko/native observation-boundary divergence",
+    "creator_cluster": "report creator-address concentration and a creator-balanced sensitivity",
+    "config_balance": "report config-signature concentration and a deterministic config-balanced sensitivity; primary unweighted result remains unchanged",
+    "confirmatory_horizon_seconds": 60,
+    "sensitivity_horizon_seconds": 120
+  },
+  "inference_lock": {
+    "holdout_effect_data_seen": false,
+    "championship_hypothesis_tested": false,
+    "rank_inversion_claim_authorized": false,
+    "lt_r7_authorized": false
+  },
+  "frozen_at": "2026-12-02T01:41:52.085Z",
+  "parent_protocol_file_sha256": "25BB648B4AD3BE90B6054E97F69CBED752DB3EC3F417C16965DD295FEA2C2FBB",
+  "annex_lock_sha256": "D298B2992FDE905E86D0F51582A8742AFE87B016DD4633C6C245B53062F66D3C"
+}

@@ -1,0 +1,60 @@
+{
+  "version": "LT-R6X-R3C-Analysis-Implementation-Lock-v1.0.0",
+  "status": "FROZEN_BEFORE_EFFECT_CALCULATION",
+  "parent_protocol_lock_sha256": "5BAAEA5DF1FD562369F0CE284DD6109A64B0030CFAB96478F91ED0D5D6263CE7",
+  "parent_annex_lock_sha256": "D298B2992FDE905E86D0F51582A8742AFE87B016DD4633C6C245B53062F66D3C",
+  "parent_cohort_lock_sha256": "50ADC78C7CB1204ECD66AC850CFF7E9CE09A4417BAF7167A8EBB03A60EA85A63",
+  "parent_evidence_lock_sha256": "53254C423BC915B7C178426527406658BA69D5B37E1DAAAD0C7556244B88A767",
+  "effect_statistics_seen_before_lock": false,
+  "horizons_seconds": [
+    30,
+    60,
+    120
+  ],
+  "state_rules": {
+    "active_through_horizon": "pool is in BC risk set only if no evtCurveComplete occurs at or before the horizon",
+    "board_b_state": "last native EvtSwap2 in chain order with elapsed_seconds <= horizon; return=(next_sqrt_price/start_sqrt_price)^2-1",
+    "board_c_state": "quote_reserve_raw from the same native horizon state; ranked as exact raw lamports",
+    "board_a_execution_price": "CoinGecko-defined SOL per base token: buy=from_quote_amount/to_base_amount; sell=to_quote_amount/from_base_amount",
+    "board_a_order": "native chain order of reconciled native EvtSwap2 events",
+    "board_a_return": "last reconciled CoinGecko execution price / first reconciled CoinGecko execution price - 1",
+    "board_a_observable": "at least two distinct fully reconciled CoinGecko-visible transaction signatures at or before horizon"
+  },
+  "observation_reconciliation": {
+    "group_key": "pool_address + transaction signature",
+    "full_signature_rule": "a signature is eligible for Board A only when native EvtSwap2 count equals CoinGecko trade-item count and every item can be bijectively reconciled",
+    "pair_primary_key": "same direction and exact wSOL quote-side raw amount (9 decimals)",
+    "pair_disambiguator": "within remaining candidates choose minimum absolute base-side raw-amount difference, then CoinGecko item id ascending; if the minimum difference is tied, mark the entire signature unresolved",
+    "coin_gecko_price_source": "always use CoinGecko amounts after reconciliation; native amounts are never substituted into Board A",
+    "unresolved_rule": "exclude unresolved CoinGecko signature from Board A and report it as observation-integrity divergence"
+  },
+  "metric_rules": {
+    "ranking_direction": "descending",
+    "top_n": 20,
+    "top_n_tie_break": "pool_address ascending only for exact Top-N size",
+    "spearman": "Pearson correlation of exact average ranks",
+    "kendall": "tau-b",
+    "pairwise_inversion": "discordant/(concordant+discordant); pairs tied in either metric excluded",
+    "top20_overlap": "intersection/20",
+    "top20_jaccard": "intersection/union",
+    "mechanism_test": "B-vs-C within-config inversion, cross-config inversion, and cross-minus-within delta"
+  },
+  "sensitivity_rules": {
+    "date_strata": "always report each UTC date",
+    "token_type_split": "report token_type 0 and 1 separately",
+    "participant_visible": "filter to >=2 unique traders among reconciled visible trades through horizon",
+    "participant_native": "filter to >=3 native EvtSwap2 events through horizon",
+    "observation_divergence": "flag pool if any native event through horizon is unreconciled OR any CoinGecko trade timestamp from T0 through horizon is unreconciled",
+    "config_balanced": "one deterministic pool per economic_config_signature in each risk set/comparison",
+    "creator_balanced": "one deterministic pool per exact native_creator in each risk set/comparison",
+    "balance_selection_hash": "SHA256(parent_annex_lock|balance_type|horizon|comparison|cluster_value|pool_address), choose ascending minimum"
+  },
+  "interpretation_rules": {
+    "hero_kill_trigger": "primary A-vs-C Top-20 overlap >=0.80 OR Spearman rho >=0.80; any mechanism-specific override requires separate human adjudication",
+    "weak_support": "effect exists but is unstable across 30s/60s, config-balanced sensitivity, or date strata",
+    "championship_candidate": "requires large A-vs-C disagreement surviving decomposition, date strata, config balancing and 60s confirmation without reliance on anomalous/exotic cases"
+  },
+  "descriptive_300s": "not computed because the sealed R3B evidence acquisition was explicitly capped at 120 seconds; 300s was descriptive-only and is excluded from the verdict",
+  "analysis_implementation_lock_sha256": "BC0FD8E44E4D32D4168F6A1704B8925E1265E681CD3F1250BF6EF8D064774C04",
+  "frozen_at": "2026-12-03T00:20:00.000Z"
+}

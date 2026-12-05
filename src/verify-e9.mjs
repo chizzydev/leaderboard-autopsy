@@ -11,9 +11,19 @@ const css = await read('public/assets/app.css');
 const reliability = await read('public/assets/reliability.js');
 const resilienceData = await read('public/assets/resilience-data.js');
 const manifest = JSON.parse(await read('public/resilience-manifest.json'));
+const auditIndex = JSON.parse(await read('public/audits/index.json'));
 
 assert.equal(manifest.schema_version, 'leaderboard-autopsy.resilience-manifest.v1');
-assert.equal(Object.keys(manifest.files).length, 5);
+const expectedResilienceUrls = new Set(['./audits/index.json']);
+for (const entry of auditIndex.audits) {
+  expectedResilienceUrls.add(entry.audit_url);
+  expectedResilienceUrls.add(entry.catalog_url);
+}
+assert.deepEqual(
+  new Set(Object.keys(manifest.files)),
+  expectedResilienceUrls,
+  'Resilience manifest must exactly follow the audit index payload set',
+);
 for (const [url, meta] of Object.entries(manifest.files)) {
   const rel = `public/${url.replace(/^\.\//, '')}`;
   const bytes = await readFile(resolve(root, rel));

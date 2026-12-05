@@ -1,3 +1,4 @@
+import { auditDateUtc, auditFileToken, auditScopeLabel, auditScopePhrase, formatAuditDateRange, isLockedBenchmark } from './audit-meta.js';
 const VIEW_META = Object.freeze({
   market: {
     label: 'Price',
@@ -34,35 +35,75 @@ const VIEW_META = Object.freeze({
 });
 
 
-export function auditContext(audit) {
-  const fresh = audit?.kind === 'latest_audit';
+export function auditContext(audit, indexEntry = null) {
+  const locked = isLockedBenchmark(audit);
+  const historical = !locked && indexEntry?.kind === 'verified_audit';
+  const fresh = !locked && !historical;
+  const completed = !locked;
   const pools = Number(audit?.cohort?.sealed_pools ?? 0);
   const dates = audit?.cohort?.dates_utc ?? [];
-  const dateLabel = fresh ? 'Dec 2, 2026' : 'Nov 28–30, 2026';
+  const dateLabel = formatAuditDateRange(audit);
+  const shortDateLabel = formatAuditDateRange(audit, { year: false });
   return {
     fresh,
-    badgeLabel: fresh ? 'Fresh audit' : 'Locked benchmark',
-    badgeTone: fresh ? 'fresh' : 'sealed',
+    historical,
+    completed,
+    locked,
+    badgeLabel: locked ? 'Locked benchmark' : historical ? 'Verified audit' : 'Fresh audit',
+    badgeTone: locked || historical ? 'sealed' : 'fresh',
     dateLabel,
-    heroProof: fresh
-      ? `${pools} launches. Same locked method. New completed day.`
-      : `${pools} launches. Rules locked before results.`,
-    noteLabel: fresh ? 'FRESH AUDIT' : 'LOCKED TEST SET',
-    noteStrong: fresh
-      ? `${dateLabel}. ${pools} launches. Evidence sealed before publication.`
-      : `${pools} launches. Rules locked before results.`,
-    noteText: fresh
-      ? 'We selected the launches before calculating the rankings, then sealed the Solana and CoinGecko evidence before analysis.'
-      : 'We chose the launches and locked the rules before calculating any winner rankings.',
-    marketKicker: fresh ? 'FRESH AUDIT · DEC 2, 2026' : 'LOCKED TEST SET',
-    scopeText: fresh
-      ? `${pools} eligible Meteora launches from Dec 2, 2026; not a trading signal`
-      : 'this locked Meteora test set; not a trading signal',
-    evidenceTitle: fresh ? 'A new completed day, sealed before the result.' : 'The rules were locked before the results.',
-    evidenceBody: fresh
-      ? 'This Dec 2 audit reused the locked selection rules and exact analysis math. The cohort, evidence and result were sealed in order before this result was approved for the product.'
-      : 'We chose the 420 launches and locked the timing and analysis rules before calculating any winner rankings. The full technical proof, hashes and method are available in the repository.',
+    shortDateLabel,
+    heroProof: locked
+      ? `${pools} launches. Rules locked before results.`
+      : historical
+        ? `${pools} launches. Same locked method. Previously verified day.`
+        : `${pools} launches. Same locked method. New completed day.`,
+    noteLabel: locked ? 'LOCKED TEST SET' : historical ? 'VERIFIED AUDIT' : 'FRESH AUDIT',
+    noteStrong: locked
+      ? `${pools} launches. Rules locked before results.`
+      : `${dateLabel}. ${pools} launches. Evidence sealed before publication.`,
+    noteText: locked
+      ? 'We chose the launches and locked the rules before calculating any winner rankings.'
+      : 'We selected the launches before calculating the rankings, then sealed the Solana and CoinGecko evidence before analysis.',
+    marketKicker: locked
+      ? 'LOCKED TEST SET'
+      : `${historical ? 'VERIFIED AUDIT' : 'FRESH AUDIT'} · ${dateLabel.toUpperCase()}`,
+    scopeText: locked
+      ? 'this locked Meteora test set; not a trading signal'
+      : `${pools} eligible Meteora launches from ${dateLabel}; not a trading signal`,
+    evidenceTitle: locked
+      ? 'The rules were locked before the results.'
+      : historical
+        ? 'A completed day, verified from sealed evidence.'
+        : 'A new completed day, sealed before the result.',
+    evidenceBody: locked
+      ? 'We chose the 420 launches and locked the timing and analysis rules before calculating any winner rankings. The full technical proof, hashes and method are available in the repository.'
+      : `This ${shortDateLabel} audit reused the locked selection rules and exact analysis math. The cohort, evidence and result were sealed in order before this result was approved for the product.`,
     dates,
+    auditDateUtc: auditDateUtc(audit),
+    fileToken: auditFileToken(audit),
+  };
+}
+
+export function buildReplicationNote(audit, auditIndex) {
+  if (isLockedBenchmark(audit)) return null;
+  const ctx = auditContext(audit);
+  const currentChanged = changedCount(audit, 'market', 'capital');
+  const benchmarkChanged = Number(auditIndex?.reference_benchmark?.market_to_capital_changed_count);
+  if (!Number.isFinite(benchmarkChanged)) {
+    return {
+      eyebrow: 'NEW DAY CHECK',
+      strong: 'The locked benchmark remains separate from this completed audit.',
+      text: `Same locked analysis math, separate cohort. The ${ctx.shortDateLabel} audit does not replace the benchmark.`,
+    };
+  }
+  const repeated = currentChanged === benchmarkChanged;
+  return {
+    eyebrow: 'NEW DAY CHECK',
+    strong: `The original locked test set also changed ${benchmarkChanged} of 20.`,
+    text: repeated
+      ? `Same locked analysis math, separate cohort. The ${ctx.shortDateLabel} audit repeated the headline result without replacing the benchmark.`
+      : `Same locked analysis math, separate cohort. The ${ctx.shortDateLabel} audit changed ${currentChanged} of 20 while the benchmark changed ${benchmarkChanged} of 20.`,
   };
 }
 
@@ -185,8 +226,7 @@ function autopsySummary(context) {
 }
 
 function supportedClaim(audit, context) {
-  const ctx = auditContext(audit);
-  const scope = ctx.fresh ? `the Dec 2, 2026 audit` : `the Nov 28–30, 2026 locked test set`;
+  const scope = auditScopePhrase(audit);
   return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change.`;
 }
 
@@ -253,15 +293,15 @@ function safeFileToken(value) {
   return cleanText(value, 'launch').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 42) || 'launch';
 }
 
-export function buildWinnerAudit(audit, catalog, poolAddress) {
+export function buildWinnerAudit(audit, catalog, poolAddress, indexEntry = null) {
   const autopsy = buildTokenAutopsy(audit, catalog, poolAddress);
-  const ctx = auditContext(audit);
+  const ctx = auditContext(audit, indexEntry);
   const mechanism = audit.mechanism?.['30'];
   if (!mechanism) throw new Error('Winner Audit requires the 30-second mechanism result.');
   const changed = changedCount(audit, 'market', 'capital');
   const chainOverlap = overlapCount(audit, 'market', 'chain');
-  const scope = ctx.fresh ? 'Dec 2, 2026 audit' : 'Nov 28–30, 2026 locked test set';
-  const scopeLabel = ctx.fresh ? 'LATEST AUDIT · DEC 2, 2026' : 'LOCKED TEST SET · NOV 28–30, 2026';
+  const scope = auditScopePhrase(audit, { includeArticle: false });
+  const scopeLabel = auditScopeLabel(audit, indexEntry);
   const shareText = `Leaderboard Autopsy — ${scope}: ${autopsy.symbol} ranked ${autopsy.price.rankLabel} by CoinGecko price change, ${autopsy.capital.rankLabel} by SOL in its Meteora launch curve after 30 seconds, and ${autopsy.chain.rankLabel} by Solana-native price change. In the same audit, ${changed} of 20 price winners changed when ranked by SOL in curve. Scoped audit result; not a trading signal.`;
   return {
     ...autopsy,
@@ -278,7 +318,7 @@ export function buildWinnerAudit(audit, catalog, poolAddress) {
     differentSetupLabel: ratePct(mechanism.cross_config_inversion_rate, 2),
     differentSetupPairs: Number(mechanism.cross_config_pairs),
     shareText,
-    fileName: `leaderboard-autopsy-${safeFileToken(autopsy.symbol)}-${ctx.fresh ? '2026-12-02' : '2026-11-28_30'}.svg`,
+    fileName: `leaderboard-autopsy-${safeFileToken(autopsy.symbol)}-${ctx.fileToken}.svg`,
     proof: {
       cohort: audit.methodology?.cohort_lock_sha256 ?? '',
       evidence: audit.methodology?.evidence_lock_sha256 ?? '',
@@ -394,7 +434,7 @@ export function buildCapitalAutopsy(audit, catalog) {
 
 function buildHeroCase(audit, catalog, kind) {
   const chosen = audit.hero_cases?.[kind];
-  if (!chosen) throw new Error(`Missing deterministic hero case: ${kind}`);
+  if (!chosen) return null;
   const row = audit.rows.find((item) => item.pool_address === chosen.pool_address);
   if (!row) throw new Error(`Hero case missing from audit rows: ${chosen.pool_address}`);
   const token = (catalog?.tokens ?? []).find((item) => item.pool_address === chosen.pool_address) ?? {};
@@ -410,7 +450,7 @@ function buildHeroCase(audit, catalog, kind) {
   };
 }
 
-export function buildMechanismReveal(audit, catalog) {
+export function buildMechanismReveal(audit, catalog, indexEntry = null) {
   const m = audit.mechanism?.['30'];
   if (!m) throw new Error('Missing 30s mechanism result');
   return {
@@ -436,9 +476,9 @@ export function buildMechanismReveal(audit, catalog) {
       demotion: buildHeroCase(audit, catalog, 'demotion'),
       promotion: buildHeroCase(audit, catalog, 'promotion'),
     },
-    caveat: audit.kind === 'latest_audit'
-      ? 'This result comes from the completed Dec 2 fresh audit. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.'
-      : 'This result comes from this tested set of Meteora launches, most of which used Token-2022. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.',
+    caveat: isLockedBenchmark(audit)
+      ? 'This result comes from this tested set of Meteora launches, most of which used Token-2022. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.'
+      : `This result comes from the completed ${formatAuditDateRange(audit)} ${indexEntry?.kind === 'verified_audit' ? 'verified audit' : 'fresh audit'}. It does not prove that every Solana leaderboard behaves this way. “SOL in curve” means SOL still held in the launch curve after 30 seconds—not total money spent and not a prediction of future returns.`,
   };
 }
 
@@ -498,7 +538,7 @@ export function buildComparison(audit, stage) {
   };
 }
 
-export function buildViewModel(audit, catalog, stage = 'market') {
+export function buildViewModel(audit, catalog, stage = 'market', indexEntry = null) {
   if (stage === 'capital-autopsy') {
     return {
       stage,
@@ -532,7 +572,7 @@ export function buildViewModel(audit, catalog, stage = 'market') {
       leaderboard: [],
       comparison: buildComparison(audit, stage),
       mode: 'mechanism',
-      mechanism: buildMechanismReveal(audit, catalog),
+      mechanism: buildMechanismReveal(audit, catalog, indexEntry),
       benchmark: {
         title: audit.title,
         sealedPools: audit.cohort.sealed_pools,

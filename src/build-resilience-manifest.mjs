@@ -1,17 +1,28 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { posix, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const files = [
-  'public/audits/index.json',
-  'public/audits/latest-audit-2026-12-02.json',
-  'public/audits/sealed-benchmark.json',
-  'public/catalog/latest-token-metadata-2026-12-02.json',
-  'public/catalog/sealed-token-metadata.json',
-];
+const indexRelative = 'public/audits/index.json';
+const index = JSON.parse(await readFile(resolve(root, indexRelative), 'utf8'));
+if (!Array.isArray(index.audits) || !index.audits.length) throw new Error('Audit index has no completed audits.');
+
+function publicRelative(url) {
+  const value = String(url ?? '');
+  if (!value.startsWith('./')) throw new Error(`Audit index URL must be relative: ${value}`);
+  const relative = posix.normalize(value.slice(2));
+  if (relative.startsWith('../') || relative === '..') throw new Error(`Audit index URL escapes public root: ${value}`);
+  return `public/${relative}`;
+}
+
+const governed = new Set([indexRelative]);
+for (const entry of index.audits) {
+  governed.add(publicRelative(entry.audit_url));
+  governed.add(publicRelative(entry.catalog_url));
+}
+
 const entries = {};
-for (const relative of files) {
+for (const relative of [...governed].sort()) {
   const bytes = await readFile(resolve(root, relative));
   entries[`./${relative.replace(/^public\//, '')}`] = {
     sha256: createHash('sha256').update(bytes).digest('hex').toUpperCase(),

@@ -1,0 +1,32 @@
+{
+  "version": "LeaderboardAutopsy-E6B-Fresh-Evidence-v1.0.0",
+  "outcome": "PASS",
+  "parent_protocol_lock_sha256": "5BAAEA5DF1FD562369F0CE284DD6109A64B0030CFAB96478F91ED0D5D6263CE7",
+  "analysis_semantics_parent_annex_lock_sha256": "D298B2992FDE905E86D0F51582A8742AFE87B016DD4633C6C245B53062F66D3C",
+  "parent_cohort_lock_sha256": "AD79FA3605428E9759A5DD9BDB63F596F21AC9804AAE0755223245A5E9499472",
+  "evidence_lock_sha256": "E0F4C0CC50DC1F1034748B6CE24F92284B09100979AA2958449645B4B975E83F",
+  "counts": {
+    "sealed_pools": 140,
+    "pool_status_counts": {
+      "ACQUIRED": 140
+    },
+    "config_count": 67,
+    "mint_count": 140,
+    "rpc_calls": 10179,
+    "rpc_http_retries": 0,
+    "rpc_transport_retries": 1,
+    "rpc_json_rate_retries": 0,
+    "rpc_operation_retries": 0,
+    "rpc_checkpoint_hits": 0,
+    "coingecko_calls": 146,
+    "coingecko_retries": 2,
+    "coingecko_errors": 0,
+    "coingecko_checkpoint_hits": 0
+  },
+  "inference_lock": {
+    "championship_effect_computed": false,
+    "rank_inversion_computed": false,
+    "top20_computed": false,
+    "lt_r7_authorized": false
+  }
+}

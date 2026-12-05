@@ -1,0 +1,38 @@
+{
+  "version": "LeaderboardAutopsy-E6B-Fresh-Evidence-v1.0.0",
+  "parent_protocol_lock_sha256": "5BAAEA5DF1FD562369F0CE284DD6109A64B0030CFAB96478F91ED0D5D6263CE7",
+  "analysis_semantics_parent_annex_lock_sha256": "D298B2992FDE905E86D0F51582A8742AFE87B016DD4633C6C245B53062F66D3C",
+  "parent_cohort_lock_sha256": "AD79FA3605428E9759A5DD9BDB63F596F21AC9804AAE0755223245A5E9499472",
+  "sealed_pool_count": 140,
+  "acquisition_rules": {
+    "solana_commitment": "finalized",
+    "max_supported_transaction_version": 1,
+    "signature_source": "getSignaturesForAddress(pool address), newest-to-oldest until before pool_created_at - 30s",
+    "native_t0": "first successful EvtSwap2 root with inferred pre-swap quote reserve = 0",
+    "native_max_horizon_seconds": 120,
+    "coin_gecko_board_a_feed": "pool trades/range, token=base, include_anomalous=false",
+    "coin_gecko_envelope": "native T0 - 2s through native T0 + 122s",
+    "effect_statistics_computed": false
+  },
+  "file_sha256": {
+    "data/verified_sealed_cohort.csv": "1253B75D619C7D75302448BD3C5B3C19E62F7A05FAFD1C0FCAED91C2D0E49906",
+    "data/config_static_evidence.csv": "FC20F888CE9FD85620A8BD67598248381349DEF7D8B61FA560130C6727E81DD6",
+    "data/mint_decimal_evidence.csv": "832C799839A11764EC2C60D86F195D715C0A9861AA2AF84A8F89BDD25C807814",
+    "data/pool_native_acquisition.csv": "33706D7809605195F9D6B0466BD2A23BA4BA41752640E0B13DC2A6F93F330617",
+    "data/native_swap_events.csv": "D749C7A633595CE5AB2BDC2DF56E5A52FD98A0EE44758E958FD5DA99AEC901F5",
+    "data/curve_complete_events.csv": "F79207BD749A1D3176469F0D2934681A32B126328441AC80C4B5D911CD1ABC93",
+    "data/coingecko_market_trades.csv": "775F09D937F1977155DB952A1B8F4DA2DCA5CD98E4B36154524640C593CABA3D",
+    "data/observation_signature_mapping.csv": "2E51BCF1FE2FB7F19A8D3F729B42286198A1D38C2228C0AF3D574E646E989FCE",
+    "evidence/signature_windows.jsonl": "DC799BDDB7F5D56250FF02FF8AE248B26D012289E2E1939A03526E64C9C5F6A6",
+    "evidence/transaction_event_evidence.jsonl": "03B16C0FD574E31AEF5B561D19131306CE83719B6E5C28B841639A018F8123B7",
+    "evidence/coingecko_raw_ranges.jsonl": "A14BD5FAFEBE2A97363116935772A1CC8191424500EAB33872B8A81EE5CFEEA0"
+  },
+  "evidence_lock_sha256": "E0F4C0CC50DC1F1034748B6CE24F92284B09100979AA2958449645B4B975E83F",
+  "inference_lock": {
+    "championship_effect_computed": false,
+    "rank_inversion_computed": false,
+    "top20_computed": false,
+    "lt_r7_authorized": false
+  },
+  "sealed_at": "2026-12-04T20:26:34.131Z"
+}

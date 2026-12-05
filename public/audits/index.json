@@ -1,16 +1,38 @@
 {
   "schema_version": "leaderboard-autopsy.audit-index.v1",
-  "default_audit_id": "latest-audit-2026-12-02",
+  "default_audit_id": "latest-audit-2026-12-03",
+  "reference_benchmark": {
+    "audit_id": "sealed-benchmark-2026-11-28_30",
+    "market_to_capital_changed_count": 19,
+    "market_to_chain_overlap_count": 18
+  },
+  "history": {
+    "method_version": "meteora-dbc-wsol-e6b-v1",
+    "latest_verified_date_utc": "2026-12-03",
+    "verified_audit_count": 2
+  },
   "audits": [
     {
-      "audit_id": "latest-audit-2026-12-02",
+      "audit_id": "latest-audit-2026-12-03",
       "kind": "latest_audit",
       "status": "FRESH",
       "label": "Latest Audit",
-      "date_label": "Dec 2, 2026",
+      "date_label": "Dec 3, 2026",
+      "audit_date_utc": "2026-12-03",
       "short_note": "140 launches · new completed day",
+      "audit_url": "./audits/audit-2026-12-03.json",
+      "catalog_url": "./catalog/token-metadata-2026-12-03.json"
+    },
+    {
+      "audit_id": "latest-audit-2026-12-02",
+      "kind": "verified_audit",
+      "status": "VERIFIED",
+      "label": "Verified Audit",
+      "date_label": "Dec 2, 2026",
+      "short_note": "140 launches · verified completed day",
       "audit_url": "./audits/latest-audit-2026-12-02.json",
-      "catalog_url": "./catalog/latest-token-metadata-2026-12-02.json"
+      "catalog_url": "./catalog/latest-token-metadata-2026-12-02.json",
+      "audit_date_utc": "2026-12-02"
     },
     {
       "audit_id": "sealed-benchmark-2026-11-28_30",
@@ -25,9 +47,9 @@
   ],
   "continuity": {
     "sealed_benchmark_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5",
-    "latest_candidate_sha256": "2B93933A256EC49702BFE6200BD96409382B2C0FBD2EA4D4C21D28DDE5187112",
-    "latest_cohort_lock_sha256": "6CA283EFA90919FA619148E21AEFEDD63B9DA339512E0A25EC011F819932DE79",
-    "latest_evidence_lock_sha256": "266DA5C55A6ACA4BCED4EEA05395C0A16B82B3AD52DFFF9273369BA32E490F63",
-    "latest_result_lock_sha256": "C26C2D0F13789AA0D186556A30F2BDA479F5AC444C76C9D4F65AE61E3A025F4B"
+    "latest_candidate_sha256": "89723B9C28210CFEEA105398EEE118E027A60DDEA14BE67ED3DB87EF32E7800C",
+    "latest_cohort_lock_sha256": "AD79FA3605428E9759A5DD9BDB63F596F21AC9804AAE0755223245A5E9499472",
+    "latest_evidence_lock_sha256": "E0F4C0CC50DC1F1034748B6CE24F92284B09100979AA2958449645B4B975E83F",
+    "latest_result_lock_sha256": "CAD7BE9B707F13F21BCC982558FB80C02E2AA030468B010C20EC3CE62B7DADAB"
   }
 }

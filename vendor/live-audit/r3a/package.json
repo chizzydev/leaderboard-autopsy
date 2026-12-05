@@ -1,0 +1,11 @@
+{
+  "name": "lt-r6x-r3a-sealed-holdout-cohort",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@meteora-ag/dynamic-bonding-curve-sdk": "2.0.1",
+    "@solana/web3.js": "1.98.4"
+  }
+}
