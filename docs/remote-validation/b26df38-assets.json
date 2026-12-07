@@ -1,0 +1,132 @@
+{
+  "commit": "b26df38b1a842af9027e0d40b76c33d716c0a367",
+  "checkedAt": "2026-12-07T15:19:29.280Z",
+  "results": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "expected": "dcd9696cc74cf61e9c9adbf3d0a0aade30300b277f28d4d0a7dcf0b5369c5d7b",
+      "actual": "dcd9696cc74cf61e9c9adbf3d0a0aade30300b277f28d4d0a7dcf0b5369c5d7b",
+      "match": true
+    },
+    {
+      "file": "proof.html",
+      "status": 200,
+      "expected": "258efb94ddc6b752fce84f1b39c90ced4d09802a0c795c0abb0b16b0c166f459",
+      "actual": "258efb94ddc6b752fce84f1b39c90ced4d09802a0c795c0abb0b16b0c166f459",
+      "match": true
+    },
+    {
+      "file": "assets/app.js",
+      "status": 200,
+      "expected": "62fb1386cd75f50c6d628fcad6bc0dac831a7bbe354eeedc8d8072d01ff53ed5",
+      "actual": "62fb1386cd75f50c6d628fcad6bc0dac831a7bbe354eeedc8d8072d01ff53ed5",
+      "match": true
+    },
+    {
+      "file": "assets/app.css",
+      "status": 200,
+      "expected": "b8e38a3992123ecf08a582647ba882af6c2a1aa3309165a31b818a7479959dcd",
+      "actual": "b8e38a3992123ecf08a582647ba882af6c2a1aa3309165a31b818a7479959dcd",
+      "match": true
+    },
+    {
+      "file": "assets/ui-model.js",
+      "status": 200,
+      "expected": "5139aed1f850de283d98500f3516cffc546674251dc5bf614ad872f8aed98495",
+      "actual": "5139aed1f850de283d98500f3516cffc546674251dc5bf614ad872f8aed98495",
+      "match": true
+    },
+    {
+      "file": "assets/proof.js",
+      "status": 200,
+      "expected": "e798ea2ec98a99afed7e99d922ea150cec535f54c3d5364a46da94c636fadc89",
+      "actual": "e798ea2ec98a99afed7e99d922ea150cec535f54c3d5364a46da94c636fadc89",
+      "match": true
+    },
+    {
+      "file": "assets/proof.css",
+      "status": 200,
+      "expected": "f299345d821d1248285db5ca7b13d748d98176e7198118dd4e16b80dfae107a5",
+      "actual": "f299345d821d1248285db5ca7b13d748d98176e7198118dd4e16b80dfae107a5",
+      "match": true
+    },
+    {
+      "file": "assets/reliability.js",
+      "status": 200,
+      "expected": "8b62f2d8bdecc8301955ebffab0835412327e6c0dab8440aea4bb59037d0ed05",
+      "actual": "8b62f2d8bdecc8301955ebffab0835412327e6c0dab8440aea4bb59037d0ed05",
+      "match": true
+    },
+    {
+      "file": "assets/resilience-data.js",
+      "status": 200,
+      "expected": "01cc1a0fa384948a6b2aaedaaa3ad84e7ee985e09b06c61e8b13bda6b877be62",
+      "actual": "01cc1a0fa384948a6b2aaedaaa3ad84e7ee985e09b06c61e8b13bda6b877be62",
+      "match": true
+    },
+    {
+      "file": "audits/index.json",
+      "status": 200,
+      "expected": "02dbbcc701687dce30918e9794c499b4be4ba793ff8aea0597b0a0023b539425",
+      "actual": "02dbbcc701687dce30918e9794c499b4be4ba793ff8aea0597b0a0023b539425",
+      "match": true
+    },
+    {
+      "file": "audits/audit-2026-12-06.json",
+      "status": 200,
+      "expected": "8a643cd22177882dc0bbce0d61257ef3a945c31e157d3f4833aa2cda21ce6ccd",
+      "actual": "8a643cd22177882dc0bbce0d61257ef3a945c31e157d3f4833aa2cda21ce6ccd",
+      "match": true
+    },
+    {
+      "file": "catalog/token-metadata-2026-12-06.json",
+      "status": 200,
+      "expected": "0dcc5829e22142ae925e1b8168e2b1166ba7ff16aeedc635700c2884174c4bdd",
+      "actual": "0dcc5829e22142ae925e1b8168e2b1166ba7ff16aeedc635700c2884174c4bdd",
+      "match": true
+    },
+    {
+      "file": "audits/audit-2026-12-03.json",
+      "status": 200,
+      "expected": "282797f41a73e953841abbddb86810bfad801c1caa8a20502327165578211b16",
+      "actual": "282797f41a73e953841abbddb86810bfad801c1caa8a20502327165578211b16",
+      "match": true
+    },
+    {
+      "file": "catalog/token-metadata-2026-12-03.json",
+      "status": 200,
+      "expected": "2614743e15613065438c36779012cf76e3492fc690b8be0c3f8e6d005ad25c79",
+      "actual": "2614743e15613065438c36779012cf76e3492fc690b8be0c3f8e6d005ad25c79",
+      "match": true
+    },
+    {
+      "file": "audits/latest-audit-2026-12-02.json",
+      "status": 200,
+      "expected": "b7000f602a6aae5d59ff2c003170957edf2905f0d6e3594cab446e4f890f9927",
+      "actual": "b7000f602a6aae5d59ff2c003170957edf2905f0d6e3594cab446e4f890f9927",
+      "match": true
+    },
+    {
+      "file": "catalog/latest-token-metadata-2026-12-02.json",
+      "status": 200,
+      "expected": "0e65465783d7327a9b57c1ee8e200653609ee653c1d1617886f6f2a092ba62f7",
+      "actual": "0e65465783d7327a9b57c1ee8e200653609ee653c1d1617886f6f2a092ba62f7",
+      "match": true
+    },
+    {
+      "file": "audits/sealed-benchmark.json",
+      "status": 200,
+      "expected": "70fa47d6c1d190f189d55e019171af7c26dd233733255948f70f65fa8c80f7b5",
+      "actual": "70fa47d6c1d190f189d55e019171af7c26dd233733255948f70f65fa8c80f7b5",
+      "match": true
+    },
+    {
+      "file": "catalog/sealed-token-metadata.json",
+      "status": 200,
+      "expected": "f31c6190389adef6db1a1a533e745150d08f0b9ea3529dcb69ff327eb78ae14e",
+      "actual": "f31c6190389adef6db1a1a533e745150d08f0b9ea3529dcb69ff327eb78ae14e",
+      "match": true
+    }
+  ]
+}

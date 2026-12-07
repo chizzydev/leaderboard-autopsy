@@ -1155,6 +1155,7 @@ function updateAuditContext() {
   els.evidenceLock.textContent = `Evidence lock ${compactAddress(methodology.evidence_lock_sha256, 10, 8)}`;
   els.lock.textContent = `Result lock ${compactAddress(methodology.result_lock_sha256, 10, 8)}`;
   renderAuditPicker();
+  renderDayComparison();
 }
 
 function renderClaimCheck(poolAddress = null) {
@@ -1198,9 +1199,15 @@ document.querySelector('#copy-publication').addEventListener('click', async () =
 document.querySelector('#share-publication').addEventListener('click', event => {
   if(state.currentClaimCheck)openWinnerAudit(state.currentClaimCheck.launch.poolAddress,event.target);
 });
-document.querySelector('#day-comparison').addEventListener('toggle', async event => {
-  if (!event.target.open || event.target.dataset.loaded || !state.auditIndex) return;
+async function renderDayComparison() {
+  const panel=document.querySelector('#day-comparison');
+  if (!panel.open || panel.dataset.loaded || panel.dataset.loading) return;
   const content=document.querySelector('#day-comparison-content');
+  if (!state.auditIndex) {
+    content.textContent='Loading the audit inventory…';
+    return;
+  }
+  panel.dataset.loading='true';
   content.textContent='Verifying completed audit files…';
   try {
     const entries=state.auditIndex.audits.filter(e=>e.kind!=='sealed_benchmark');
@@ -1215,9 +1222,11 @@ document.querySelector('#day-comparison').addEventListener('toggle', async event
     });
     content.replaceChildren(table);
     if(audits.some(a=>a.source==='cache')){const note=document.createElement('p');note.textContent='Some rows use SHA-256 verified browser copies because their network refresh failed.';content.append(note);}
-    event.target.dataset.loaded='true';
+    panel.dataset.loaded='true';
   } catch {content.textContent='Completed-day comparison unavailable. Close and reopen to retry; no missing day is inferred.';}
-});
+  finally {delete panel.dataset.loading;}
+}
+document.querySelector('#day-comparison').addEventListener('toggle', renderDayComparison);
 
 const CACHE_KINDS = Object.freeze({ index: 'index', audit: 'audit', catalog: 'catalog' });
 
