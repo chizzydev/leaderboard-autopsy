@@ -1,0 +1,76 @@
+{
+  "sha": "f6a9bcc432c18da0b29574cf2f86569a74964868",
+  "time": "2026-12-07T06:30:40.593Z",
+  "checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "expected": "ecf3280b379e2674de7adc55ce307a74db590a196c3ed8d381f4e1c1b896201d",
+      "actual": "ecf3280b379e2674de7adc55ce307a74db590a196c3ed8d381f4e1c1b896201d",
+      "match": true
+    },
+    {
+      "path": "assets/app.js",
+      "status": 200,
+      "expected": "fba75d268f250e2846fd883958de68f760e47315aade594dc9e3ff1f54a08355",
+      "actual": "fba75d268f250e2846fd883958de68f760e47315aade594dc9e3ff1f54a08355",
+      "match": true
+    },
+    {
+      "path": "assets/app.css",
+      "status": 200,
+      "expected": "47915cea53654a7246d0639fa639ea4d1713af62f7e0cf1728a3d1c6779756dd",
+      "actual": "47915cea53654a7246d0639fa639ea4d1713af62f7e0cf1728a3d1c6779756dd",
+      "match": true
+    },
+    {
+      "path": "assets/ui-model.js",
+      "status": 200,
+      "expected": "4d7fe4ed4882b869397f9ac7a876223a2f47a3ef92788c6956ab08842ae84a42",
+      "actual": "4d7fe4ed4882b869397f9ac7a876223a2f47a3ef92788c6956ab08842ae84a42",
+      "match": true
+    },
+    {
+      "path": "proof.html",
+      "status": 200,
+      "expected": "7e6e6918a88e24b9733ea7bf374f05dbc8b35c2eb9212b9b9ccdef27073f4b1b",
+      "actual": "7e6e6918a88e24b9733ea7bf374f05dbc8b35c2eb9212b9b9ccdef27073f4b1b",
+      "match": true
+    },
+    {
+      "path": "assets/proof.js",
+      "status": 200,
+      "expected": "55af66bfc4acbc3d4b96c296bcaf21c47aa51ba755815433eaf195d812a6a5f6",
+      "actual": "55af66bfc4acbc3d4b96c296bcaf21c47aa51ba755815433eaf195d812a6a5f6",
+      "match": true
+    },
+    {
+      "path": "assets/proof.css",
+      "status": 200,
+      "expected": "5b9ded50207e7cdaf4ba815ee9e8cc9f94e94ebc3b729f15c4c8a11cd6e3f6cb",
+      "actual": "5b9ded50207e7cdaf4ba815ee9e8cc9f94e94ebc3b729f15c4c8a11cd6e3f6cb",
+      "match": true
+    },
+    {
+      "path": "assets/audit-meta.js",
+      "status": 200,
+      "expected": "36913e0a92818c32bb1c1499aebe1170ff7d2786f0fcc107da08c6ca1aa4497a",
+      "actual": "36913e0a92818c32bb1c1499aebe1170ff7d2786f0fcc107da08c6ca1aa4497a",
+      "match": true
+    },
+    {
+      "path": "audits/index.json",
+      "status": 200,
+      "expected": "593646bc9926e05cd0ce369c89f5632f6ef949c2c0bceb8633631606bdead709",
+      "actual": "593646bc9926e05cd0ce369c89f5632f6ef949c2c0bceb8633631606bdead709",
+      "match": true
+    },
+    {
+      "path": "assets/resilience-data.js",
+      "status": 200,
+      "expected": "3e31630e6b1171b3500eae2e27eb74609b00bffeb5c523cebc013dd29c344c29",
+      "actual": "3e31630e6b1171b3500eae2e27eb74609b00bffeb5c523cebc013dd29c344c29",
+      "match": true
+    }
+  ]
+}

@@ -14,6 +14,8 @@ async function read(url){
 }
 async function show(){
  const request=++generation;
+ for(const id of ['population','identity','state','claim','result'])$(id).replaceChildren();
+ $('json').removeAttribute('href');$('catalog').removeAttribute('href');
  try {
   $('status').textContent='Loading selected audit…';
   const entry=entries.find(e=>e.audit_id===$('audit').value);
@@ -32,4 +34,4 @@ async function show(){
   $('status').textContent='Loaded dated derived research. Original source replay boundary is explained below.';
  }catch(error){if(request!==generation)return;for(const id of ['population','identity','state','claim','result'])$(id).replaceChildren();$('json').removeAttribute('href');$('catalog').removeAttribute('href');$('status').textContent='Evidence could not be loaded or verified. Retry the audit selector or return to the main app; no result is inferred from a failed request.';}
 }
-try{const index=await read('./audits/index.json');entries=index.audits;for(const e of entries){const o=document.createElement('option');o.value=e.audit_id;o.textContent=e.date_label;$('audit').append(o);}$('audit').value=index.default_audit_id;$('audit').addEventListener('change',show);await show();}catch{$('status').textContent='Audit inventory unavailable. Return to the main app to use its verified cache fallback.';}
+try{const index=await read('./audits/index.json');entries=index.audits;for(const e of entries){const o=document.createElement('option');o.value=e.audit_id;o.textContent=e.date_label;$('audit').append(o);}const requested=new URLSearchParams(location.search).get('audit');$('audit').value=entries.some(e=>e.audit_id===requested)?requested:index.default_audit_id;$('audit').addEventListener('change',show);await show();}catch{$('status').textContent='Audit inventory unavailable. Return to the main app to use its verified cache fallback.';}

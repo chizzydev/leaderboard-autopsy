@@ -917,3 +917,5 @@ html[data-audit-stage="mechanism"] .replication-note {
 @media(max-width:420px){.board-header>span:first-child{font-size:8px;letter-spacing:0}.leader-row small{overflow-wrap:anywhere}}
 
 #winner-audit-identity{overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+
+.editorial-consequence{max-width:65ch;font-size:17px;line-height:1.5;font-weight:600;color:#285740}

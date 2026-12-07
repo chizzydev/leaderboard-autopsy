@@ -6,7 +6,7 @@ In the completed **December 3, 2026** cohort, **18 of 20 price winners changed**
 
 [Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 3 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-03.json)
 
-**Local candidate:** these engineering changes have not been deployed. Run locally to inspect `/proof.html`. Production still serves the previously judged version.
+[Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html). The championship trust-chain changes are deployed; critical production assets were compared byte-for-byte with the promoted commit.
 
 **Demo video:** not recorded or published. This remains a submission requirement. [Prepared 2:45 path](docs/DEMO-PATH.md).
 
@@ -44,11 +44,11 @@ Finalized history, decoded Meteora events and configuration identities reconstru
 
 ## Verify the result
 
-The candidate’s `/proof.html` follows population → exact launch → normalized measurements → formulas → overlap → limits. It calculates the headline from linked Top 20 arrays. `npm run ci` rebuilds derived artifacts, checks frozen results, tests population/identity contracts, scans credential patterns and checks source/browser-model identity.
+The live `/proof.html` follows population → exact launch → normalized measurements → formulas → overlap → limits. It calculates the headline from linked Top 20 arrays. `npm run ci` rebuilds derived artifacts, checks frozen results, tests population/identity contracts, scans credential patterns and checks source/browser-model identity.
 
 Public artifacts permit downstream arithmetic reproduction. Original RPC checkpoints and paid API responses are not shipped; complete historical source-to-state replay remains unavailable publicly. Hashes are integrity references, not proof of empirical truth. Method and authorized reruns avoid assuming permission to redistribute reusable paid datasets.
 
-Historical Pump evidence exists locally. Its validation card is withheld in this candidate pending public derivation and rights review. No replacement cohort was acquired.
+Historical Pump evidence exists locally. Its validation card is withheld from the judged product pending public derivation and rights review. No replacement cohort was acquired.
 
 ## Method and limits
 
@@ -61,10 +61,10 @@ The focused advantage over a price-only dashboard is an identified replacement s
 
 ## Publication and build chronology
 
-Dated Dec 2 and Dec 3 audits remain separate from the immutable November 28–30 benchmark. The Living Audit work-root context is repaired locally. Scheduling remains guarded; unattended daily publication has **not** been demonstrated. GitHub acceptance and a real acquisition → seal → publication → CI run need an authorized remote push and private worker credentials/runtime.
+Dated Dec 2 and Dec 3 audits remain separate from the immutable November 28–30 benchmark. GitHub accepted the repaired Living Audit workflow and created its refresh job. Scheduling remains guarded; unattended daily publication has **not** been demonstrated. The authorized Dec 6 validation attempt stopped before acquisition because the workflow had no COINGECKO_API_KEY; SOLANA_RPC_URL was also empty. No seal or publication occurred. Repository credentials must be configured by the owner before another genuine validation.
 
 Public history begins Dec 4 with imported work; Dec 5 adds completed-audit/robustness work and Dec 7 adds Pump integration. This Dec 7 engineering round repairs populations, attribution, identity transport, evidence access and packaging. Observation dates are not build dates. The owner must substantiate any pre-December components and separate eligible December work before submission; repository history alone does not settle it.
 
-Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post. No submission, social post, final recording, push or deployment was performed.
+Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post. The engineering branch and main were pushed normally and Railway deployed. No submission, social post or final recording was performed.
 
 [Engineering history](docs/ENGINEERING-HISTORY.md) · [A–C ledger](docs/CHAMPIONSHIP-LEDGER.md)
