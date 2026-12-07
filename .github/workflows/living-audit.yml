@@ -28,11 +28,14 @@ jobs:
       COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
       INPUT_AUDIT_DATE: ${{ inputs.audit_date }}
-      LIVING_AUDIT_WORK_ROOT: ${{ runner.temp }}/leaderboard-autopsy-living
       LIVING_AUDIT_RPC_GAP_MS: '750'
       GH_TOKEN: ${{ github.token }}
 
     steps:
+      - name: Resolve private acquisition work root
+        shell: bash
+        run: echo "LIVING_AUDIT_WORK_ROOT=${RUNNER_TEMP}/leaderboard-autopsy-living" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0

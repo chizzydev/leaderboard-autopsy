@@ -160,8 +160,14 @@ function makeRow(item, vm) {
   const rank = document.createElement('span');
   rank.className = 'rank';
   rank.textContent = String(item.rank).padStart(2, '0');
+  rank.title = 'Sample position; native rank: ' + (item.nativeRank ?? item.targetRank ?? item.rank);
 
   const identity = makeIdentity(item);
+  if (vm.mode !== 'autopsy' && vm.view !== 'market') {
+    const native = document.createElement('small');
+    native.textContent = 'Native rank #' + item.nativeRank + ' among ' + vm.benchmark.primaryRiskSet + ' ungraduated pools';
+    identity.append(native);
+  }
 
   const metric = document.createElement('span');
   metric.className = 'metric';
@@ -802,7 +808,7 @@ function renderPumpControl() {
 
 function renderMechanism(vm) {
   renderRobustness();
-  renderPumpControl();
+  // Withheld pending inspectable public provenance and rights review.
   els.mechanismGrid.replaceChildren();
   els.mechanismGrid.hidden = true;
 
@@ -940,6 +946,11 @@ function openWinnerAudit(poolAddress, opener = document.activeElement) {
   els.winnerAuditDifferentSetup.textContent = card.differentSetupLabel;
   els.winnerAuditProof.textContent = `Cohort ${compactAddress(card.proof.cohort, 10, 8)} · Evidence ${compactAddress(card.proof.evidence, 10, 8)} · Result ${compactAddress(card.proof.result, 10, 8)}`;
   els.winnerAuditAttribution.textContent = card.attribution;
+  const identity = document.querySelector('#winner-audit-identity');
+  identity.textContent = `Pool: ${card.poolAddress}. 30s ranks: price among ${card.population.observable} market-observable pools; native SOL/price among ${card.population.active} ungraduated pools.`;
+  const source = document.querySelector('#winner-audit-source');
+  source.href = card.evidenceUrl;
+  source.textContent = 'Inspect this exact audit';
   els.winnerAuditBoundary.textContent = card.boundary;
   els.copyWinnerAuditStatus.textContent = '';
   els.downloadWinnerAuditStatus.textContent = '';
@@ -1104,6 +1115,7 @@ function updateAuditContext() {
   els.auditStatusBadge.classList.toggle('sealed', !ctx.fresh);
   els.auditStatusText.textContent = ctx.badgeLabel;
   els.heroProof.textContent = ctx.heroProof;
+  document.querySelector('#population-note').textContent = ctx.scopeText;
   els.heroNoteLabel.textContent = ctx.noteLabel;
   els.heroNoteStrong.textContent = ctx.noteStrong;
   els.heroNoteText.textContent = ctx.noteText;

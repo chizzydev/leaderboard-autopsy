@@ -1,4 +1,4 @@
-import { auditDateUtc, auditFileToken, auditScopeLabel, auditScopePhrase, formatAuditDateRange, isLockedBenchmark } from './audit-meta.js';
+import { auditArtifactFile, auditDateUtc, auditFileToken, auditScopeLabel, auditScopePhrase, formatAuditDateRange, isLockedBenchmark } from './audit-meta.js';
 const VIEW_META = Object.freeze({
   market: {
     label: 'Price',
@@ -35,6 +35,19 @@ const VIEW_META = Object.freeze({
 });
 
 
+export function populationScope(audit, horizon = 30) {
+  const selected = Number(audit.cohort.sealed_pools);
+  const active = horizon === 30 ? audit.rows.filter(r => r.active).length : Number(audit.overall[String(horizon)].B_vs_C.n);
+  const observable = horizon === 30 ? audit.rows.filter(r => r.active && r.market_observable).length : Number(audit.overall[String(horizon)].A_vs_C.n);
+  return { selected, active, observable, graduated: selected - active, unavailable: active - observable,
+    label: `${selected} selected; ${selected-active} graduated by 30s; ${active} ungraduated; ${observable} market-observable (${active-observable} further pools lack a usable price comparison). Board numbers are positions within the market-observable sample. Native SOL and price ranks use all ${active} ungraduated pools at 30s.` };
+}
+
+export function evidenceUrl(audit) {
+  const file = auditArtifactFile(audit);
+  return `https://leaderboard-autopsy-production.up.railway.app/audits/${file}`;
+}
+
 export function auditContext(audit, indexEntry = null) {
   const locked = isLockedBenchmark(audit);
   const historical = !locked && indexEntry?.kind === 'verified_audit';
@@ -69,8 +82,8 @@ export function auditContext(audit, indexEntry = null) {
       ? 'LOCKED TEST SET'
       : `${historical ? 'VERIFIED AUDIT' : 'FRESH AUDIT'} · ${dateLabel.toUpperCase()}`,
     scopeText: locked
-      ? 'this locked Meteora test set; not a trading signal'
-      : `${pools} eligible Meteora launches from ${dateLabel}; not a trading signal`,
+      ? `${populationScope(audit).label} Locked Meteora test set; not a trading signal`
+      : `${populationScope(audit).label} ${dateLabel}; not a trading signal`,
     evidenceTitle: locked
       ? 'The rules were locked before the results.'
       : historical
@@ -227,7 +240,7 @@ function autopsySummary(context) {
 
 function supportedClaim(audit, context) {
   const scope = auditScopePhrase(audit);
-  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change.`;
+  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change. Pool: ${context.poolAddress}. ${populationScope(audit).label} SOL in curve is a reserve stock, not demand or profit; not a trading signal. Evidence: ${evidenceUrl(audit)}. Powered by CoinGecko API: https://www.coingecko.com/en/api/. Native state: Solana + Meteora.`;
 }
 
 export function buildTokenAutopsy(audit, catalog, poolAddress) {
@@ -317,7 +330,9 @@ export function buildWinnerAudit(audit, catalog, poolAddress, indexEntry = null)
     sameSetupPairs: Number(mechanism.within_config_pairs),
     differentSetupLabel: ratePct(mechanism.cross_config_inversion_rate, 2),
     differentSetupPairs: Number(mechanism.cross_config_pairs),
-    shareText,
+    shareText: autopsy.supportedClaim + ` In the same market-observable sample, ${changed} of 20 price winners changed when ranked by SOL left in curve.`,
+    population: populationScope(audit),
+    evidenceUrl: evidenceUrl(audit),
     fileName: `leaderboard-autopsy-${safeFileToken(autopsy.symbol)}-${ctx.fileToken}.svg`,
     proof: {
       cohort: audit.methodology?.cohort_lock_sha256 ?? '',
@@ -361,9 +376,9 @@ export function winnerAuditSvg(card) {
   const cohort = e(shortHash(card.proof.cohort));
   const evidence = e(shortHash(card.proof.evidence));
   const result = e(shortHash(card.proof.result));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Leaderboard Autopsy Winner Audit for ${symbol}">
-  <rect width="1200" height="630" rx="36" fill="#f4f1e9"/>
-  <rect x="34" y="34" width="1132" height="562" rx="28" fill="#fbfaf6" stroke="#d8d4c9" stroke-width="2"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="Leaderboard Autopsy Winner Audit for ${symbol}">
+  <rect width="1200" height="740" rx="36" fill="#f4f1e9"/>
+  <rect x="34" y="34" width="1132" height="672" rx="28" fill="#fbfaf6" stroke="#d8d4c9" stroke-width="2"/>
   <text x="78" y="88" fill="#68695f" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WINNER AUDIT · ${scope}</text>
   <text x="78" y="150" fill="#161813" font-family="Georgia, serif" font-size="66">${symbol}</text>
   <text x="78" y="184" fill="#68695f" font-family="Arial, sans-serif" font-size="18">${name}</text>
@@ -390,6 +405,10 @@ export function winnerAuditSvg(card) {
   <text x="78" y="552" fill="#68695f" font-family="Arial, sans-serif" font-size="13">${attribution}</text>
   <text x="78" y="576" fill="#68695f" font-family="Arial, sans-serif" font-size="12">Cohort ${cohort} · Evidence ${evidence} · Result ${result}</text>
   <text x="1120" y="576" text-anchor="end" fill="#9f3828" font-family="Arial, sans-serif" font-size="12" font-weight="700">${boundary}</text>
+  <text x="78" y="610" font-family="Arial" font-size="15">Pool: ${e(card.poolAddress)}</text>
+  <text x="78" y="638" font-family="Arial" font-size="14">30s · Price ranks: ${card.population.observable} observable; native SOL/price: ${card.population.active} ungraduated</text>
+  <a href="${e(card.evidenceUrl)}"><text x="78" y="666" font-family="Arial" font-size="13">${e(card.evidenceUrl)}</text></a>
+  <a href="https://www.coingecko.com/en/api/"><text x="78" y="694" font-family="Arial" font-size="13">Powered by CoinGecko API · Native: Solana + Meteora · Reserve stock, not demand or profit</text></a>
 </svg>`;
 }
 
@@ -675,7 +694,7 @@ export function buildRobustnessView(
     explanation:
       `At ${horizonSeconds} seconds, ${selected.rateLabel} of the ` +
       `${selected.pairs.toLocaleString('en-US')} ${setupWords} pair comparisons ` +
-      'changed order between Solana price and SOL in curve.',
+      `changed order between Solana price and SOL in curve. At this horizon: ${populationScope(audit, horizonSeconds).selected} selected, ${populationScope(audit, horizonSeconds).active} ungraduated, ${populationScope(audit, horizonSeconds).observable} market-observable; ${populationScope(audit, horizonSeconds).graduated} graduated and ${populationScope(audit, horizonSeconds).unavailable} further pools lack a usable price comparison. Later horizons change membership.`,
     aggregateSource:
       'Read directly from the sealed audit result. The browser does not recalculate the aggregate.',
     pairExample,
@@ -802,7 +821,7 @@ export function buildComparison(audit, stage) {
       tone: 'shock',
       kicker: 'PRICE → SOL IN CURVE',
       headline: `${20 - overlap} of 20 winners changed`,
-      detail: `Only ${overlap} of the original price Top 20 is still in the Top 20 when all launches eligible at 30 seconds are ranked by the SOL still in their launch curves.`,
+      detail: `Only ${overlap} of the original price Top 20 is still in the Top 20 when the same market-observable, ungraduated sample at 30 seconds is ranked by the SOL still in their launch curves.`,
       overlap,
       changed: 20 - overlap,
       nextAction: stage === 'capital-autopsy' ? 'capital' : 'chain',
@@ -860,7 +879,7 @@ export function buildViewModel(audit, catalog, stage = 'market', indexEntry = nu
         ...VIEW_META.capital,
         eyebrow: 'THE ORIGINAL PRICE TOP 20',
         title: 'Where did the price winners land?',
-        source: 'Original price Top 20, showing each launch’s SOL-in-curve rank among all launches eligible at 30 seconds',
+        source: 'Original price Top 20, showing each launch’s SOL-in-curve rank among all ungraduated launches at 30 seconds (native rank, distinct from board position)',
         metricLabel: 'SOL in curve',
       },
       leaderboard: buildCapitalAutopsy(audit, catalog),

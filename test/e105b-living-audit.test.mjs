@@ -266,7 +266,7 @@ test('previous verified audit is a third presentation state, not a locked benchm
   assert.equal(ctx.heroProof, '140 launches. Same locked method. Previously verified day.');
   assert.equal(ctx.marketKicker, 'VERIFIED AUDIT · DEC 2, 2026');
   assert.match(ctx.noteStrong, /Dec 2, 2026\. 140 launches\. Evidence sealed before publication\./);
-  assert.match(ctx.scopeText, /140 eligible Meteora launches from Dec 2, 2026/);
+  assert.match(ctx.scopeText, /140 selected; 15 graduated by 30s; 125 ungraduated; 121 market-observable/);
   assert.doesNotMatch(ctx.scopeText, /locked Meteora test set/i);
   assert.equal(ctx.evidenceTitle, 'A completed day, verified from sealed evidence.');
 

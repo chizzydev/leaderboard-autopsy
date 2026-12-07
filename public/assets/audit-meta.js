@@ -1,5 +1,12 @@
 const MONTHS = Object.freeze(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
 
+// Immutable legacy filename retained for the first completed audit.
+export function auditArtifactFile(audit) {
+  if (isLockedBenchmark(audit)) return 'sealed-benchmark.json';
+  const date = auditDateUtc(audit);
+  return date === '2026-12-02' ? `latest-audit-${date}.json` : `audit-${date}.json`;
+}
+
 function parseUtcDate(value) {
   const m = String(value ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) throw new Error(`Invalid UTC audit date: ${value}`);

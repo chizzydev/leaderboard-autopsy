@@ -1,5 +1,6 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve, relative, basename } from 'node:path';
+import { sanitizedEnvExample } from './env-example.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
 const skipDirs = new Set(['node_modules','.git','.vercel']);
@@ -16,11 +17,12 @@ async function walk(dir){
     const p=resolve(dir,name); const s=await stat(p);
     if (s.isDirectory()) { await walk(p); continue; }
     const rel=relative(root,p).replaceAll('\\','/');
-    if (forbiddenNames.some(r=>r.test(basename(p)))) findings.push(`${rel}: forbidden secret-bearing filename`);
+    if (rel !== '.env.example' && forbiddenNames.some(r=>r.test(basename(p)))) findings.push(`${rel}: forbidden secret-bearing filename`);
     if (allowedSynthetic.has(rel)) continue;
     const buf=await readFile(p);
     if (buf.includes(0)) continue;
     const text=buf.toString('utf8');
+    if (rel === '.env.example' && !sanitizedEnvExample(text)) findings.push(`${rel}: example must contain only approved blank credentials and disabled schedule`);
     const checks=[
       [/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,'private key'],
       [/https:\/\/mainnet\.helius-rpc\.com\/\?api-key=([A-Za-z0-9_-]{20,})/g,'Helius credential'],
@@ -37,6 +39,6 @@ if (findings.length) {
   process.exit(1);
 }
 console.log('E10_SECRET_SCAN=PASS');
-console.log('TRACKED_ENV_FILES=0');
+console.log('SECRET_ENV_FILES=0');
 console.log('PRIVATE_KEY_FILES=0');
 console.log('REAL_CREDENTIAL_PATTERNS=0');

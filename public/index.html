@@ -40,7 +40,7 @@
           <h1 id="page-title">Did the biggest price winners also have <em>the most SOL in their launch curves?</em></h1>
           <p class="hero-deck" id="hero-deck">CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. We compare those rankings on a completed audit set.</p>
           <p class="user-job"><strong>For market analysts and data writers</strong> checking a “top launch winners” list before they publish or repeat it.</p>
-          <div class="audit-picker-wrap" aria-labelledby="audit-picker-label">
+          <p id="population-note" class="population-note"></p><div class="audit-picker-wrap" aria-labelledby="audit-picker-label">
             <p class="picker-label" id="audit-picker-label">CHOOSE AUDIT</p>
             <div class="audit-picker" id="audit-picker" role="group" aria-label="Choose completed audit set"></div>
           </div>
@@ -94,9 +94,7 @@
           <section class="robustness-lab" id="robustness-lab" aria-label="Interactive robustness check">
             <p class="robustness-loading">Loading sealed robustness evidence…</p>
           </section>
-          <section class="pump-control-card" id="pump-control-card" aria-label="Independent Pump control">
-            <p class="pump-control-loading">Loading independent control evidence…</p>
-          </section>
+
           <div class="mechanism-grid" id="mechanism-grid"></div>
           <div class="hero-cases" id="hero-cases"></div>
           <p class="mechanism-caveat" id="mechanism-caveat"></p>
@@ -109,7 +107,7 @@
 
         <div class="board-frame" id="board-frame">
           <div class="board-header" id="board-header" aria-hidden="true">
-            <span>Rank</span>
+            <span>Position</span>
             <span>Launch</span>
             <span class="comparison-column" id="comparison-column-label" hidden>SOL-in-curve rank</span>
             <span id="metric-label">Price change</span>
@@ -118,7 +116,7 @@
         </div>
 
         <div class="source-strip">
-          <span><strong>Price:</strong> Data by CoinGecko API</span>
+          <span><strong>Price:</strong> <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a></span>
           <span><strong>SOL in curve + Solana check:</strong> Solana + Meteora</span>
           <span><strong>Scope:</strong> <span id="scope-text">this tested set of Meteora launches; not a trading signal</span></span>
         </div>
@@ -157,7 +155,7 @@
       <button class="dialog-close" id="evidence-close" type="button" aria-label="Close evidence panel">×</button>
       <p class="eyebrow">EVIDENCE & METHOD</p>
       <h2 id="evidence-title">The rules were locked before the results.</h2>
-      <p id="evidence-body">Loading evidence status…</p>
+      <p id="evidence-body">Loading evidence status…</p><p><a href="./proof.html">Inspect the result: sample → state → calculation → limits</a></p>
       <details class="technical-proof">
         <summary>Technical proof</summary>
         <div class="lock-grid">
@@ -274,7 +272,8 @@
           <article class="different"><span>DIFFERENT SETUPS</span><strong id="winner-audit-different-setup">—</strong><small>changed order</small></article>
         </div>
         <div class="winner-audit-foot">
-          <p id="winner-audit-attribution">—</p>
+          <p id="winner-audit-identity"></p><a id="winner-audit-source">Inspect this exact audit</a>
+          <p id="winner-audit-attribution">—</p><a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a>
           <p class="winner-audit-proof" id="winner-audit-proof">—</p>
           <strong id="winner-audit-boundary">—</strong>
         </div>

@@ -130,7 +130,7 @@ assert.match(
 );
 
 const pairFunction = sourceModel.match(
-  /function deterministicPrimaryPair[\s\S]*?\n}\n\nexport function buildRobustnessView/,
+  /function deterministicPrimaryPair[\s\S]*?\r?\n}\r?\n\r?\nexport function buildRobustnessView/,
 )?.[0] ?? '';
 
 assert.match(

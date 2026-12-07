@@ -10,7 +10,7 @@ const catalog = JSON.parse(await readFile(resolve(root, 'public/catalog/sealed-t
 
 test('capital autopsy describes global rank scope correctly', () => {
   const vm = buildViewModel(audit, catalog, 'capital-autopsy');
-  assert.match(vm.meta.source, /among all launches eligible at 30 seconds/i);
+  assert.match(vm.meta.source, /among all ungraduated launches at 30 seconds/i);
   assert.doesNotMatch(vm.meta.source, /same 20 launches, now ranked/i);
   assert.equal(vm.leaderboard.find((x) => x.marketPosition === 17).targetRank, 357);
 });

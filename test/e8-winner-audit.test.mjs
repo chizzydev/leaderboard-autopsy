@@ -65,12 +65,12 @@ test('Winner Audit exposes exact proof locks from the selected audit', () => {
   assert.equal(w.proof.result, latest.methodology.result_lock_sha256);
 });
 
-test('share SVG is deterministic 1200×630 and carries the rank story', () => {
+test('share SVG is deterministic 1200×740 and carries the rank story', () => {
   const w = buildWinnerAudit(latest, latestCatalog, freshDemotion);
   const a = winnerAuditSvg(w);
   const b = winnerAuditSvg(w);
   assert.equal(a, b);
-  assert.match(a, /width="1200" height="630"/);
+  assert.match(a, /width="1200" height="740"/);
   assert.match(a, />#1</);
   assert.match(a, />#111</);
   assert.match(a, /19 of 20/);

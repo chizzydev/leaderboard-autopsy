@@ -23,12 +23,8 @@ assert.match(pkg.scripts.ci,/npm run verify:e105c[\s\S]*npm run verify:e105e/);
 
 assert.equal((html.match(/class="view-tab/g)||[]).length,4,'Four-stage flow must remain four stages');
 assert.doesNotMatch(html,/data-stage="pump"/);
-assert.match(html,/id="pump-control-card"/);
-assert.match(html,/id="robustness-lab"[\s\S]*id="pump-control-card"[\s\S]*id="mechanism-grid"/);
-
-assert.match(app,/buildPumpControlCard/);
-assert.match(app,/function renderPumpControl\(\)/);
-assert.match(app,/renderRobustness\(\);[\s\S]*renderPumpControl\(\);/);
+assert.doesNotMatch(html,/id="pump-control-card"/,'Unsupported public validation must stay withheld');
+assert.doesNotMatch(app,/^  renderPumpControl\(\);/m);
 assert.doesNotMatch(app,/pro-api\.coingecko|api\.coingecko|helius|solana.*rpc/i);
 
 assert.match(css,/E10\.5-E — Pump external control/);
@@ -64,9 +60,9 @@ assert.equal(card.proof.d2cBMetrics,'2255C0A7EC60E9667B8A1FFE1CCE1C568CA8DC650E8
 
 console.log('E10_5_E_VERIFY=PASS');
 console.log('FOUR_STAGE_FLOW_PRESERVED=PASS');
-console.log('PUMP_CONTROL_STATIC_EVIDENCE=PASS');
-console.log('PUMP_NATIVE_30S_LOCKED_RESULT=PASS');
-console.log('PUMP_COINGECKO_GATE_LOCKED_RESULT=PASS');
+console.log('PUMP_PUBLIC_VALIDATION_WITHHELD=PASS');
+console.log('HISTORICAL_PUMP_CONSTANT_SHAPE=PASS_NOT_EMPIRICAL_VALIDATION');
+
 console.log('LATER_HORIZON_TRANSPARENCY=PASS');
 console.log('CLAIM_GUARD=PASS');
 console.log('NO_NEW_BROWSER_API=PASS');

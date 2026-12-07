@@ -1,167 +1,70 @@
-# Leaderboard Autopsy — E8
+# Leaderboard Autopsy
 
-Leaderboard Autopsy checks whether the launches that look like the biggest price winners are also the launches with the most SOL still in their launch curves.
+**Check a price-winner story before you publish it.** For market analysts and data writers, Leaderboard Autopsy compares price appreciation with SOL left in the same launches’ Meteora curves.
 
-The judge-facing flow stays simple:
+In the completed **December 3, 2026** cohort, **18 of 20 price winners changed** when ranked by SOL left in curve. **18 of 20 remained** when checked against native Solana price. Price appreciation alone cannot support a claim about reserve leadership.
 
-**Price → SOL in curve → Solana check → Why**
+[Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 3 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-03.json)
 
-## What changed in E6C
+**Local candidate:** these engineering changes have not been deployed. Run locally to inspect `/proof.html`. Production still serves the previously judged version.
 
-E6C adds the first completed fresh audit to the product.
+**Demo video:** not recorded or published. This remains a submission requirement. [Prepared 2:45 path](docs/DEMO-PATH.md).
 
-The site now opens on **Latest Audit — Dec 2, 2026** and lets the judge switch to the original **Locked Benchmark — Nov 28–30, 2026**.
+## Try the editorial correction
 
-These are separate audit sets. The fresh audit does not replace, merge with, or rewrite the benchmark.
+Dec 3 → Check this leaderboard → SOL in curve → Solana check → Why. Inspect q/acc pool `HTYgQdFZFLC8eDW4GR8EDH2qreLii1RxTbeverFR2ean`: price #11, native price #13, native reserve #102, 8.212 SOL left at 30 seconds. Copy the supported claim or download Winner Audit. Both retain full pool identity, date, horizon, rank populations, caveat and exact evidence URL.
 
-### Latest Audit — Dec 2, 2026
+Scope: **140 selected; 13 graduated by 30 seconds; 127 ungraduated; 122 with usable market-price comparisons**. Board positions and Top 20 overlaps use the 122-pool common sample. Native SOL and native price ranks use all 127 ungraduated pools. Counts are derived for each audit. Later horizons condition on pools still ungraduated.
 
-- 140 launches selected before outcome analysis.
-- 125 were still active at 30 seconds.
-- 121 had enough market-visible trades for the Price comparison.
-- 19 of the Price Top 20 changed when ranked by SOL in the curve.
-- 19 of the Price Top 20 remained in Solana's native price Top 20.
-- Same launch setup: 0% changed order over 552 comparable pairs.
-- Different launch setups: 56.8848131166% changed order over 7,197 comparable pairs.
+![Current local ranking reveal](docs/screenshots/ranking-reveal.jpg)
 
-The result is shown only as a completed, scoped audit. It is not a universal Solana claim and not a trading signal.
-
-## Why the fresh audit matters
-
-The original 420-launch benchmark proved the idea on a locked test set. The Dec 2 audit asks the same question on a new completed day using the same analysis math.
-
-That turns Leaderboard Autopsy from a one-off study into a repeatable audit product.
-
-## Evidence chain
-
-Fresh audit:
-
-- Cohort lock: `6CA283EFA90919FA619148E21AEFEDD63B9DA339512E0A25EC011F819932DE79`
-- Evidence lock: `266DA5C55A6ACA4BCED4EEA05395C0A16B82B3AD52DFFF9273369BA32E490F63`
-- Result lock: `C26C2D0F13789AA0D186556A30F2BDA479F5AC444C76C9D4F65AE61E3A025F4B`
-- E6B source candidate SHA-256: `2B93933A256EC49702BFE6200BD96409382B2C0FBD2EA4D4C21D28DDE5187112`
-
-Original locked benchmark SHA-256 remains:
-
-`70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5`
+![Current local proof entry point](docs/screenshots/proof.jpg)
 
 ## Run locally
 
-```powershell
-npm run check
-npm run dev
-```
+Node.js 22 or newer; CI pins 22.16.0. Viewing, rebuilding and testing completed audits need **no credentials**.
 
-Then open:
-
-`http://127.0.0.1:4173`
-
-No CoinGecko or Solana secret is required for ordinary website viewing. The browser only reads completed audit artifacts.
-
-## Heavy refresh boundary
-
-Fresh acquisition remains outside the browser. CoinGecko and Solana credentials belong only to the refresh worker / CI environment. A failed refresh must never fabricate a live result or silently overwrite the last completed audit.
-
-## Current gate
-
-E7 is promoted. E8 adds Winner Audit and the local share artifact while preserving the four-stage judge path. Automated E8 verification and a host visual review are required before E8 promotion.
-
-
-## E7 — Token Autopsy + Claim Check
-
-E7 adds a secondary token-level inspection dialog without changing the four-stage judge path. Every displayed launch can open an autopsy with Price, SOL-in-curve and Solana-price ranks, activity counts, setup-group context, a copyable scoped claim, and explicit claim boundaries. It performs no runtime API calls.
-
-
-## E8 — Winner Audit + share artifact
-
-E8 turns any completed token autopsy into a one-glance Winner Audit. The card shows the Price rank, SOL-in-curve rank, Solana price check, the audit-wide 19/20 context, same-vs-different setup result, audit scope and short proof locks.
-
-Winner Audit stays secondary to the main Price → SOL in curve → Solana check → Why flow. It adds no score, prediction, recommendation, runtime API call or fifth stage.
-
-The browser can copy a scoped share sentence or save a deterministic 1200×630 SVG locally. The SVG is generated from the selected completed audit only; no screenshot service or external social SDK is used.
-
-
-## E9 — Judge-day reliability
-
-E9 hardens delivery without changing the scientific result or the four-stage story.
-
-- Every browser audit/catalog payload is SHA-256 governed by `public/resilience-manifest.json`.
-- Successful payloads are cached locally only after hash verification.
-- If refresh fails and a verified cache exists, the UI says **Cached audit** / **STALE** and shows the cache age.
-- If no verified copy exists, the UI enters **INCOMPLETE** and exposes Retry; it never manufactures a result.
-- A failed audit switch preserves the currently verified audit and says so explicitly.
-- Keyboard tab navigation, focus restoration, skip navigation, live status announcements, reduced-motion behavior, and narrow-screen layouts are hardened.
-
-The public browser still performs no Solana/CoinGecko acquisition and holds no runtime API secrets.
-
-## E10 — Repo, CI, clean clone and deployment
-
-E10 makes the promoted product reproducible outside the campaign machine.
-
-```bash
-npm ci
+```sh
+npm ci --ignore-scripts
 npm run ci
 npm run dev
 ```
 
-Production deployment is static: build with `npm run build:prod` and publish `public/`.
-The public site requires no CoinGecko or Solana runtime secret. Refresh credentials remain outside the website.
+Open `http://127.0.0.1:4173/`, then `/proof.html`. [`.env.example`](.env.example) documents optional private acquisition variables. The server does not automatically load that file; set variables in the private worker environment only when acquiring a new day. Never place keys in `public/`.
 
-## E10R — Railway production deployment
+## How Coingecko API is used
 
-The canonical deployment target is Railway Hobby.
+CoinGecko megafilter supplies discovery. Reconciled pool trades supply first-to-last execution-price returns. Cursor pagination and signature/amount matching determine usable market observations. Removing CoinGecko removes the market ranking and comparison with native state. This is a custom cohort ranking, not an official gainers-screen capture.
 
-Railway production settings:
+[Powered by CoinGecko API](https://www.coingecko.com/en/api/). No partnership or endorsement is claimed.
 
-- Build command: `npm run build:prod`
-- Start command: `npm start`
-- Healthcheck path: `/`
-- Public website runtime secrets: none
+## How Solana is used
 
-Railway injects `PORT`; the server binds to `0.0.0.0` in that environment. CoinGecko and Solana RPC credentials remain outside the public website.
+Finalized history, decoded Meteora events and configuration identities reconstruct native prices and quote reserves. The native-price check separates price-source agreement from disagreement caused by measuring reserves instead. This is read-only onchain analysis; no wallet or transaction is needed.
 
+## Verify the result
 
-## E10.5-A — Dynamic Audit Foundation
+The candidate’s `/proof.html` follows population → exact launch → normalized measurements → formulas → overlap → limits. It calculates the headline from linked Top 20 arrays. `npm run ci` rebuilds derived artifacts, checks frozen results, tests population/identity contracts, scans credential patterns and checks source/browser-model identity.
 
-E10.5-A removes judge-facing assumptions that “Latest Audit” always means Dec 2. Audit dates, scope copy, Claim Check, Winner Audit scope/file names, mechanism caveats and replication wording now derive from the selected immutable audit artifact.
+Public artifacts permit downstream arithmetic reproduction. Original RPC checkpoints and paid API responses are not shipped; complete historical source-to-state replay remains unavailable publicly. Hashes are integrity references, not proof of empirical truth. Method and authorized reruns avoid assuming permission to redistribute reusable paid datasets.
 
-The resilience manifest also discovers audit and catalog payloads from `public/audits/index.json` instead of hard-coding one latest-audit filename. This is the foundation required for later immutable daily verified audits.
+Historical Pump evidence exists locally. Its validation card is withheld in this candidate pending public derivation and rights review. No replacement cohort was acquired.
 
-The Dec 2 scientific artifact remains byte-identical at SHA-256 `B7000F602A6AAE5D59FF2C003170957EDF2905F0D6E3594CAB446E4F890F9927`; the Locked Benchmark remains `70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5`.
+## Method and limits
 
-E10.5-A does **not** add a new audit, schedule, Pump experiment or fifth stage. It only fixes the abstraction beneath the existing product.
+- A: first-to-last reconciled execution-price return. B: native horizon price relative to configured start. C: quote reserve left at the horizon. A/B have different baselines; compare order, not raw percentages.
+- Common-curve monotonicity makes within-setup agreement expected. The contribution is the measured magnitude and editorial consequence of mixing setups.
+- Descriptive evidence does not establish cause. Configuration balance affects magnitude; pairs share launches and are not independent experiments. Graduated pools are excluded, not assigned zero SOL.
+- Reserves are not capital invested, total demand, profit, executable exit capacity or future quality. Observation flags remain visible. No trading signal is claimed.
 
-## E10.5-B — Living Verified Audit
+The focused advantage over a price-only dashboard is an identified replacement sentence that carries three measurements, populations and evidence. No claim of validated competitor inferiority is made.
 
-E10.5-B adds the repository-owned machinery for completed-day audits while keeping the browser secret-free and the four-stage story unchanged.
+## Publication and build chronology
 
-The key rule is simple: **a valid audit is published because its evidence is valid, not because its result is favorable.** A future result that differs from Dec 2 is reported as observed.
+Dated Dec 2 and Dec 3 audits remain separate from the immutable November 28–30 benchmark. The Living Audit work-root context is repaired locally. Scheduling remains guarded; unattended daily publication has **not** been demonstrated. GitHub acceptance and a real acquisition → seal → publication → CI run need an authorized remote push and private worker credentials/runtime.
 
-The live pipeline is split into separate authorities:
+Public history begins Dec 4 with imported work; Dec 5 adds completed-audit/robustness work and Dec 7 adds Pump integration. This Dec 7 engineering round repairs populations, attribution, identity transport, evidence access and packaging. Observation dates are not build dates. The owner must substantiate any pre-December components and separate eligible December work before submission; repository history alone does not settle it.
 
-1. `npm run live:prepare` installs the frozen R3A/R3B worker dependencies.
-2. `npm run live:audit -- --date YYYY-MM-DD` acquires and seals one completed UTC day into a non-public handoff.
-3. `npm run live:publish -- --date YYYY-MM-DD --handoff <path>` independently verifies the handoff and performs a dry-run publication check.
-4. `--apply` mutates only the immutable dated audit/catalog/evidence history and index; it still does not commit.
-5. Full repository CI must pass before the guarded GitHub workflow may commit.
+Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post. No submission, social post, final recording, push or deployment was performed.
 
-Scheduled runs are present but dormant until repository variable `LIVING_AUDIT_ENABLED=true` is deliberately enabled after the first manual live audit has been reviewed.
-
-Only GitHub Actions secrets hold `COINGECKO_API_KEY` and `SOLANA_RPC_URL`. The public Railway service still requires neither credential.
-
-
-## E10.5-B1 selection-proof hardening
-
-Living handoffs now include the exact effect-blind CoinGecko discovery inventory, full wSOL selection-hash order, and consumed static-classification prefix. Publication independently proves the 140 sealed pools are exactly the first 140 eligible launches in that frozen hash order before any result can be applied.
-
-## E10.5-B3 — Historical audit presentation repair
-
-A previous verified daily audit is now a distinct judge-facing state rather than falling through to Locked Benchmark copy.
-
-The UI contract is explicitly three-state:
-
-- Latest Audit — current verified completed day;
-- Verified Audit — previous immutable daily audit;
-- Locked Benchmark — Nov 28–30 original proof set.
-
-Historical audits retain their own completed-day date, 140-launch scope, verified evidence language, Token Autopsy label and Why-stage caveat. They never inherit `LOCKED TEST SET`, 420-launch benchmark scope, or `fresh audit` wording.
+[Engineering history](docs/ENGINEERING-HISTORY.md) · [A–C ledger](docs/CHAMPIONSHIP-LEDGER.md)

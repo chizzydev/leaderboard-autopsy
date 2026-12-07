@@ -24,7 +24,7 @@ gate(overlapCount(audit, 'market', 'chain') === 18, 'Market/Chain overlap drift'
 for (const stage of ['market', 'capital-autopsy', 'capital', 'chain']) gate(buildViewModel(audit, catalog, stage).leaderboard.length === 20, `${stage} row count drift`);
 gate(html.includes('Check this leaderboard'), 'signature CTA missing');
 gate(html.includes('For market analysts and data writers'), 'primary user/job missing above fold');
-gate(html.includes('Data by CoinGecko API'), 'CoinGecko attribution missing');
+gate(html.includes('href="https://www.coingecko.com/en/api/">Powered by CoinGecko API'), 'CoinGecko attribution missing');
 gate(html.includes('not a trading signal'), 'claim-boundary text missing');
 gate(marketPos >= 0 && capitalPos > marketPos && chainPos > capitalPos, 'guided story order is not Market → Capital → Chain');
 gate(html.includes('aria-disabled="true" data-stage="chain"'), 'Chain control is not initially locked');

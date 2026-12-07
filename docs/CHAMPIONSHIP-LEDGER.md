@@ -1,0 +1,54 @@
+# Championship engineering ledger — 7 December 2026
+
+Inputs: full Phase A rules/battlefield (saved judge outputs), Phase B blind audit (untracked supplied report), and final external verdict (Downloads). Phase C supplements A/B; it does not replace them.
+
+Baseline: main at 7dfdcc095bbec40694378e8a2fd09bdcd5fe7c97. Only pre-existing change: untracked Phase B report, preserved. Baseline `npm run ci` exited 0; full output in local baseline-ci.log. No production deployment attestation yet. Local engineering branch: codex/championship-trust-chain.
+
+| Corpus item | Disposition / evidence or required gate |
+|---|---|
+| F1 README judge path, setup, exact provider headings, images, environment example | IMPLEMENT; current dated results, executable setup, 2–4 actual screenshots |
+| Public video below 3 minutes | DEFER_WITH_EVIDENCE: recording/publication explicitly excluded; prepare 2:45 script |
+| Build chronology / separate December work | VERIFY git dates; do not infer build date from observation date; owner must establish pre-existing components |
+| Eligibility, registration, residence, ownership, one track, final form/receipt, X post | VERIFY externally by owner; no submission or messages authorized |
+| Official rules, date, attribution and rights | VERIFY primary pages; Phase A source register retained as research input |
+| F2 Pump historical acquisition, native metrics, CoinGecko evidence, AB metrics and locks | VERIFY local research before deciding public disposition; no new acquisition |
+| Pump public validation | IMPLEMENT inspectable rights-safe derivation or remove judged component; raw paid dataset redistribution not authorized |
+| Core Meteora proof, exact sample/state/formulas/results/limitations | IMPLEMENT single verification entry point; disclose upstream replay boundary |
+| F3 positions vs native ranks, Top 20 membership | IMPLEMENT retain frozen common-sample arrays; label each population; regress LMEOW, BL0CK, S-CLAUDIA, BUTTERFLYPET |
+| C additional selected/active/observable/graduated counts | IMPLEMENT derived per audit and horizon; no universal 140/127/122 constants |
+| F4 invalid runner context | IMPLEMENT step-scoped work root; VERIFY local syntax; remote jobs require push authorization |
+| Real acquisition → seal → publication → CI | DEFER_WITH_EVIDENCE until remote authorization/credentials; no fixture operational claims |
+| Schedule guard, outcome-blind publication, failure before seal, last good | PRESERVE |
+| F5 linked nearby CoinGecko attribution and distinct Solana/Meteora source | IMPLEMENT including standalone output |
+| F6 copied claim and Winner Audit identity/date/horizon/ranks/population/caveat/URL | IMPLEMENT full pool identity and stable exact-audit evidence URL |
+| Scientific boundaries | PRESERVE execution vs native baseline distinction; reserve stock not investment/demand/profit/exit capacity; descriptive not causal; not trading signal |
+| Configuration balance, dependent pairs, changing horizon risk sets, observation disagreements | PRESERVE and explain in proof route; no p-values or causal overclaim |
+| Immutable observations, exact math, ties, chain integrity, selection discipline | PRESERVE; no new favorable cohort or rewritten locks |
+| Four stages, visual system, autopsy | PRESERVE; targeted hierarchy/navigation improvements only |
+| CoinGecko centrality / Solana meaningfulness | IMPLEMENT plain-English measurement roles; no gratuitous wallet or chain feature |
+| Competitors / first-place WIN BAR | VERIFY public evidence access; focus advantage on price/price agreement vs price/reserve disagreement and editorial correction; no unsupported superiority |
+| Judge 10/30/45/60-second path | IMPLEMENT question/consequence, dated denominator, provider roles, proof + portable claim |
+| Desktop/mobile, keyboard, dialogs, reduced motion, exports | VERIFY resulting real UI; repair material clipping |
+| Retrieval failure, verified cache, incomplete delivery, stale fallback | PRESERVE existing contracts; full CI required |
+| Secrets / environment scanner | IMPLEMENT exact sanitized root example exception while preserving content scans; VERIFY full CI |
+| Paid data rights, raw source replay, private grant agreement | DEFER_WITH_EVIDENCE where permission absent; publish method and limited derived figures, not reusable raw archive |
+| Push/deploy, final submission, final video | DEFER_WITH_EVIDENCE explicit user boundary; prepare local candidate first |
+
+Completion evidence and unresolved gates must be appended after verification. This ledger records intended dispositions, not claims of completed implementation.
+
+## Verified round disposition
+
+- IMPLEMENTED F1 locally: judge-facing README, exact provider headings, blank environment example with strict allowlist validation, two actual local screenshots, archived engineering history, prepared 2:45 demo path. Video and owner chronology remain external gates. README explicitly distinguishes candidate from production.
+- IMPLEMENTED F2 fallback: historical D2A/D2B/D2C-A/D2C-B research packages were located under `C:/Users/HP/LongTail/audits/research` and `packages/zips`; native and AB metrics inspected. Paid-source redistribution rights were not established. Public Pump card/render call removed; historical constant tests are not empirical validation. No acquisition or historical replacement occurred.
+- IMPLEMENTED F3 and C denominator disclosure: derived selected, graduated, active and observable counts; sample position versus native rank visibly distinguished. Later-horizon active/observable populations derive from sealed B–C/A–C result counts. Four named regression cases tested. Frozen common-sample arrays retained.
+- IMPLEMENTED F4 local repair: work root resolves inside a Bash step using RUNNER_TEMP and GITHUB_ENV. Schedule guard and publication machinery preserved. VERIFIED against current GitHub context documentation; NOT validated by a remote GitHub job. Pushing the workflow is the next authorization boundary; real acquisition/runtime remains unexecuted.
+- IMPLEMENTED F5 linked provider credit in main data section, Winner Audit and exported SVG. Current attribution guide reopened. Native Solana/Meteora attribution remains distinct.
+- IMPLEMENTED F6: copied supported claim, Winner Audit share text, visible card and SVG carry full pool identity, date, 30s horizon, rank populations, caveat and exact audit URL. Browser clipboard confirmed full flagship identity and evidence URL.
+- IMPLEMENTED core proof entry: `public/proof.html` supports all three audits, shows flagship identity/state/formulas, computes overlap from artifact arrays, links exact artifact and workers, and explicitly bounds source replay. Payloads are SHA-256/byte-length checked against shipped resilience metadata; failed requests clear the proof result and stale selector responses cannot overwrite newer selections.
+- VERIFIED full CI: baseline 143/143; final candidate 148/148 tests and every npm CI verification stage passed on Node 24.13.0. Targeted trust tests 5/5. Existing reliability/failure contracts passed; browser fault injection was not performed. No independent new upstream acquisition or external arithmetic audit is claimed.
+- VERIFIED browser: production baseline observed separately; host local candidate viewed in Edge at desktop and 390×844. Main ranking reveal, explicit native rank labels, proof, autopsy, Winner Audit, clipboard and SVG preview inspected. Narrow main/proof pages had document width below viewport width. Two current screenshots saved in docs/screenshots. Full assistive-technology certification is not claimed.
+- PRESERVED: no diff in frozen data, fixtures, vendor, public audit or catalog files; exact arithmetic, selection gates, outcome-blind publication, last-good and delivery fallback contracts remain covered by CI. No public push, deployment, paid operation, submission or final recording.
+- VERIFIED current official track and attribution pages plus GitHub context table on December 7. No new competitor performance audit was executed; differentiation is scoped to the observable three-measurement editorial correction. Phase A/C competitor observations remain attributed evidence, not established superiority.
+- DEFERRED WITH EVIDENCE: full source-to-state chain remains unavailable publicly; current proof accurately exposes that boundary. Source records require an authorized rights-safe publication decision, not a reusable paid dataset dump. Owner eligibility/registration, separate eligible December build chronology, final Earn form/receipt, social-post instruction and public video are unverified external requirements.
+
+Hostile-judge assessment: this repairs material trust and transport weaknesses and makes the editorial correction easier to inspect. It does not establish first-place superiority, adoption, causal discovery or a running daily service. The remaining substantive objection—expected common-curve mechanics—must be met by the bounded editorial consequence, not stronger scientific claims.

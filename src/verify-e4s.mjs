@@ -24,7 +24,7 @@ const chain=buildViewModel(audit,catalog,'chain');
 const why=buildViewModel(audit,catalog,'mechanism');
 const mech=buildMechanismReveal(audit,catalog);
 
-gate(capital.meta.source.includes('among all launches eligible at 30 seconds'),'capital rank scope is ambiguous');
+gate(capital.meta.source.includes('among all ungraduated launches at 30 seconds'),'capital rank scope is ambiguous');
 gate(capital.meta.metricLabel==='SOL in curve','capital label drift');
 gate(chain.comparison.headline==='18 of 20 price winners remain','Solana control drift');
 gate(why.meta.title==='The rankings split when launch setups differed','Why title overclaim/drift');

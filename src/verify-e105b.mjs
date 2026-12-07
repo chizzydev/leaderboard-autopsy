@@ -94,7 +94,7 @@ assert.equal(historicalCtx.historical, true, 'Previous verified audit must be a 
 assert.equal(historicalCtx.locked, false, 'Previous verified audit must not be treated as the Locked Benchmark');
 assert.equal(historicalCtx.noteLabel, 'VERIFIED AUDIT');
 assert.match(historicalCtx.heroProof, /Previously verified day/);
-assert.match(historicalCtx.scopeText, /140 eligible Meteora launches from Dec 2, 2026/);
+assert.match(historicalCtx.scopeText, /140 selected; 15 graduated by 30s; 125 ungraduated; 121 market-observable/);
 assert.doesNotMatch(historicalCtx.scopeText, /locked Meteora test set/i);
 const historicalWhy = buildViewModel(
   JSON.parse(latestBytes),
