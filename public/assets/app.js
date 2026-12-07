@@ -1,4 +1,4 @@
-import { auditContext, buildPumpControlCard, buildReplicationNote, buildRobustnessView, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
+import { auditContext, buildClaimCheck, proofUrl, buildPumpControlCard, buildReplicationNote, buildRobustnessView, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
 import { RESILIENCE_FILES } from './resilience-data.js';
 import { cacheAgeLabel, cacheKey, deliveryState, makeCacheRecord, sha256Hex, validateCacheRecord } from './reliability.js';
 
@@ -12,6 +12,7 @@ const state = {
   unlocked: new Set(['market', 'capital']),
   currentAutopsy: null,
   currentWinnerAudit: null,
+  currentClaimCheck: null,
   deliveryMode: 'live',
   pendingAuditId: null,
   robustnessHorizon: 30,
@@ -942,6 +943,7 @@ function openWinnerAudit(poolAddress, opener = document.activeElement) {
   els.winnerAuditChainRank.textContent = card.chain.rankLabel;
   els.winnerAuditTakeaway.textContent = card.takeaway;
   els.winnerAuditChanged.textContent = card.changedLabel;
+  document.querySelector('#winner-audit-price-overlap').textContent = card.chainOverlapLabel;
   els.winnerAuditSameSetup.textContent = card.sameSetupLabel;
   els.winnerAuditDifferentSetup.textContent = card.differentSetupLabel;
   els.winnerAuditProof.textContent = `Cohort ${compactAddress(card.proof.cohort, 10, 8)} · Evidence ${compactAddress(card.proof.evidence, 10, 8)} · Result ${compactAddress(card.proof.result, 10, 8)}`;
@@ -949,8 +951,8 @@ function openWinnerAudit(poolAddress, opener = document.activeElement) {
   const identity = document.querySelector('#winner-audit-identity');
   identity.textContent = `Pool: ${card.poolAddress}. 30s ranks: price among ${card.population.observable} market-observable pools; native SOL/price among ${card.population.active} ungraduated pools.`;
   const source = document.querySelector('#winner-audit-source');
-  source.href = card.evidenceUrl;
-  source.textContent = 'Inspect this exact audit';
+  source.href = proofUrl(state.audit, poolAddress);
+  source.textContent = 'Inspect this exact launch and calculation';
   els.winnerAuditBoundary.textContent = card.boundary;
   els.copyWinnerAuditStatus.textContent = '';
   els.downloadWinnerAuditStatus.textContent = '';
@@ -1117,9 +1119,18 @@ function updateAuditContext() {
   els.heroProof.textContent = ctx.heroProof;
   document.querySelector('#population-note').textContent = ctx.scopeText;
   const changed = 20 - state.audit.leaderboards.market_top20.filter(pool => state.audit.leaderboards.capital_top20.includes(pool)).length;
-  document.querySelector('#editorial-consequence').textContent = `${changed} of 20 price winners changed at 30 seconds. Before writing “it rose fastest, so it held the most SOL,” check the reserve ranking and publish the scoped claim instead.`;
+  document.querySelector('#editorial-consequence').textContent = `${ctx.dateLabel}: ${changed} of 20 price winners left the Top 20 when ranked by SOL left in curve.`;
+  const check = buildClaimCheck(state.audit, state.catalog);
+  document.querySelector('#result-date').textContent = `${ctx.dateLabel} · 30 SECONDS AFTER LAUNCH`;
+  document.querySelector('#reserve-result').textContent = `${check.changed}/20`;
+  document.querySelector('#price-result').textContent = `${check.priceOverlap}/20`;
+  document.querySelector('.result-meaning').textContent = check.priceOverlap>10
+    ? 'Two price sources mostly agree on the leaders. Changing the measurement to SOL left changes the story.'
+    : 'The price-source check and the SOL-left check answer different questions. Inspect each comparison before making a claim.';
+  document.querySelector('#result-sample').textContent = `Both Top 20 comparisons use the same ${check.population.observable} market-observable, ungraduated launches. “Leave” means set membership, not a reversal of every rank.`;
+  renderClaimCheck();
   document.querySelector('#proof-entry').href = `./proof.html?audit=${encodeURIComponent(state.audit.audit_id)}`;
-  document.querySelector('#evidence-dialog a[href^="./proof.html"]').href = document.querySelector('#proof-entry').href;
+  document.querySelector('#evidence-proof-entry').href = document.querySelector('#proof-entry').href;
   els.heroNoteLabel.textContent = ctx.noteLabel;
   els.heroNoteStrong.textContent = ctx.noteStrong;
   els.heroNoteText.textContent = ctx.noteText;
@@ -1145,6 +1156,68 @@ function updateAuditContext() {
   els.lock.textContent = `Result lock ${compactAddress(methodology.result_lock_sha256, 10, 8)}`;
   renderAuditPicker();
 }
+
+function renderClaimCheck(poolAddress = null) {
+  const check = buildClaimCheck(state.audit, state.catalog, poolAddress);
+  state.currentClaimCheck = check;
+  const select = document.querySelector('#claim-launch');
+  select.replaceChildren(...check.candidates.map(launch => {
+    const option = document.createElement('option');
+    option.value = launch.poolAddress;
+    option.textContent = `${launch.price.rankLabel} ${launch.symbol} · ${compactAddress(launch.poolAddress)}`;
+    return option;
+  }));
+  select.value = check.launch.poolAddress;
+  select.disabled = false;
+  document.querySelector('#publication-check').setAttribute('aria-busy', 'false');
+  document.querySelector('#claim-identity').textContent = `${auditContext(state.audit).dateLabel} · 30 seconds · ${check.launch.name} · Pool ${check.launch.poolAddress}`;
+  const ranks = document.querySelector('#claim-ranks');
+  ranks.replaceChildren();
+  for (const [label, rank, tone] of [['CoinGecko price',check.launch.price.rankLabel,'market'],['Solana price',check.launch.chain.rankLabel,'chain'],['SOL left in curve',check.launch.capital.rankLabel,'capital']]) {
+    const item = document.createElement('div');item.className=tone;
+    const title=document.createElement('span');title.textContent=label;
+    const value=document.createElement('strong');value.textContent=rank;
+    item.append(title,value);ranks.append(item);
+  }
+  document.querySelector('#claim-populations').textContent = `Price rank: ${check.population.observable} market-observable launches. Both native ranks: ${check.population.active} ungraduated launches. ${check.launch.capital.metric} left at 30s.`;
+  document.querySelector('#claim-observation').textContent=check.launch.observationNote;
+  document.querySelector('#publication-sentence').textContent=check.sentence;
+  document.querySelector('#publication-proof').href=check.proofUrl;
+  document.querySelector('#copy-publication').disabled=false;
+  document.querySelector('#share-publication').disabled=false;
+  document.querySelector('#publication-copy-status').textContent='';
+}
+
+document.querySelector('#claim-launch').addEventListener('change', event => renderClaimCheck(event.target.value));
+document.querySelector('#copy-publication').addEventListener('click', async () => {
+  if (!state.currentClaimCheck) return;
+  const status=document.querySelector('#publication-copy-status');
+  try {await navigator.clipboard.writeText(state.currentClaimCheck.launch.supportedClaim);status.textContent='Copied with identity and evidence.';}
+  catch {status.textContent='Copy unavailable. Select the sentence above; identity and source are in Verify this launch.';}
+});
+document.querySelector('#share-publication').addEventListener('click', event => {
+  if(state.currentClaimCheck)openWinnerAudit(state.currentClaimCheck.launch.poolAddress,event.target);
+});
+document.querySelector('#day-comparison').addEventListener('toggle', async event => {
+  if (!event.target.open || event.target.dataset.loaded || !state.auditIndex) return;
+  const content=document.querySelector('#day-comparison-content');
+  content.textContent='Verifying completed audit files…';
+  try {
+    const entries=state.auditIndex.audits.filter(e=>e.kind!=='sealed_benchmark');
+    const audits=await Promise.all(entries.map(e=>loadVerifiedJson(e.audit_url,{kind:'audit',id:e.audit_id})));
+    const table=document.createElement('table');
+    const head=document.createElement('tr');
+    for(const label of ['Day','Selected / compared','Leave reserve Top 20','Stay in price Top 20']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}table.append(head);
+    audits.forEach(({data:a},i)=>{
+      const check=buildClaimCheck(a,null);const tr=document.createElement('tr');
+      const day=document.createElement('td');const button=document.createElement('button');button.type='button';button.textContent=entries[i].date_label;button.addEventListener('click',()=>selectAudit(entries[i].audit_id));day.append(button);tr.append(day);
+      for(const value of [`${check.population.selected} / ${check.population.observable}`,`${check.changed}/20`,`${check.priceOverlap}/20`]){const td=document.createElement('td');td.textContent=value;tr.append(td);}table.append(tr);
+    });
+    content.replaceChildren(table);
+    if(audits.some(a=>a.source==='cache')){const note=document.createElement('p');note.textContent='Some rows use SHA-256 verified browser copies because their network refresh failed.';content.append(note);}
+    event.target.dataset.loaded='true';
+  } catch {content.textContent='Completed-day comparison unavailable. Close and reopen to retry; no missing day is inferred.';}
+});
 
 const CACHE_KINDS = Object.freeze({ index: 'index', audit: 'audit', catalog: 'catalog' });
 
@@ -1212,6 +1285,14 @@ function setDeliveryState(mode, detail = '') {
     els.retryDelivery.hidden = !view.retry;
   }
   refreshAuditStatusBadge();
+  if(mode==='incomplete' && !state.audit){
+    els.auditStatusText.textContent='Unavailable';
+    els.auditStatusBadge.classList.remove('fresh');
+    document.querySelector('#publication-check').setAttribute('aria-busy','false');
+    document.querySelector('#publication-sentence').textContent='A verified audit is unavailable. Retry above to check a claim.';
+    document.querySelector('#result-date').textContent='AUDIT UNAVAILABLE';
+    document.querySelector('.result-meaning').textContent='No finding is shown until a completed audit passes its integrity check.';
+  }
 }
 
 function setWorkspaceBusy(busy) {

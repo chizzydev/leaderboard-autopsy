@@ -20,7 +20,8 @@ test('fresh deterministic Winner Audit keeps #1 → #111 with Solana price #1', 
   assert.equal(w.price.rankLabel, '#1');
   assert.equal(w.capital.rankLabel, '#111');
   assert.equal(w.chain.rankLabel, '#1');
-  assert.match(w.takeaway, /Price and Solana-native price agreed/i);
+  assert.match(w.takeaway, /Both price measures put this launch in their Top 20/);
+  assert.match(w.takeaway, /ranked it #111/);
 });
 
 test('fresh Winner Audit carries the exact audit-wide 19/20 context', () => {
@@ -73,8 +74,10 @@ test('share SVG is deterministic 1200×740 and carries the rank story', () => {
   assert.match(a, /width="1200" height="740"/);
   assert.match(a, />#1</);
   assert.match(a, />#111</);
-  assert.match(a, /19 of 20/);
-  assert.match(a, /56\.88%/);
+  assert.match(a, /19\/20 price winners leave the reserve Top 20/);
+  assert.match(a, /19\/20 stay in the native price Top 20/);
+  assert.match(a, /121 market-observable/);
+  assert.match(a, /125 ungraduated/);
 });
 
 test('share SVG contains scope, attribution and proof but no unsupported claim', () => {

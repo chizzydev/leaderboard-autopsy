@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Leaderboard Autopsy checks completed Solana launch cohorts to see whether the biggest price winners also had the most SOL in their launch curves.">
-  <title>Leaderboard Autopsy — Did the price winners also have the most SOL in their launch curves?</title>
+  <meta name="description" content="Check a Solana launch price-winner story before publishing it. Compare CoinGecko price, native price and SOL left in curve, then copy a sourced claim.">
+  <title>Leaderboard Autopsy — Check a price-winner story</title>
   <link rel="stylesheet" href="./assets/app.css">
 </head>
 <body>
@@ -36,31 +36,45 @@
     <main id="top">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">SOLANA LAUNCH LEADERBOARD CHECK</p>
-          <h1 id="page-title">Did the biggest price winners also have <em>the most SOL in their launch curves?</em></h1>
+          <p class="eyebrow">For market analysts and data writers</p>
+          <h1 id="page-title">Check a price-winner story <em>before you publish it.</em></h1>
           <p class="hero-deck" id="hero-deck">CoinGecko shows which launches rose fastest. Solana and Meteora show how much SOL was still in each launch curve after 30 seconds. We compare those rankings on a completed audit set.</p>
-          <p class="user-job"><strong>For market analysts and data writers</strong> checking a “top launch winners” list before they publish or repeat it.</p>
+          <p class="user-job">Did the biggest price winners also have the most SOL in their launch curves? Check the evidence, then take a sentence you can use.</p>
           <p id="editorial-consequence" class="editorial-consequence"></p>
+          <div class="hero-actions"><a class="primary-action" href="#publication-check">Check a claim <span aria-hidden="true">→</span></a><button class="evidence-link" id="audit-button" type="button" disabled>Check this leaderboard</button></div>
           <p><a id="proof-entry" href="./proof.html">Inspect the finding and its limits</a></p>
-          <p id="population-note" class="population-note"></p><div class="audit-picker-wrap" aria-labelledby="audit-picker-label">
+        </div>
+        <aside class="hero-result" aria-label="Completed audit finding">
+          <p class="eyebrow" id="result-date">LOADING COMPLETED AUDIT</p>
+          <div class="result-pair"><strong id="reserve-result">—/20</strong><p>price winners <b>leave the Top 20</b><br>when ranked by SOL left in curve</p></div>
+          <div class="result-pair native"><strong id="price-result">—/20</strong><p>price winners <b>stay in the Top 20</b><br>when ranked by Solana price</p></div>
+          <p class="result-meaning">Two price sources mostly agree on the leaders. Changing the measurement to SOL left changes the story.</p>
+          <p id="result-sample"></p>
+          <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a><small>Native state: Solana + Meteora</small>
+        </aside>
+      </section>
+      <section class="audit-selection" aria-label="Completed audit selection">
+        <div class="audit-picker-wrap" aria-labelledby="audit-picker-label">
             <p class="picker-label" id="audit-picker-label">CHOOSE AUDIT</p>
             <div class="audit-picker" id="audit-picker" role="group" aria-label="Choose completed audit set"></div>
           </div>
-          <div class="hero-actions">
-            <button class="primary-action" id="audit-button" type="button">
-              <span>Check this leaderboard</span>
-              <span class="button-arrow" aria-hidden="true">→</span>
-            </button>
-            <span class="hero-proof" id="hero-proof">Loading completed audit…</span>
-          </div>
-        </div>
-
-        <aside class="hero-note" aria-label="Test-set status">
+        <details class="audit-scope"><summary>Population & evidence</summary><p id="population-note" class="population-note"></p><span class="hero-proof" id="hero-proof">Loading completed audit…</span><aside class="hero-note" aria-label="Test-set status">
           <p class="note-label" id="hero-note-label">FRESH AUDIT</p>
           <strong id="hero-note-strong">Loading audit status…</strong>
           <p id="hero-note-text">Loading method status…</p>
           <button class="evidence-link" id="evidence-button" type="button">See evidence & method</button>
-        </aside>
+        </aside></details>
+        <details id="day-comparison" class="day-comparison"><summary>Same method, separate completed days</summary><p>30-second comparisons. Each day keeps its own population and result. No pooled estimate or trend is implied.</p><div id="day-comparison-content" role="status">Open to compare completed audits.</div><p>The November 28–30 benchmark remains a separate locked test set. One genuine manual publication run completed; daily scheduling is disabled.</p></details>
+      </section>
+
+      <section class="publication-check" id="publication-check" aria-labelledby="publication-title" aria-busy="true">
+        <div class="publication-heading"><div><p class="eyebrow">CLAIM CHECK</p><h2 id="publication-title">Leave with a sentence you can use.</h2></div><div><label for="claim-launch">Choose a price winner</label><select id="claim-launch" disabled><option>Loading verified launches…</option></select></div></div>
+        <p class="claim-identity" id="claim-identity"></p>
+        <div class="publication-grid">
+          <article class="inference"><p class="eyebrow">THE INFERENCE TO CHECK</p><p>“A top price winner, so it must also be a reserve leader.”</p><small>An illustrative inference, not a quote from a publisher. Price change alone cannot establish how much SOL is left.</small></article>
+          <article class="checked"><p class="eyebrow">WHAT THE MEASUREMENTS SHOW</p><div class="claim-ranks" id="claim-ranks"></div><p id="claim-populations"></p><p id="claim-observation"></p></article>
+        </div>
+        <div class="replacement"><p class="eyebrow">A SENTENCE THE AUDIT SUPPORTS</p><p id="publication-sentence">Loading the selected audit…</p><div class="publication-actions"><button id="copy-publication" type="button" disabled>Copy sentence + evidence</button><button id="share-publication" type="button" disabled>Open Winner Audit</button><a id="publication-proof">Verify this launch →</a><span id="publication-copy-status" role="status"></span></div><small>Copied text includes full pool identity, date, rank populations, sources and caveat. SOL left is a reserve stock, not demand, profit or future quality.</small><small>Price: <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a> · Native price and SOL left: Solana + Meteora.</small></div>
       </section>
 
       <section class="audit-workspace" id="audit-workspace" aria-label="Leaderboard audit" aria-busy="true" tabindex="-1">
@@ -93,6 +107,7 @@
         </div>
 
         <section class="mechanism-panel" id="mechanism-panel" hidden aria-label="Why the ranking changed">
+          <p class="mechanics-context"><strong>Same setup: agreement is expected.</strong> When launch curves share a setup, price and SOL left should track closely. A mixed-setup leaderboard compares different curves. This audit measures how much that changes the order. For a writer, the consequence is simple: report the measurement you checked.</p>
           <section class="robustness-lab" id="robustness-lab" aria-label="Interactive robustness check">
             <p class="robustness-loading">Loading sealed robustness evidence…</p>
           </section>
@@ -157,7 +172,7 @@
       <button class="dialog-close" id="evidence-close" type="button" aria-label="Close evidence panel">×</button>
       <p class="eyebrow">EVIDENCE & METHOD</p>
       <h2 id="evidence-title">The rules were locked before the results.</h2>
-      <p id="evidence-body">Loading evidence status…</p><p><a href="./proof.html">Inspect the result: sample → state → calculation → limits</a></p>
+      <p id="evidence-body">Loading evidence status…</p><p><a id="evidence-proof-entry" href="./proof.html">Inspect the result: sample → state → calculation → limits</a></p>
       <details class="technical-proof">
         <summary>Technical proof</summary>
         <div class="lock-grid">
@@ -269,14 +284,13 @@
         </div>
         <p class="winner-audit-takeaway" id="winner-audit-takeaway">—</p>
         <div class="winner-audit-context">
-          <article class="changed"><span>PRICE WINNERS THAT CHANGED</span><strong id="winner-audit-changed">—</strong></article>
-          <article class="same"><span>SAME SETUP</span><strong id="winner-audit-same-setup">—</strong><small>changed order</small></article>
-          <article class="different"><span>DIFFERENT SETUPS</span><strong id="winner-audit-different-setup">—</strong><small>changed order</small></article>
+          <article class="changed"><span>LEAVE RESERVE TOP 20</span><strong id="winner-audit-changed">—</strong></article>
+          <article class="same"><span>STAY IN NATIVE PRICE TOP 20</span><strong id="winner-audit-price-overlap">—</strong></article>
         </div>
+        <details class="winner-audit-method"><summary>Setup comparison & integrity references</summary><p>Same setup: <strong id="winner-audit-same-setup">—</strong> changed order. Different setups: <strong id="winner-audit-different-setup">—</strong>. Same-setup agreement is expected; this is descriptive, not causal evidence.</p><p class="winner-audit-proof" id="winner-audit-proof">—</p></details>
         <div class="winner-audit-foot">
           <p id="winner-audit-identity"></p><a id="winner-audit-source">Inspect this exact audit</a>
           <p id="winner-audit-attribution">—</p><a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a>
-          <p class="winner-audit-proof" id="winner-audit-proof">—</p>
           <strong id="winner-audit-boundary">—</strong>
         </div>
       </div>

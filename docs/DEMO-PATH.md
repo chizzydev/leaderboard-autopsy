@@ -4,12 +4,14 @@ Not recorded or published. Record the checked, deployed candidate only after aut
 
 | Time | Action and honest point |
 |---|---|
-| 0:00–0:20 | Dec 6 writer question. 140 selected, 126 ungraduated, 120 market-observable. |
-| 0:20–0:45 | Reveal 20/20 changed. Custom rankings from CoinGecko trades. |
-| 0:45–1:05 | Native price check: 17/20 remain. Different baselines; compare rank order. |
-| 1:05–1:30 | Why: 0% same setup vs 52.51% different setup at 30s. Common-curve monotonicity is expected. Later horizons change membership. |
-| 1:30–1:50 | Switch Dec 3 and back. Earlier audit: 18/20 changed, 18/20 price agreement. Same method, distinct day; no unattended-service claim. |
-| 1:50–2:20 | Exact BUFFVAULT AekS…NQUL: #13 price, #19 native price, #99 native SOL, 8.498 SOL. Explain 120 vs 126 populations. Copy identified claim. |
-| 2:20–2:45 | Follow proof, source roles, formula and replay boundary. End on the corrected sentence. |
+| 0:00–0:18 | Opening: “Before you repeat a top launch winners story, check which measurement the claim needs.” Show Dec 6: 20/20 leave reserve Top 20; 17/20 stay in native price Top 20. Zero shared members in the first comparison; not reversed ranks. |
+| 0:18–0:48 | Check a claim → BUFFVAULT. Hypothetical inference beside measured #13 price / #19 native price / #99 SOL left. Say: “Two price measures still put this launch near the top. They do not tell us its reserve rank.” Name the 120-price / 126-native populations. |
+| 0:48–1:08 | Copy sentence + evidence, open Winner Audit. Full exact pool, date, horizon, attribution and inspectable URL travel with the statement. Show the actual SVG briefly; no social publishing. |
+| 1:08–1:35 | Four-stage path, rapidly: original price board → SOL left → native price check → Why. “With identical launch setups, agreement is expected. We measured how much the order differs when the leaderboard mixes setups.” At 30s: 0/676 versus 3,780/7,198. Descriptive, not causal. |
+| 1:35–1:52 | Open collapsed completed-day comparison: Dec 2 19/19, Dec 3 18/18, Dec 6 20/17 (reserve departures / native-price stays, each out of 20). Separate days and populations; no pooled trend. Benchmark retained. Daily scheduling disabled. |
+| 1:52–2:27 | Verify this launch → selected BUFFVAULT proof. Population → exact identity/normalized values → calculated overlap → independent exact-fraction report. Open source trail briefly. “The arithmetic is reproducible; original historical API/RPC responses are not publicly replayable.” |
+| 2:27–2:45 | End on the supported sentence: “BUFFVAULT ranked #13 by CoinGecko price change, but #99 by SOL left in its curve after 30 seconds.” CoinGecko supplies discovery/execution observations; Solana/Meteora supplies native price, reserve stock and setup identity. |
 
 Omit Pump. No causal, demand, profit or prediction claims. Do not imply a real publisher was caught making this inference.
+
+This path describes the local championship candidate. The production baseline remains `ff28922` until an authorized promotion. Record only after the reviewed candidate is deployed and byte-checked. Do not freeze product work to match this script. Public video below three minutes remains an open requirement.

@@ -48,6 +48,31 @@ export function evidenceUrl(audit) {
   return `https://leaderboard-autopsy-production.up.railway.app/audits/${file}`;
 }
 
+export function proofUrl(audit, poolAddress = null) {
+  const params = new URLSearchParams({ audit: audit.audit_id });
+  if (poolAddress) params.set('pool', poolAddress);
+  return `./proof.html?${params}`;
+}
+
+// Top-20 membership uses one common sample; individual native ranks use all
+// ungraduated pools. Keep these two statements separate in every consumer.
+export function buildClaimCheck(audit, catalog, poolAddress = null) {
+  const candidates = top20For(audit, 'market');
+  const selected = poolAddress ?? audit.hero_cases?.demotion?.pool_address ?? candidates[0];
+  if (!candidates.includes(selected)) throw new Error('Claim Check requires a price Top 20 launch');
+  const launch = buildTokenAutopsy(audit, catalog, selected);
+  return {
+    launch,
+    candidates: candidates.map(pool => buildTokenAutopsy(audit, catalog, pool)),
+    changed: changedCount(audit, 'market', 'capital'),
+    reserveOverlap: overlapCount(audit, 'market', 'capital'),
+    priceOverlap: overlapCount(audit, 'market', 'chain'),
+    population: populationScope(audit),
+    sentence: `In ${auditScopePhrase(audit)}, ${launch.symbol} ranked ${launch.price.rankLabel} by CoinGecko price change, but ${launch.capital.rankLabel} by SOL left in its Meteora curve after 30 seconds.`,
+    proofUrl: proofUrl(audit, selected),
+  };
+}
+
 export function auditContext(audit, indexEntry = null) {
   const locked = isLockedBenchmark(audit);
   const historical = !locked && indexEntry?.kind === 'verified_audit';
@@ -210,6 +235,7 @@ function rowContext(row, token) {
     visibleTrades: row.visible_trades,
     visibleSignatures: row.visible_signatures,
     uniqueVisibleTraders: row.unique_visible_traders,
+    observationDivergent: Boolean(row.observation_divergent),
   };
 }
 
@@ -240,7 +266,8 @@ function autopsySummary(context) {
 
 function supportedClaim(audit, context) {
   const scope = auditScopePhrase(audit);
-  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change. Pool: ${context.poolAddress}. ${populationScope(audit).label} SOL in curve is a reserve stock, not demand or profit; not a trading signal. Evidence: ${evidenceUrl(audit)}. Powered by CoinGecko API: https://www.coingecko.com/en/api/. Native state: Solana + Meteora.`;
+  const caution=context.observationDivergent?'Market-vs-chain observation flag: interpret this comparison with extra caution. ':'';
+  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change. Pool: ${context.poolAddress}. ${populationScope(audit).label} ${caution}SOL in curve is a reserve stock, not demand or profit; not a trading signal. Evidence: ${evidenceUrl(audit)}. Powered by CoinGecko API: https://www.coingecko.com/en/api/. Native state: Solana + Meteora.`;
 }
 
 export function buildTokenAutopsy(audit, catalog, poolAddress) {
@@ -291,7 +318,7 @@ export function buildTokenAutopsy(audit, catalog, poolAddress) {
 
 function winnerAuditTakeaway(context) {
   if (context.marketTop20 && !context.capitalTop20 && context.chainTop20) {
-    return 'Price and Solana-native price agreed. SOL in curve told a very different ranking story.';
+    return `Both price measures put this launch in their Top 20. SOL left in curve ranked it #${context.capitalRank}.`;
   }
   if (!context.marketTop20 && context.capitalTop20) {
     return 'Price left this launch outside the Top 20. SOL in curve moved it into the Top 20.';
@@ -333,6 +360,7 @@ export function buildWinnerAudit(audit, catalog, poolAddress, indexEntry = null)
     shareText: autopsy.supportedClaim + ` In the same market-observable sample, ${changed} of 20 price winners changed when ranked by SOL left in curve.`,
     population: populationScope(audit),
     evidenceUrl: evidenceUrl(audit),
+    proofUrl: `https://leaderboard-autopsy-production.up.railway.app/${proofUrl(audit, poolAddress).slice(2)}`,
     fileName: `leaderboard-autopsy-${safeFileToken(autopsy.symbol)}-${ctx.fileToken}.svg`,
     proof: {
       cohort: audit.methodology?.cohort_lock_sha256 ?? '',
@@ -340,7 +368,7 @@ export function buildWinnerAudit(audit, catalog, poolAddress, indexEntry = null)
       result: audit.methodology?.result_lock_sha256 ?? '',
     },
     attribution: 'Price: CoinGecko API · SOL in curve + Solana check: Solana + Meteora',
-    boundary: 'Scoped completed-audit result. Not a trading signal or prediction.',
+    boundary: `${autopsy.observationDivergent?'Observation flagged; use extra caution. ':''}Scoped completed-audit result. Not a trading signal or prediction.`,
   };
 }
 
@@ -361,54 +389,34 @@ function shortHash(value) {
 
 export function winnerAuditSvg(card) {
   const e = escapeXml;
-  const symbol = e(card.symbol);
-  const name = e(card.name);
-  const scope = e(card.scopeLabel);
-  const takeaway = e(card.takeaway);
-  const priceRank = e(card.price.rankLabel);
-  const capitalRank = e(card.capital.rankLabel);
-  const chainRank = e(card.chain.rankLabel);
-  const changed = e(card.changedLabel);
-  const sameSetup = e(card.sameSetupLabel);
-  const differentSetup = e(card.differentSetupLabel);
-  const attribution = e(card.attribution);
-  const boundary = e(card.boundary);
-  const cohort = e(shortHash(card.proof.cohort));
-  const evidence = e(shortHash(card.proof.evidence));
-  const result = e(shortHash(card.proof.result));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="Leaderboard Autopsy Winner Audit for ${symbol}">
-  <rect width="1200" height="740" rx="36" fill="#f4f1e9"/>
-  <rect x="34" y="34" width="1132" height="672" rx="28" fill="#fbfaf6" stroke="#d8d4c9" stroke-width="2"/>
-  <text x="78" y="88" fill="#68695f" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">WINNER AUDIT · ${scope}</text>
-  <text x="78" y="150" fill="#161813" font-family="Georgia, serif" font-size="66">${symbol}</text>
-  <text x="78" y="184" fill="#68695f" font-family="Arial, sans-serif" font-size="18">${name}</text>
-  <text x="78" y="246" fill="#68695f" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">PRICE RANK</text>
-  <text x="78" y="332" fill="#1d6b4d" font-family="Georgia, serif" font-size="82">${priceRank}</text>
-  <text x="292" y="310" fill="#68695f" font-family="Georgia, serif" font-size="48">→</text>
-  <text x="390" y="246" fill="#68695f" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">SOL-IN-CURVE RANK</text>
-  <text x="390" y="332" fill="#9b5d16" font-family="Georgia, serif" font-size="82">${capitalRank}</text>
-  <rect x="742" y="218" width="376" height="126" rx="20" fill="#eee9f8" stroke="#c2b2e0"/>
-  <text x="770" y="258" fill="#6546a5" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2">SOLANA PRICE CHECK</text>
-  <text x="770" y="320" fill="#6546a5" font-family="Georgia, serif" font-size="54">${chainRank}</text>
-  <text x="78" y="392" fill="#161813" font-family="Arial, sans-serif" font-size="22" font-weight="700">${takeaway}</text>
-  <rect x="78" y="426" width="334" height="92" rx="18" fill="#f8e7e2" stroke="#e6c0b7"/>
-  <text x="100" y="458" fill="#9f3828" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">PRICE WINNERS THAT CHANGED</text>
-  <text x="100" y="500" fill="#9f3828" font-family="Georgia, serif" font-size="40">${changed}</text>
-  <rect x="430" y="426" width="262" height="92" rx="18" fill="#e7f0e9" stroke="#b9d7c7"/>
-  <text x="452" y="458" fill="#1d6b4d" font-family="Arial, sans-serif" font-size="13" font-weight="700">SAME SETUP</text>
-  <text x="452" y="499" fill="#1d6b4d" font-family="Georgia, serif" font-size="36">${sameSetup}</text>
-  <text x="548" y="498" fill="#68695f" font-family="Arial, sans-serif" font-size="14">changed order</text>
-  <rect x="710" y="426" width="408" height="92" rx="18" fill="#f7ead8" stroke="#d9b783"/>
-  <text x="732" y="458" fill="#9b5d16" font-family="Arial, sans-serif" font-size="13" font-weight="700">DIFFERENT SETUPS</text>
-  <text x="732" y="499" fill="#9b5d16" font-family="Georgia, serif" font-size="36">${differentSetup}</text>
-  <text x="866" y="498" fill="#68695f" font-family="Arial, sans-serif" font-size="14">changed order</text>
-  <text x="78" y="552" fill="#68695f" font-family="Arial, sans-serif" font-size="13">${attribution}</text>
-  <text x="78" y="576" fill="#68695f" font-family="Arial, sans-serif" font-size="12">Cohort ${cohort} · Evidence ${evidence} · Result ${result}</text>
-  <text x="1120" y="576" text-anchor="end" fill="#9f3828" font-family="Arial, sans-serif" font-size="12" font-weight="700">${boundary}</text>
-  <text x="78" y="610" font-family="Arial" font-size="15">Pool: ${e(card.poolAddress)}</text>
-  <text x="78" y="638" font-family="Arial" font-size="14">30s · Price ranks: ${card.population.observable} observable; native SOL/price: ${card.population.active} ungraduated</text>
-  <a href="${e(card.evidenceUrl)}"><text x="78" y="666" font-family="Arial" font-size="13">${e(card.evidenceUrl)}</text></a>
-  <a href="https://www.coingecko.com/en/api/"><text x="78" y="694" font-family="Arial" font-size="13">Powered by CoinGecko API · Native: Solana + Meteora · Reserve stock, not demand or profit</text></a>
+  const text = (x,y,value,size=18,color='#68695f',family='Arial, sans-serif') =>
+    `<text x="${x}" y="${y}" fill="${color}" font-family="${family}" font-size="${size}">${e(value)}</text>`;
+  const ranks=[['COINGECKO PRICE',card.price.rankLabel,'#1d6b4d',`${card.population.observable} market-observable`],['SOLANA PRICE',card.chain.rankLabel,'#6546a5',`${card.population.active} ungraduated`],['SOL LEFT IN CURVE',card.capital.rankLabel,'#9b5d16',`${card.population.active} ungraduated`]];
+  const headline=`Price ${card.price.rankLabel}. SOL left ${card.capital.rankLabel}.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-label="Leaderboard Autopsy Winner Audit for ${e(card.symbol)}">
+  <title>${e(card.symbol)} · ${e(headline)}</title>
+  <desc>${e(card.supportedClaim)}</desc>
+  <rect width="1200" height="740" rx="28" fill="#f4f1e9"/>
+  <rect x="28" y="28" width="1144" height="684" rx="22" fill="#fbfaf6" stroke="#d8d4c9"/>
+  ${text(64,72,'LEADERBOARD AUTOPSY / WINNER AUDIT',16)}
+  <text x="1136" y="72" text-anchor="end" fill="#68695f" font-family="Arial" font-size="15">${e(card.scopeLabel)}</text>
+  ${text(64,130,card.symbol,Math.max(26,Math.min(48,1050/(Math.max(1,card.symbol.length)*.7))))}
+  ${text(64,163,card.name.length>100?card.name.slice(0,97)+'…':card.name,17)}
+  ${ranks.map(([label,rank,color,pop],i)=>{
+    const x=64+i*360;
+    return `<rect x="${x}" y="190" width="342" height="156" rx="14" fill="#f4f1e9" stroke="#d8d4c9"/>`+text(x+20,224,label,15,color)+text(x+20,293,rank,64,color,'Georgia, serif')+text(x+20,326,pop,15);
+  }).join('')}
+  ${text(64,398,headline,38,'#161813','Georgia, serif')}
+  ${text(64,433,`${card.capital.metric} left in the curve · 30 seconds after launch`,20)}
+  <line x1="64" y1="458" x2="1136" y2="458" stroke="#d8d4c9"/>
+  ${text(64,489,`${card.changedCount}/20 price winners leave the reserve Top 20. ${card.chainOverlap}/20 stay in the native price Top 20.`,21,'#161813')}
+  ${text(64,515,'Top 20 membership comparisons use the same '+card.population.observable+' market-observable, ungraduated launches.',16)}
+  ${text(64,550,'Pool: '+card.poolAddress,17,'#161813')}
+  <a href="${e(card.proofUrl)}">${text(64,582,'Verify this launch: leaderboard-autopsy-production.up.railway.app/proof.html',16,'#1d6b4d')}</a>
+  <a href="${e(card.evidenceUrl)}">${text(64,609,card.evidenceUrl,14,'#1d6b4d')}</a>
+  <a href="https://www.coingecko.com/en/api/">${text(64,641,'Powered by CoinGecko API · Native state: Solana + Meteora',16,'#1d6b4d')}</a>
+  ${text(64,668,(card.observationDivergent?'Observation flagged. ':'')+'Reserve stock, not demand, profit or future quality. Not a trading signal or prediction.',15,'#9f3828')}
+  ${text(64,693,`Cohort ${shortHash(card.proof.cohort)} · Evidence ${shortHash(card.proof.evidence)} · Result ${shortHash(card.proof.result)}`,11)}
 </svg>`;
 }
 

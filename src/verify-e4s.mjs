@@ -31,7 +31,7 @@ gate(why.meta.title==='The rankings split when launch setups differed','Why titl
 gate(why.comparison.headline==='Same setup: 0% changed order. Different setups: 51.53%.','mechanism result drift');
 gate(mech.heroes.demotion.marketRankLabel==='#17' && mech.heroes.demotion.capitalRankLabel==='#357','BARON hero drift');
 gate(mech.heroes.promotion.marketRankLabel==='#304' && mech.heroes.promotion.capitalRankLabel==='#7','ROCKET hero drift');
-gate(publicText.includes('Did the biggest price winners also have <em>the most SOL in their launch curves?</em>'),'homepage semantic hook missing');
+gate(publicText.includes('Check a price-winner story <em>before you publish it.</em>') && publicText.includes('most SOL in their launch curves?'),'publication job and reserve question missing');
 gate(publicText.includes('Did Solana show a different price-winner list?'),'sponsor-neutral Solana check missing');
 gate(publicText.includes('SOL-IN-CURVE RANK'),'hero rank semantics missing');
 

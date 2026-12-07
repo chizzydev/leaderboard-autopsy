@@ -1,26 +1,42 @@
 # Leaderboard Autopsy
 
-**Check a price-winner story before you publish it.** For market analysts and data writers, Leaderboard Autopsy compares price appreciation with SOL left in the same launches’ Meteora curves.
+**Check a price-winner story before you publish it.** Leaderboard Autopsy helps market analysts and data writers turn a tempting leaderboard inference into an identified, sourced sentence.
 
-In the completed **December 6, 2026** cohort, **20 of 20 price winners changed** when ranked by SOL left in curve. **17 of 20 remained** when checked against native Solana price. Price appreciation alone cannot support a claim about reserve leadership.
+In the completed **December 6, 2026** cohort, **none of the price Top 20 remained in the Top 20 by SOL left in curve**. Yet **17 of 20 stayed in the Top 20 by native Solana price**. Two price measures mostly agreed on the leaders. Asking about reserve stock produced a different list.
+
+“20/20 changed” means **zero shared members between the price and reserve Top 20 sets**, within the same 120-launch comparison sample. It does not mean every rank reversed, CoinGecko was wrong, reserves fell or reserve leaders are better tokens.
 
 [Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 6 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-06.json)
 
-[Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html). The championship trust-chain changes are deployed; critical production assets were compared byte-for-byte with the promoted commit.
+[Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html?audit=latest-audit-2026-12-06). Production/documentation baseline: `ff28922bf5cd34882159e372cab968139b171884`. The publication Claim Check and screenshots below describe the **local championship candidate**, which has not been pushed or deployed in this round. Run it locally to inspect those improvements.
 
 **Demo video:** not recorded or published. This remains a submission requirement. [Prepared 2:45 path](docs/DEMO-PATH.md).
 
-## Try the editorial correction
+## One publication decision
 
-Dec 6 → Check this leaderboard → SOL in curve → Solana check → Why. Inspect BUFFVAULT pool `AekSakWdLAn3KCovxPU44J1pN2zubYNkWV2xAmzvNQUL`: price #13, native price #19, native reserve #99, 8.498 SOL left at 30 seconds. Copy the supported claim or download Winner Audit. Both retain full pool identity, date, horizon, rank populations, caveat and exact evidence URL.
+The inference to check: “A top price winner, so it must also be a reserve leader.” This is an illustrative risk, not an allegation about a publisher.
+
+In the candidate, **Check a claim → choose any price Top 20 launch → compare three measurements → copy sentence + evidence**. BUFFVAULT pool `AekSakWdLAn3KCovxPU44J1pN2zubYNkWV2xAmzvNQUL` provides a concrete example:
+
+| CoinGecko price rank | Solana price rank | SOL-left rank |
+|---|---|---|
+| **#13** among 120 market-observable launches | **#19** among 126 ungraduated launches | **#99** among 126 ungraduated launches; **8.498 SOL** left |
+
+The sentence: **“In the Dec 6, 2026 audit, BUFFVAULT ranked #13 by CoinGecko price change, but #99 by SOL left in its Meteora curve after 30 seconds.”**
+
+Copied text adds identity, date, rank populations, source URL and caveat. Winner Audit carries the same measurements into a standalone SVG. The candidate's proof link opens that exact launch. The four-stage **Price → SOL in curve → Solana check → Why** investigation remains available.
 
 Scope: **140 selected; 14 graduated by 30 seconds; 126 ungraduated; 120 with usable market-price comparisons**. Board positions and Top 20 overlaps use the 120-pool common sample. Native SOL and native price ranks use all 126 ungraduated pools. Counts derive from each audit and horizon.
 
-The previous Dec 3 audit remains available in history with its own **18/20 changed and 18/20 price agreement**, 127 ungraduated and 122 market-observable launches. No historical observations were replaced.
+**Same locked method, separate completed days.** Dec 2: 19/20 leave the reserve Top 20, 19/20 stay in the native price Top 20 (121 compared). Dec 3: 18/20 leave, 18/20 stay (122 compared). Dec 6: 20/20 leave, 17/20 stay (120 compared). Each day selected 140 launches and excludes its own graduated/unobservable pools. The candidate exposes this in one collapsed comparison. No pooled trend or whole-market estimate is claimed; earlier audits and the benchmark remain available.
 
-![Dec 6 live ranking reveal](docs/screenshots/dec6-ranking-reveal.jpg)
+![Local candidate: result-led opening](docs/screenshots/championship-opening.jpg)
 
-![Dec 6 live mobile proof](docs/screenshots/dec6-proof-mobile.jpg)
+![Local candidate: Claim Check and supported sentence](docs/screenshots/championship-claim-check.jpg)
+
+![Actual downloaded SVG rendered in the browser](docs/screenshots/championship-export.jpg)
+
+[Inspect the exported SVG itself](docs/exports/buffvault-2026-12-06.svg). This is a dated research figure, not a reusable market-data feed.
 
 ## Run locally
 
@@ -67,7 +83,7 @@ Historical Pump evidence exists locally. Its validation card is withheld from th
 - Descriptive evidence does not establish cause. Configuration balance affects magnitude; pairs share launches and are not independent experiments. Graduated pools are excluded, not assigned zero SOL.
 - Reserves are not capital invested, total demand, profit, executable exit capacity or future quality. Observation flags remain visible. No trading signal is claimed.
 
-The focused advantage over a price-only dashboard is an identified replacement sentence that carries three measurements, populations and evidence. No claim of validated competitor inferiority is made.
+The focused advantage is a complete publication decision: a price-based inference, three checked measurements, an identified replacement sentence and its proof. [Current competitor comparison](docs/COMPETITOR-DIFFERENTIATION.md) records where visible rivals do better and what we can defend. No claim of validated competitor inferiority is made.
 
 ## Publication and build chronology
 
@@ -75,8 +91,8 @@ The default is the completed Dec 6 audit; Dec 2, Dec 3 and the November 28–30 
 
 **Daily scheduling remains disabled.** One successful manual run establishes the executed pipeline; it is not evidence of unattended daily reliability. The earlier missing-credential blocker is resolved. No further acquisition is required to view or verify the published result.
 
-Public history begins Dec 4 with imported work; Dec 5 adds completed-audit/robustness work and Dec 7 adds Pump integration. This Dec 7 engineering round repairs populations, attribution, identity transport, evidence access and packaging. Observation dates are not build dates. The owner must substantiate any pre-December components and separate eligible December work before submission; repository history alone does not settle it.
+Public history begins Dec 4 with substantial imported work. Dec 5 records completed-audit/robustness changes; Dec 7 records trust-chain improvements and the genuine Dec 6 publication. The current local candidate adds the publication workflow and presentation changes. Historical Pump work remains withheld from the judged product. Observation dates are not build dates. [The chronology worksheet](docs/BUILD-CHRONOLOGY-WORKSHEET.md) separates dated commits from exact owner evidence still needed to substantiate pre-existing components and eligible December work.
 
-Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post. The engineering branch and main were pushed normally and Railway deployed. No submission, social post or final recording was performed.
+Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post; rights/grant review; final deployed revision and signed-out link verification. Earlier baseline changes were pushed normally and Railway deployed; this campaign's candidate is local. No submission, social post, final recording or schedule activation was performed.
 
 [Engineering history](docs/ENGINEERING-HISTORY.md) · [A–C ledger](docs/CHAMPIONSHIP-LEDGER.md)
