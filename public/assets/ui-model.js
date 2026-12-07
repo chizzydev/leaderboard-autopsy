@@ -685,6 +685,84 @@ export function buildRobustnessView(
       'that CoinGecko was wrong, manipulation, or what any token will do next.',
   };
 }
+const PUMP_CONTROL_EVIDENCE = Object.freeze({
+  "protocol": "Pump",
+  "cohortCount": 140,
+  "setupLabel": "one identical launch setup",
+  "native30": {
+    "activeN": 140,
+    "comparablePairs": 9645,
+    "inversions": 0,
+    "inversionRate": 0,
+    "spearman": 1,
+    "top20": 20,
+    "bBoundaryTie": false,
+    "cBoundaryTie": false
+  },
+  "market30": {
+    "observableN": 138,
+    "spearman": 0.8495869878097716,
+    "top20Guaranteed": 20,
+    "aBoundaryTie": false,
+    "bBoundaryTie": false
+  },
+  "market60": {
+    "observableN": 139,
+    "spearman": 0.7955446087057343,
+    "top20Guaranteed": 20
+  },
+  "market120": {
+    "observableN": 139,
+    "spearman": 0.7291819395727759,
+    "top20Guaranteed": 20
+  },
+  "proof": {
+    "d2aEvidence": "DB05570FB1C582C763BEE20A33C46D9A88C01761BDE545FFCBC6364668E19177",
+    "d2bMetrics": "B301ADCEC3B55A6DF3BE5DA24B462011AFA222DEA2F8F6E0E0F05C14031570B6",
+    "d2cAEvidence": "1163B65E3266F3F7B7D1264A86FD038A06D647B7AD19C5627566B80FC176B61B",
+    "d2cBMetrics": "2255C0A7EC60E9667B8A1FFE1CCE1C568CA8DC650E8EA12B4CB915BCCE5645F0"
+  }
+});
+
+export function buildPumpControlCard() {
+  const c = PUMP_CONTROL_EVIDENCE;
+  return {
+    eyebrow: 'INDEPENDENT CONTROL · PUMP',
+    title: 'Same setup. No native ranking split at 30 seconds.',
+    intro:
+      'We asked the same question on 140 Pump launches that all started with one identical launch setup.',
+    native: {
+      headline: c.native30.inversions + ' of ' + c.native30.comparablePairs.toLocaleString('en-US'),
+      label: 'ranking comparisons flipped',
+      detail:
+        'At 30 seconds, ranking by native curve price gave the same order as ranking by real SOL in the curve. ' +
+        'Spearman ρ = ' + c.native30.spearman.toFixed(2) +
+        '; Top 20 = ' + c.native30.top20 + '/20.',
+    },
+    market: {
+      headline: c.market30.top20Guaranteed + ' / 20',
+      label: 'CoinGecko Top 20 matched',
+      detail:
+        'CoinGecko saw ' + c.market30.observableN + ' launches by 30 seconds. ' +
+        'Its price ranking still matched all ' + c.market30.top20Guaranteed +
+        ' native leaders; full-order Spearman ρ = ' + c.market30.spearman.toFixed(3) + '.',
+    },
+    why:
+      'This supports the setup explanation. In this separate Pump control, launch setup stayed the same and ' +
+      'the 30-second native ranking split disappeared.',
+    later:
+      'Later CoinGecko full-order agreement was weaker (ρ = ' + c.market60.spearman.toFixed(3) +
+      ' at 60s; ' + c.market120.spearman.toFixed(3) +
+      ' at 120s), even though the Top 20 still matched 20/20. ' +
+      'The public control claim therefore stays at 30 seconds.',
+    boundary:
+      'This does not prove setup was the only cause, that every Pump launch behaves this way, or that every launchpad should match.',
+    scope:
+      'Locked 30-second control · ' + c.cohortCount + ' Pump launches · ' + c.setupLabel,
+    proof: c.proof,
+  };
+}
+
 export function buildMechanismReveal(audit, catalog, indexEntry = null) {
   const m = audit.mechanism?.['30'];
   if (!m) throw new Error('Missing 30s mechanism result');

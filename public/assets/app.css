@@ -733,3 +733,181 @@ html[data-audit-stage="mechanism"] .replication-note {
     font-size: 40px;
   }
 }
+
+
+/* E10.5-E — Pump external control */
+
+.pump-control-card {
+  margin: 0 0 30px;
+  border: 1px solid #b9d7c7;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(231, 240, 233, .78), rgba(251, 250, 246, .96));
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: 0 12px 34px rgba(38, 34, 24, .05);
+}
+
+.pump-control-loading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pump-control-intro { max-width: 900px; }
+
+.pump-control-intro h3 {
+  margin: 0;
+  max-width: 820px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+
+.pump-control-scope {
+  margin: 12px 0 0;
+  color: #2e7153;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.pump-control-intro > p:last-child {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pump-control-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.pump-control-metric {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 18px;
+  background: rgba(255, 255, 255, .55);
+}
+
+.pump-control-metric.native { border-top: 4px solid #2e7153; }
+.pump-control-metric.market { border-top: 4px solid var(--market); }
+
+.pump-control-metric > strong {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.pump-control-metric > span {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.pump-control-metric > p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.pump-control-why {
+  margin-top: 14px;
+  border: 1px solid rgba(46, 113, 83, .24);
+  border-radius: 16px;
+  padding: 16px;
+  background: rgba(46, 113, 83, .055);
+}
+
+.pump-control-why > span {
+  display: block;
+  color: #2e7153;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .11em;
+}
+
+.pump-control-why > p {
+  margin: 8px 0 0;
+  max-width: 900px;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.pump-control-later,
+.pump-control-boundary {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.pump-control-later { color: var(--muted); }
+
+.pump-control-boundary {
+  padding: 12px 14px;
+  border-left: 3px solid var(--danger);
+  background: rgba(153, 75, 75, .045);
+  color: var(--muted);
+}
+
+.pump-control-proof {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.pump-control-proof summary {
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.pump-control-proof dl { margin: 10px 0 0; }
+
+.pump-control-proof dl div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pump-control-proof dt {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.pump-control-proof dd {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .pump-control-card {
+    padding: 18px 14px;
+    border-radius: 17px;
+  }
+
+  .pump-control-metrics { grid-template-columns: 1fr; }
+
+  .pump-control-proof dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

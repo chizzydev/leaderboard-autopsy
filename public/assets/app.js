@@ -1,4 +1,4 @@
-import { auditContext, buildReplicationNote, buildRobustnessView, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
+import { auditContext, buildPumpControlCard, buildReplicationNote, buildRobustnessView, buildTokenAutopsy, buildViewModel, buildWinnerAudit, compactAddress, winnerAuditSvg } from './ui-model.js';
 import { RESILIENCE_FILES } from './resilience-data.js';
 import { cacheAgeLabel, cacheKey, deliveryState, makeCacheRecord, sha256Hex, validateCacheRecord } from './reliability.js';
 
@@ -24,6 +24,7 @@ const els = {
   boardFrame: document.querySelector('#board-frame'),
   mechanismPanel: document.querySelector('#mechanism-panel'),
   robustnessLab: document.querySelector('#robustness-lab'),
+  pumpControl: document.querySelector('#pump-control-card'),
   mechanismGrid: document.querySelector('#mechanism-grid'),
   heroCases: document.querySelector('#hero-cases'),
   mechanismCaveat: document.querySelector('#mechanism-caveat'),
@@ -706,8 +707,102 @@ function renderRobustness() {
   document.documentElement.dataset.robustnessSetup =
     view.setup;
 }
+function makePumpControlMetric(item, tone) {
+  const article = document.createElement('article');
+  article.className = 'pump-control-metric ' + tone;
+
+  const big = document.createElement('strong');
+  big.textContent = item.headline;
+
+  const label = document.createElement('span');
+  label.textContent = item.label;
+
+  const detail = document.createElement('p');
+  detail.textContent = item.detail;
+
+  article.append(big, label, detail);
+  return article;
+}
+
+function renderPumpControl() {
+  const card = buildPumpControlCard();
+  const fragment = document.createDocumentFragment();
+
+  const intro = document.createElement('div');
+  intro.className = 'pump-control-intro';
+
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'eyebrow';
+  eyebrow.textContent = card.eyebrow;
+
+  const title = document.createElement('h3');
+  title.textContent = card.title;
+
+  const scope = document.createElement('p');
+  scope.className = 'pump-control-scope';
+  scope.textContent = card.scope;
+
+  const introText = document.createElement('p');
+  introText.textContent = card.intro;
+
+  intro.append(eyebrow, title, scope, introText);
+
+  const metrics = document.createElement('div');
+  metrics.className = 'pump-control-metrics';
+  metrics.append(
+    makePumpControlMetric(card.native, 'native'),
+    makePumpControlMetric(card.market, 'market'),
+  );
+
+  const why = document.createElement('section');
+  why.className = 'pump-control-why';
+
+  const whyLabel = document.createElement('span');
+  whyLabel.textContent = 'WHY THIS MATTERS';
+
+  const whyText = document.createElement('p');
+  whyText.textContent = card.why;
+
+  why.append(whyLabel, whyText);
+
+  const later = document.createElement('p');
+  later.className = 'pump-control-later';
+  later.textContent = card.later;
+
+  const boundary = document.createElement('p');
+  boundary.className = 'pump-control-boundary';
+  boundary.textContent = card.boundary;
+
+  const details = document.createElement('details');
+  details.className = 'pump-control-proof';
+
+  const summary = document.createElement('summary');
+  summary.textContent = 'Technical proof';
+
+  const proof = document.createElement('dl');
+  for (const [labelText, value] of [
+    ['Native evidence', card.proof.d2aEvidence],
+    ['Native metrics', card.proof.d2bMetrics],
+    ['CoinGecko evidence', card.proof.d2cAEvidence],
+    ['CoinGecko metrics', card.proof.d2cBMetrics],
+  ]) {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt');
+    dt.textContent = labelText;
+    const dd = document.createElement('dd');
+    dd.textContent = compactAddress(value, 10, 8);
+    row.append(dt, dd);
+    proof.append(row);
+  }
+
+  details.append(summary, proof);
+  fragment.append(intro, metrics, why, later, boundary, details);
+  els.pumpControl.replaceChildren(fragment);
+}
+
 function renderMechanism(vm) {
   renderRobustness();
+  renderPumpControl();
   els.mechanismGrid.replaceChildren();
   els.mechanismGrid.hidden = true;
 
