@@ -1,0 +1,90 @@
+{
+  "sha": "22031203051a635ea694d34dd09e200bbf3317ce",
+  "time": "2026-12-07T11:44:39.985Z",
+  "checks": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "expected": "d8a74203f09d16f0a94c3cc25ab33f4691677964d078ea2bb6387cca4caa02c2",
+      "actual": "d8a74203f09d16f0a94c3cc25ab33f4691677964d078ea2bb6387cca4caa02c2",
+      "match": true
+    },
+    {
+      "path": "assets/app.js",
+      "status": 200,
+      "expected": "28e63c447f5413bde455e29e654cfd1d3ce87f1b9612a87b7535f43d06fa1dc0",
+      "actual": "28e63c447f5413bde455e29e654cfd1d3ce87f1b9612a87b7535f43d06fa1dc0",
+      "match": true
+    },
+    {
+      "path": "assets/app.css",
+      "status": 200,
+      "expected": "0828d45ff636b5359dc37133c7e545e5973a1ec4feff11c3d736b39da98b0862",
+      "actual": "0828d45ff636b5359dc37133c7e545e5973a1ec4feff11c3d736b39da98b0862",
+      "match": true
+    },
+    {
+      "path": "assets/ui-model.js",
+      "status": 200,
+      "expected": "4d7fe4ed4882b869397f9ac7a876223a2f47a3ef92788c6956ab08842ae84a42",
+      "actual": "4d7fe4ed4882b869397f9ac7a876223a2f47a3ef92788c6956ab08842ae84a42",
+      "match": true
+    },
+    {
+      "path": "proof.html",
+      "status": 200,
+      "expected": "7e6e6918a88e24b9733ea7bf374f05dbc8b35c2eb9212b9b9ccdef27073f4b1b",
+      "actual": "7e6e6918a88e24b9733ea7bf374f05dbc8b35c2eb9212b9b9ccdef27073f4b1b",
+      "match": true
+    },
+    {
+      "path": "assets/proof.js",
+      "status": 200,
+      "expected": "3844aa947175fbfc78da90389f85ec2128e03ef9927e800a6b402ad977f99930",
+      "actual": "3844aa947175fbfc78da90389f85ec2128e03ef9927e800a6b402ad977f99930",
+      "match": true
+    },
+    {
+      "path": "assets/proof.css",
+      "status": 200,
+      "expected": "5b9ded50207e7cdaf4ba815ee9e8cc9f94e94ebc3b729f15c4c8a11cd6e3f6cb",
+      "actual": "5b9ded50207e7cdaf4ba815ee9e8cc9f94e94ebc3b729f15c4c8a11cd6e3f6cb",
+      "match": true
+    },
+    {
+      "path": "assets/audit-meta.js",
+      "status": 200,
+      "expected": "36913e0a92818c32bb1c1499aebe1170ff7d2786f0fcc107da08c6ca1aa4497a",
+      "actual": "36913e0a92818c32bb1c1499aebe1170ff7d2786f0fcc107da08c6ca1aa4497a",
+      "match": true
+    },
+    {
+      "path": "audits/index.json",
+      "status": 200,
+      "expected": "02dbbcc701687dce30918e9794c499b4be4ba793ff8aea0597b0a0023b539425",
+      "actual": "02dbbcc701687dce30918e9794c499b4be4ba793ff8aea0597b0a0023b539425",
+      "match": true
+    },
+    {
+      "path": "assets/resilience-data.js",
+      "status": 200,
+      "expected": "01cc1a0fa384948a6b2aaedaaa3ad84e7ee985e09b06c61e8b13bda6b877be62",
+      "actual": "01cc1a0fa384948a6b2aaedaaa3ad84e7ee985e09b06c61e8b13bda6b877be62",
+      "match": true
+    },
+    {
+      "path": "audits/audit-2026-12-06.json",
+      "status": 200,
+      "expected": "8a643cd22177882dc0bbce0d61257ef3a945c31e157d3f4833aa2cda21ce6ccd",
+      "actual": "8a643cd22177882dc0bbce0d61257ef3a945c31e157d3f4833aa2cda21ce6ccd",
+      "match": true
+    },
+    {
+      "path": "catalog/token-metadata-2026-12-06.json",
+      "status": 200,
+      "expected": "0dcc5829e22142ae925e1b8168e2b1166ba7ff16aeedc635700c2884174c4bdd",
+      "actual": "0dcc5829e22142ae925e1b8168e2b1166ba7ff16aeedc635700c2884174c4bdd",
+      "match": true
+    }
+  ]
+}

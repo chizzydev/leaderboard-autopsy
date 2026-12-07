@@ -1,3 +1,5 @@
+> Historical initial promotion report. The missing-credential blocker below was subsequently resolved. See [Dec 6 end-to-end validation](DEC6-VALIDATION.md) and the championship ledger for current status.
+
 # Remote validation — December 7, 2026
 
 Promotion: f6a9bcc432c18da0b29574cf2f86569a74964868, parent 7dfdcc095bbec40694378e8a2fd09bdcd5fe7c97. Follow-up: 99be7b0ad275c482aaaccb342a7417c34de6f094. Both branch and main advanced normally, without drift or rewritten history.

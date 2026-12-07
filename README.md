@@ -2,9 +2,9 @@
 
 **Check a price-winner story before you publish it.** For market analysts and data writers, Leaderboard Autopsy compares price appreciation with SOL left in the same launches’ Meteora curves.
 
-In the completed **December 3, 2026** cohort, **18 of 20 price winners changed** when ranked by SOL left in curve. **18 of 20 remained** when checked against native Solana price. Price appreciation alone cannot support a claim about reserve leadership.
+In the completed **December 6, 2026** cohort, **20 of 20 price winners changed** when ranked by SOL left in curve. **17 of 20 remained** when checked against native Solana price. Price appreciation alone cannot support a claim about reserve leadership.
 
-[Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 3 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-03.json)
+[Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 6 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-06.json)
 
 [Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html). The championship trust-chain changes are deployed; critical production assets were compared byte-for-byte with the promoted commit.
 
@@ -12,13 +12,15 @@ In the completed **December 3, 2026** cohort, **18 of 20 price winners changed**
 
 ## Try the editorial correction
 
-Dec 3 → Check this leaderboard → SOL in curve → Solana check → Why. Inspect q/acc pool `HTYgQdFZFLC8eDW4GR8EDH2qreLii1RxTbeverFR2ean`: price #11, native price #13, native reserve #102, 8.212 SOL left at 30 seconds. Copy the supported claim or download Winner Audit. Both retain full pool identity, date, horizon, rank populations, caveat and exact evidence URL.
+Dec 6 → Check this leaderboard → SOL in curve → Solana check → Why. Inspect BUFFVAULT pool `AekSakWdLAn3KCovxPU44J1pN2zubYNkWV2xAmzvNQUL`: price #13, native price #19, native reserve #99, 8.498 SOL left at 30 seconds. Copy the supported claim or download Winner Audit. Both retain full pool identity, date, horizon, rank populations, caveat and exact evidence URL.
 
-Scope: **140 selected; 13 graduated by 30 seconds; 127 ungraduated; 122 with usable market-price comparisons**. Board positions and Top 20 overlaps use the 122-pool common sample. Native SOL and native price ranks use all 127 ungraduated pools. Counts are derived for each audit. Later horizons condition on pools still ungraduated.
+Scope: **140 selected; 14 graduated by 30 seconds; 126 ungraduated; 120 with usable market-price comparisons**. Board positions and Top 20 overlaps use the 120-pool common sample. Native SOL and native price ranks use all 126 ungraduated pools. Counts derive from each audit and horizon.
 
-![Current local ranking reveal](docs/screenshots/ranking-reveal.jpg)
+The previous Dec 3 audit remains available in history with its own **18/20 changed and 18/20 price agreement**, 127 ungraduated and 122 market-observable launches. No historical observations were replaced.
 
-![Current local proof entry point](docs/screenshots/proof.jpg)
+![Dec 6 live ranking reveal](docs/screenshots/dec6-ranking-reveal.jpg)
+
+![Dec 6 live mobile proof](docs/screenshots/dec6-proof-mobile.jpg)
 
 ## Run locally
 
@@ -48,6 +50,14 @@ The live `/proof.html` follows population → exact launch → normalized measur
 
 Public artifacts permit downstream arithmetic reproduction. Original RPC checkpoints and paid API responses are not shipped; complete historical source-to-state replay remains unavailable publicly. Hashes are integrity references, not proof of empirical truth. Method and authorized reruns avoid assuming permission to redistribute reusable paid datasets.
 
+For an independent check using Python's exact fractions and no project metric imports:
+
+```sh
+python src/verify-normalized-audit.py 2026-12-06
+```
+
+This recomputes population counts, both Top 20 overlaps and same/different-setup native inversion counts at all three horizons from the committed normalized states. It does not reauthenticate original source responses.
+
 Historical Pump evidence exists locally. Its validation card is withheld from the judged product pending public derivation and rights review. No replacement cohort was acquired.
 
 ## Method and limits
@@ -61,7 +71,9 @@ The focused advantage over a price-only dashboard is an identified replacement s
 
 ## Publication and build chronology
 
-Dated Dec 2 and Dec 3 audits remain separate from the immutable November 28–30 benchmark. GitHub accepted the repaired Living Audit workflow and created its refresh job. Scheduling remains guarded; unattended daily publication has **not** been demonstrated. The authorized Dec 6 validation attempt stopped before acquisition because the workflow had no COINGECKO_API_KEY; SOLANA_RPC_URL was also empty. No seal or publication occurred. Repository credentials must be configured by the owner before another genuine validation.
+The default is the completed Dec 6 audit; Dec 2, Dec 3 and the November 28–30 benchmark remain immutable history. A [genuine manually dispatched run](https://github.com/chizzydev/leaderboard-autopsy/actions/runs/47789899191) completed acquisition of all 140 pools, evidence sealing, analysis, outcome-blind publication and [exact-publication CI](https://github.com/chizzydev/leaderboard-autopsy/actions/runs/47807414885). It published commit `22031203051a635ea694d34dd09e200bbf3317ce`. Independent exact-fraction calculations reproduce the normalized-state overlaps and inversion counts at 30, 60 and 120 seconds.
+
+**Daily scheduling remains disabled.** One successful manual run establishes the executed pipeline; it is not evidence of unattended daily reliability. The earlier missing-credential blocker is resolved. No further acquisition is required to view or verify the published result.
 
 Public history begins Dec 4 with imported work; Dec 5 adds completed-audit/robustness work and Dec 7 adds Pump integration. This Dec 7 engineering round repairs populations, attribution, identity transport, evidence access and packaging. Observation dates are not build dates. The owner must substantiate any pre-December components and separate eligible December work before submission; repository history alone does not settle it.
 

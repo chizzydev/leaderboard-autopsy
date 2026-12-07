@@ -821,7 +821,7 @@ export function buildComparison(audit, stage) {
       tone: 'shock',
       kicker: 'PRICE → SOL IN CURVE',
       headline: `${20 - overlap} of 20 winners changed`,
-      detail: `Only ${overlap} of the original price Top 20 is still in the Top 20 when the same market-observable, ungraduated sample at 30 seconds is ranked by the SOL still in their launch curves.`,
+      detail: `Of the original price Top 20, ${overlap} remain in the Top 20 when the same market-observable, ungraduated sample at 30 seconds is ranked by the SOL still in their launch curves.`,
       overlap,
       changed: 20 - overlap,
       nextAction: stage === 'capital-autopsy' ? 'capital' : 'chain',
