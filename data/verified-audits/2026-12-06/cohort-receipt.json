@@ -1,0 +1,50 @@
+{
+  "version": "LeaderboardAutopsy-E6B-Fresh-Cohort-v1.0.0",
+  "outcome": "PASS",
+  "started_at": "2026-12-07T09:26:20.809Z",
+  "finished_at": "2026-12-07T09:28:48.943Z",
+  "parent_protocol_lock_sha256": "5BAAEA5DF1FD562369F0CE284DD6109A64B0030CFAB96478F91ED0D5D6263CE7",
+  "implementation_annex_lock_sha256": "D298B2992FDE905E86D0F51582A8742AFE87B016DD4633C6C245B53062F66D3C",
+  "cohort_lock_sha256": "5C6EBF605A2AE630686CFB7D5AC99586159E5B8500178A6226CCF57D0ABB49FF",
+  "backup_activated": false,
+  "counts": {
+    "static_selected_total": 140,
+    "minimum_static_selected": 140,
+    "preferred_static_selected": 140,
+    "max_single_date_share": 1,
+    "coingecko_requests": 87,
+    "coingecko_retries": 0,
+    "coingecko_errors": 0,
+    "rpc_calls": 306,
+    "rpc_http_status_retries": 0,
+    "rpc_transport_retries": 0,
+    "rpc_operation_retries": 0
+  },
+  "per_date": [
+    {
+      "date": "2026-12-06",
+      "exact_date_pool_count": 1655,
+      "wsol_candidate_count": 1611,
+      "considered_count": 219,
+      "static_selected_count": 140,
+      "target": 140
+    }
+  ],
+  "effect_blind_guards": {
+    "coingecko_raw_pages_persisted": false,
+    "coingecko_effect_fields_persisted": false,
+    "trades_fetched": false,
+    "historical_transactions_fetched": false,
+    "return_computed": false,
+    "volume_used": false,
+    "fdv_used": false,
+    "reserve_usd_used": false,
+    "rank_computed": false
+  },
+  "inference_lock": {
+    "holdout_effect_data_seen": false,
+    "championship_hypothesis_tested": false,
+    "rank_inversion_claim_authorized": false,
+    "lt_r7_authorized": false
+  }
+}

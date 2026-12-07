@@ -1,6 +1,6 @@
 {
   "schema_version": "leaderboard-autopsy.audit-index.v1",
-  "default_audit_id": "latest-audit-2026-12-03",
+  "default_audit_id": "latest-audit-2026-12-06",
   "reference_benchmark": {
     "audit_id": "sealed-benchmark-2026-11-28_30",
     "market_to_capital_changed_count": 19,
@@ -8,18 +8,29 @@
   },
   "history": {
     "method_version": "meteora-dbc-wsol-e6b-v1",
-    "latest_verified_date_utc": "2026-12-03",
-    "verified_audit_count": 2
+    "latest_verified_date_utc": "2026-12-06",
+    "verified_audit_count": 3
   },
   "audits": [
     {
-      "audit_id": "latest-audit-2026-12-03",
+      "audit_id": "latest-audit-2026-12-06",
       "kind": "latest_audit",
       "status": "FRESH",
       "label": "Latest Audit",
+      "date_label": "Dec 6, 2026",
+      "audit_date_utc": "2026-12-06",
+      "short_note": "140 launches · new completed day",
+      "audit_url": "./audits/audit-2026-12-06.json",
+      "catalog_url": "./catalog/token-metadata-2026-12-06.json"
+    },
+    {
+      "audit_id": "latest-audit-2026-12-03",
+      "kind": "verified_audit",
+      "status": "VERIFIED",
+      "label": "Verified Audit",
       "date_label": "Dec 3, 2026",
       "audit_date_utc": "2026-12-03",
-      "short_note": "140 launches · new completed day",
+      "short_note": "140 launches · verified completed day",
       "audit_url": "./audits/audit-2026-12-03.json",
       "catalog_url": "./catalog/token-metadata-2026-12-03.json"
     },
@@ -47,9 +58,9 @@
   ],
   "continuity": {
     "sealed_benchmark_sha256": "70FA47D6C1D190F189D55E019171AF7C26DD233733255948F70F65FA8C80F7B5",
-    "latest_candidate_sha256": "89723B9C28210CFEEA105398EEE118E027A60DDEA14BE67ED3DB87EF32E7800C",
-    "latest_cohort_lock_sha256": "AD79FA3605428E9759A5DD9BDB63F596F21AC9804AAE0755223245A5E9499472",
-    "latest_evidence_lock_sha256": "E0F4C0CC50DC1F1034748B6CE24F92284B09100979AA2958449645B4B975E83F",
-    "latest_result_lock_sha256": "CAD7BE9B707F13F21BCC982558FB80C02E2AA030468B010C20EC3CE62B7DADAB"
+    "latest_candidate_sha256": "C09281121A59B6475B13B60F9E37C175AAC039FF54F81DB70537C99DC32BC814",
+    "latest_cohort_lock_sha256": "5C6EBF605A2AE630686CFB7D5AC99586159E5B8500178A6226CCF57D0ABB49FF",
+    "latest_evidence_lock_sha256": "7FDC31E02EAD8EB06CF47B408E4C692841DAB281327A90CD08B1075225D562D0",
+    "latest_result_lock_sha256": "8B3E5DA38E3BB5B3208FB2661A13C7F10766B661330AF1C494DD10FD40C5792D"
   }
 }
