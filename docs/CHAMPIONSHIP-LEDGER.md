@@ -102,3 +102,11 @@ Accepted production/documentation baseline: `ff28922bf5cd34882159e372cab968139b1
 | Final-form verification / remote boundary | Candidate is local. An authorized promotion must check exact production bytes, signed-out evidence URLs and final recording/submission artifacts. Prior deployment receipts establish the baseline only. |
 
 The competitive gain is a complete publication handoff, not a stronger scientific claim. Actual analyst/writer use, full upstream authenticity and the final eligible field remain unproven. Verification details and hostile-judge assessment are recorded in the candidate report.
+
+### Candidate verification receipt
+
+Local product commit `6da707eb9bd80e109ece0f2c256a266637ae2123`. Targeted publication/share tests: 17/17; full CI: 154/154 and every verification stage. A clean local clone ran the README's `npm ci --ignore-scripts` and `npm run ci`, passed 154/154 and rebuilt without tracked changes, on Node 24.13.0. Independent Python 3.12.10 Fraction verification reproduced Dec 6 at all three horizons. No data/fixture/vendor/public-audit/catalog/workflow difference from `ff28922`.
+
+Actual browser checks include desktop, effective 390×844 main/proof/Winner Audit/evidence dialog, repeated resolved historical switching and proof links, local clipboard paste, downloaded SVG rendering/bounds, cold HTTP 503, recovery, explicitly labeled verified-cache fallback, fresh-origin failed switch retaining the last audit, failed proof inventory and rejected pool identity. The local failure harness did not touch production. The candidate report records exact scope and limitations. Product Origin console sample had no app errors; an unrelated extension connection error was observed. No exhaustive accessibility certification or new Node 22 run is claimed.
+
+Championship estimate: **top-three contender, medium-low confidence**. A useful publication task is now demonstrable; first-place superiority and real writer demand remain unproved. Completion condition A is met by material progress toward the top-three case. Broad new features are less useful than an actual task trial on the reviewed candidate. Deployment, final recording, outreach and submission remain outside this campaign.
