@@ -956,3 +956,21 @@ html[data-audit-stage="mechanism"] .replication-note {
 @media(max-width:520px){.hero{padding-top:28px}.hero h1{font-size:42px}.hero-deck{font-size:15px}.hero-result{padding:18px}.result-pair strong{font-size:46px}.publication-check{border-radius:18px}.publication-grid article{padding:16px}.claim-ranks{gap:8px}.claim-ranks span{font-size:10px}.claim-ranks strong{font-size:34px}.publication-actions{align-items:stretch;flex-direction:column}.publication-actions a{padding:10px 0}.day-comparison th,.day-comparison td{font-size:10px;padding:9px 3px}.winner-audit-rank-story{grid-template-columns:1fr 1fr;gap:8px}.winner-audit-rank-story aside{grid-column:1/-1}.winner-audit-context{grid-template-columns:1fr}.winner-audit-brand-row{gap:10px}.winner-audit-token h2{font-size:34px}}
 
 .editorial-consequence{max-width:65ch;font-size:17px;line-height:1.5;font-weight:600;color:#285740}
+
+/* Keep the two-measurement comparison together on the first mobile screen. */
+@media(max-width:520px){
+  .hero{gap:14px;padding-top:22px}
+  .hero-copy{display:contents}
+  .hero-copy>.eyebrow{order:0;margin:0;font-size:10px}
+  .hero-copy h1{order:1;font-size:38px}
+  .hero-result{order:2;padding:16px}
+  .hero-copy .hero-deck{order:3;margin:0;font-size:14px}
+  .hero-copy .hero-actions{order:4;margin:0;gap:12px}
+  .hero-copy>p:last-child{order:5;margin:0}
+  .hero-copy .user-job,.hero-copy #editorial-consequence{display:none}
+  .result-pair{padding:10px 0;gap:16px}
+  .result-pair strong{font-size:44px}
+  .result-pair p{font-size:12px}
+  .result-meaning{margin:10px 0;font-size:13px}
+  #result-sample{font-size:10px}
+}

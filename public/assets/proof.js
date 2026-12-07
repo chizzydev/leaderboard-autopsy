@@ -15,7 +15,7 @@ async function read(url){
 }
 async function show(){
  const request=++generation;
- for(const id of ['population','identity','state','claim','result','normalized-state'])$(id).replaceChildren();
+ for(const id of ['population','identity','state','claim','observation','result','normalized-state'])$(id).replaceChildren();
  $('normalized-csv').removeAttribute('href');
  $('json').removeAttribute('href');$('catalog').removeAttribute('href');
  try {
@@ -27,6 +27,8 @@ async function show(){
   const pool=requestedPool ?? a.hero_cases?.demotion?.pool_address ?? a.leaderboards.market_top20[0];
   if(!a.rows.some(row=>row.pool_address===pool))throw Error('Requested launch is absent from this audit');
   const card=buildWinnerAudit(a,c,pool,entry);
+  $('observation').textContent=card.observationNote;
+  $('observation').classList.toggle('observation-warning',card.observationDivergent);
   const row=a.rows.find(r=>r.pool_address===pool);
   $('normalized-state').textContent=`Pool: ${pool}\nCoinGecko execution return (fraction): ${row.market_return ?? 'unavailable'}\nNative price return (fraction): ${row.chain_return ?? 'unavailable'}\nSOL left: ${row.retained_sol ?? 'unavailable'}\nPercent display = return × 100. SOL display is rounded; ranks use exact values.`;
   const hasCsv=['2026-12-03','2026-12-06'].includes(entry.audit_date_utc);
@@ -40,6 +42,6 @@ async function show(){
   const overlap=(x,y)=>x.filter(p=>new Set(y).has(p)).length;
   $('result').textContent=`${20-overlap(a.leaderboards.market_top20,a.leaderboards.capital_top20)} of 20 price winners change; ${overlap(a.leaderboards.market_top20,a.leaderboards.chain_top20)} of 20 remain on the native price list. Calculated here from the linked artifact, without embedded headline constants.`;
   $('status').textContent='Loaded dated derived research. Original source replay boundary is explained below.';
- }catch(error){if(request!==generation)return;for(const id of ['population','identity','state','claim','result','normalized-state'])$(id).replaceChildren();$('normalized-csv').removeAttribute('href');$('json').removeAttribute('href');$('catalog').removeAttribute('href');$('status').textContent='Evidence could not be loaded or verified. The requested launch may be absent from this audit. Retry the audit selector or return to the main app; no result is inferred from a failed request.';}
+ }catch(error){if(request!==generation)return;for(const id of ['population','identity','state','claim','observation','result','normalized-state'])$(id).replaceChildren();$('normalized-csv').removeAttribute('href');$('json').removeAttribute('href');$('catalog').removeAttribute('href');$('status').textContent='Evidence could not be loaded or verified. The requested launch may be absent from this audit. Retry the audit selector or return to the main app; no result is inferred from a failed request.';}
 }
 try{const index=await read('./audits/index.json');entries=index.audits;for(const e of entries){const o=document.createElement('option');o.value=e.audit_id;o.textContent=e.date_label;$('audit').append(o);}const requested=new URLSearchParams(location.search).get('audit');$('audit').value=entries.some(e=>e.audit_id===requested)?requested:index.default_audit_id;$('audit').addEventListener('change',()=>{requestedPool=null;const url=new URL(location.href);url.searchParams.set('audit',$('audit').value);url.searchParams.delete('pool');history.replaceState(null,'',url);show();});await show();}catch{$('status').textContent='Audit inventory unavailable. Return to the main app to use its verified cache fallback.';}

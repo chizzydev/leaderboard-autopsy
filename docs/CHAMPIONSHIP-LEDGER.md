@@ -1,5 +1,11 @@
 # Championship engineering ledger — 7 December 2026
 
+## Latest championship gate
+
+See [CHAMPIONSHIP-GATE.md](CHAMPIONSHIP-GATE.md). Exact candidate `3e0e039` was normally promoted from `ff28922`, passed branch/main CI, matched 12 live resources and was independently identified in Railway deployment metadata. Full Phase A/B/C corpus and current project documents were read together; document instructions were treated as evidence, not authorization. Fresh live competitors and official rules were revisited.
+
+The hostile review found and repaired mobile separation of the 20/20 versus 17/20 signature, loss of observation warnings in selected-launch proof, and friction in copied claims' exact-launch proof handoff. Follow-up targeted tests: 18/18; full local CI: 155/155. Frozen scientific/data/worker/workflow files unchanged. Current comparison explicitly upgrades halflife from advertised breadth to observed populated live behavior and adds the direct SnarkBytes editorial collision. Product freeze is justified only after the verified follow-up is live; first-place superiority, adoption and open owner/submission gates are not claimed. Scheduling stays disabled; no recording, social publishing or submission.
+
 Inputs: full Phase A rules/battlefield (saved judge outputs), Phase B blind audit (untracked supplied report), and final external verdict (Downloads). Phase C supplements A/B; it does not replace them.
 
 Baseline: main at 7dfdcc095bbec40694378e8a2fd09bdcd5fe7c97. Only pre-existing change: untracked Phase B report, preserved. Baseline `npm run ci` exited 0; full output in local baseline-ci.log. No production deployment attestation yet. Local engineering branch: codex/championship-trust-chain.

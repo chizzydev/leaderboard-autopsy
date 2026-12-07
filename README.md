@@ -8,7 +8,7 @@ In the completed **December 6, 2026** cohort, **none of the price Top 20 remaine
 
 [Try production](https://leaderboard-autopsy-production.up.railway.app/) · [Public repository](https://github.com/chizzydev/leaderboard-autopsy) · [Exact Dec 6 evidence](https://leaderboard-autopsy-production.up.railway.app/audits/audit-2026-12-06.json)
 
-[Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html?audit=latest-audit-2026-12-06). Production/documentation baseline: `ff28922bf5cd34882159e372cab968139b171884`. The publication Claim Check and screenshots below describe the **local championship candidate**, which has not been pushed or deployed in this round. Run it locally to inspect those improvements.
+[Inspect the worked proof](https://leaderboard-autopsy-production.up.railway.app/proof.html?audit=latest-audit-2026-12-06). The championship candidate `3e0e039` was promoted normally on December 7 and verified against 12 critical production resources. [Championship gate](docs/CHAMPIONSHIP-GATE.md) records the hostile review and subsequent focused improvements; final delivery receipts identify the exact released revision.
 
 **Demo video:** not recorded or published. This remains a submission requirement. [Prepared 2:45 path](docs/DEMO-PATH.md).
 
@@ -16,7 +16,7 @@ In the completed **December 6, 2026** cohort, **none of the price Top 20 remaine
 
 The inference to check: “A top price winner, so it must also be a reserve leader.” This is an illustrative risk, not an allegation about a publisher.
 
-In the candidate, **Check a claim → choose any price Top 20 launch → compare three measurements → copy sentence + evidence**. BUFFVAULT pool `AekSakWdLAn3KCovxPU44J1pN2zubYNkWV2xAmzvNQUL` provides a concrete example:
+**Check a claim → choose any price Top 20 launch → compare three measurements → copy sentence + evidence**. BUFFVAULT pool `AekSakWdLAn3KCovxPU44J1pN2zubYNkWV2xAmzvNQUL` provides a concrete example:
 
 | CoinGecko price rank | Solana price rank | SOL-left rank |
 |---|---|---|
@@ -24,17 +24,19 @@ In the candidate, **Check a claim → choose any price Top 20 launch → compare
 
 The sentence: **“In the Dec 6, 2026 audit, BUFFVAULT ranked #13 by CoinGecko price change, but #99 by SOL left in its Meteora curve after 30 seconds.”**
 
-Copied text adds identity, date, rank populations, source URL and caveat. Winner Audit carries the same measurements into a standalone SVG. The candidate's proof link opens that exact launch. The four-stage **Price → SOL in curve → Solana check → Why** investigation remains available.
+Copied text adds identity, date, rank populations, the exact-launch proof link, source URL and caveat. Observation warnings follow the claim into proof and export. Winner Audit carries the same measurements into a standalone SVG. The proof link opens that exact launch. The four-stage **Price → SOL in curve → Solana check → Why** investigation remains available.
 
 Scope: **140 selected; 14 graduated by 30 seconds; 126 ungraduated; 120 with usable market-price comparisons**. Board positions and Top 20 overlaps use the 120-pool common sample. Native SOL and native price ranks use all 126 ungraduated pools. Counts derive from each audit and horizon.
 
-**Same locked method, separate completed days.** Dec 2: 19/20 leave the reserve Top 20, 19/20 stay in the native price Top 20 (121 compared). Dec 3: 18/20 leave, 18/20 stay (122 compared). Dec 6: 20/20 leave, 17/20 stay (120 compared). Each day selected 140 launches and excludes its own graduated/unobservable pools. The candidate exposes this in one collapsed comparison. No pooled trend or whole-market estimate is claimed; earlier audits and the benchmark remain available.
+**Same locked method, separate completed days.** Dec 2: 19/20 leave the reserve Top 20, 19/20 stay in the native price Top 20 (121 compared). Dec 3: 18/20 leave, 18/20 stay (122 compared). Dec 6: 20/20 leave, 17/20 stay (120 compared). Each day selected 140 launches and excludes its own graduated/unobservable pools. The app exposes this in one collapsed comparison. No pooled trend or whole-market estimate is claimed; earlier audits and the benchmark remain available.
 
-![Local candidate: result-led opening](docs/screenshots/championship-opening.jpg)
+![Result-led opening](docs/screenshots/championship-opening.jpg)
 
-![Local candidate: Claim Check and supported sentence](docs/screenshots/championship-claim-check.jpg)
+![Claim Check and supported sentence](docs/screenshots/championship-claim-check.jpg)
 
 ![Actual downloaded SVG rendered in the browser](docs/screenshots/championship-export.jpg)
+
+![390px opening: both comparisons visible together](docs/screenshots/championship-mobile-opening.png)
 
 [Inspect the exported SVG itself](docs/exports/buffvault-2026-12-06.svg). This is a dated research figure, not a reusable market-data feed.
 
@@ -91,8 +93,8 @@ The default is the completed Dec 6 audit; Dec 2, Dec 3 and the November 28–30 
 
 **Daily scheduling remains disabled.** One successful manual run establishes the executed pipeline; it is not evidence of unattended daily reliability. The earlier missing-credential blocker is resolved. No further acquisition is required to view or verify the published result.
 
-Public history begins Dec 4 with substantial imported work. Dec 5 records completed-audit/robustness changes; Dec 7 records trust-chain improvements and the genuine Dec 6 publication. The current local candidate adds the publication workflow and presentation changes. Historical Pump work remains withheld from the judged product. Observation dates are not build dates. [The chronology worksheet](docs/BUILD-CHRONOLOGY-WORKSHEET.md) separates dated commits from exact owner evidence still needed to substantiate pre-existing components and eligible December work.
+Public history begins Dec 4 with substantial imported work. Dec 5 records completed-audit/robustness changes; Dec 7 records trust-chain improvements and the genuine Dec 6 publication. The December 7 championship work adds the publication workflow, selected-launch proof, standalone export and mobile comparison hierarchy. Historical Pump work remains withheld from the judged product. Observation dates are not build dates. [The chronology worksheet](docs/BUILD-CHRONOLOGY-WORKSHEET.md) separates dated commits from exact owner evidence still needed to substantiate pre-existing components and eligible December work.
 
-Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post; rights/grant review; final deployed revision and signed-out link verification. Earlier baseline changes were pushed normally and Railway deployed; this campaign's candidate is local. No submission, social post, final recording or schedule activation was performed.
+Outstanding submission steps: public video below three minutes; owner eligibility, registration, one-track and final-form checks; required build-in-public post; rights/grant review; final deployed revision and signed-out link verification. The championship candidate was pushed normally and Railway deployed it; delivery is checked against the promoted commit. No submission, social post, final recording or schedule activation was performed.
 
 [Engineering history](docs/ENGINEERING-HISTORY.md) · [A–C ledger](docs/CHAMPIONSHIP-LEDGER.md)

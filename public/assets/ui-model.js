@@ -267,7 +267,8 @@ function autopsySummary(context) {
 function supportedClaim(audit, context) {
   const scope = auditScopePhrase(audit);
   const caution=context.observationDivergent?'Market-vs-chain observation flag: interpret this comparison with extra caution. ':'';
-  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change. Pool: ${context.poolAddress}. ${populationScope(audit).label} ${caution}SOL in curve is a reserve stock, not demand or profit; not a trading signal. Evidence: ${evidenceUrl(audit)}. Powered by CoinGecko API: https://www.coingecko.com/en/api/. Native state: Solana + Meteora.`;
+  const launchProof = `https://leaderboard-autopsy-production.up.railway.app/${proofUrl(audit, context.poolAddress).slice(2)}`;
+  return `In ${scope}, ${context.symbol} ranked ${rankLabel(context.marketRank)} by CoinGecko price change, ${rankLabel(context.capitalRank)} by SOL in its Meteora launch curve after 30 seconds, and ${rankLabel(context.chainRank)} by Solana-native price change. Pool: ${context.poolAddress}. ${populationScope(audit).label} ${caution}SOL in curve is a reserve stock, not demand or profit; not a trading signal. Verify this launch: ${launchProof}. Evidence: ${evidenceUrl(audit)}. Powered by CoinGecko API: https://www.coingecko.com/en/api/. Native state: Solana + Meteora.`;
 }
 
 export function buildTokenAutopsy(audit, catalog, poolAddress) {

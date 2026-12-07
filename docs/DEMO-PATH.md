@@ -14,4 +14,4 @@ Not recorded or published. Record the checked, deployed candidate only after aut
 
 Omit Pump. No causal, demand, profit or prediction claims. Do not imply a real publisher was caught making this inference.
 
-This path describes the local championship candidate. The production baseline remains `ff28922` until an authorized promotion. Record only after the reviewed candidate is deployed and byte-checked. Do not freeze product work to match this script. Public video below three minutes remains an open requirement.
+The championship candidate `3e0e039` is deployed and byte-checked. The follow-up gate improves mobile visibility and preserves observation warnings through the proof handoff. Record only after the reviewed candidate is deployed and byte-checked. Do not freeze product work to match this script. Public video below three minutes remains an open requirement.

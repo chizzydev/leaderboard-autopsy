@@ -20,6 +20,10 @@ for(const entry of index.audits){
       assert.equal(url.searchParams.get('audit'),a.audit_id);
       assert.equal(url.searchParams.get('pool'),pool);
       assert.ok(check.launch.supportedClaim.includes(pool));
+      const transportedProof = check.launch.supportedClaim.match(/Verify this launch: (https:\/\/\S+)\. Evidence:/)?.[1];
+      const transportedUrl = new URL(transportedProof);
+      assert.equal(transportedUrl.searchParams.get('audit'), a.audit_id);
+      assert.equal(transportedUrl.searchParams.get('pool'), pool);
       assert.ok(check.launch.supportedClaim.includes(`all ${check.population.active} ungraduated`));
       assert.equal(check.launch.supportedClaim.includes('observation flag:'),Boolean(row.observation_divergent));
       const card=buildWinnerAudit(a,c,pool,entry),svg=winnerAuditSvg(card);

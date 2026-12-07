@@ -1,3 +1,5 @@
+> Historical candidate report. Candidate `3e0e039` was subsequently promoted and verified live on December 7. See [the fresh championship gate](CHAMPIONSHIP-GATE.md) for the current hostile review, changes and remaining limits.
+
 # Championship candidate — December 7, 2026
 
 Production/documentation baseline: `ff28922bf5cd34882159e372cab968139b171884`. This report describes the local candidate. No push, deployment, acquisition, schedule activation, final recording, social post or submission took place in this campaign.
