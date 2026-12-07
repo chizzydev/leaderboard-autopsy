@@ -127,6 +127,9 @@ test('older valid backfill becomes history without stealing Latest or latest con
     result_lock_sha256: 'C'.repeat(64),
   };
   const newerIndex = structuredClone(currentIndex);
+  // This scenario explicitly models Dec 3 as Latest. Later real publications
+  // must not silently change the test's starting condition.
+  newerIndex.audits = newerIndex.audits.filter((entry) => entry.kind === 'sealed_benchmark');
   newerIndex.default_audit_id = newerCandidate.audit_id;
   newerIndex.audits.unshift({
     audit_id: newerCandidate.audit_id,
