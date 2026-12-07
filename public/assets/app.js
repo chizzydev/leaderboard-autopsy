@@ -1119,6 +1119,7 @@ function updateAuditContext() {
   const changed = 20 - state.audit.leaderboards.market_top20.filter(pool => state.audit.leaderboards.capital_top20.includes(pool)).length;
   document.querySelector('#editorial-consequence').textContent = `${changed} of 20 price winners changed at 30 seconds. Before writing “it rose fastest, so it held the most SOL,” check the reserve ranking and publish the scoped claim instead.`;
   document.querySelector('#proof-entry').href = `./proof.html?audit=${encodeURIComponent(state.audit.audit_id)}`;
+  document.querySelector('#evidence-dialog a[href^="./proof.html"]').href = document.querySelector('#proof-entry').href;
   els.heroNoteLabel.textContent = ctx.noteLabel;
   els.heroNoteStrong.textContent = ctx.noteStrong;
   els.heroNoteText.textContent = ctx.noteText;
