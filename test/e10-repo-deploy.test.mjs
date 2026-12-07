@@ -6,7 +6,7 @@ test('E10 keeps local secrets out of git', async()=> {
   const x=await readFile('.gitignore','utf8');
   assert.match(x,/^\.env$/m); assert.match(x,/^\.env\.\*$/m);
 });
-test('E10 CI uses locked install and championship check', async()=> {
+test('E10 CI uses locked install and repository checks', async()=> {
   const x=await readFile('.github/workflows/ci.yml','utf8');
   assert.match(x,/npm ci/); assert.match(x,/npm run ci/);
 });

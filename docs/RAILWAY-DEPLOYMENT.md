@@ -1,4 +1,4 @@
-# Railway deployment — E10R
+# Railway deployment
 
 Leaderboard Autopsy is deployed as a small Node web service on Railway.
 
@@ -29,4 +29,4 @@ In the Railway service:
 5. Generate a public domain under **Networking**.
 6. Do not add `COINGECKO_API_KEY`, `SOLANA_RPC_URL`, or a Helius key to this service.
 
-The GitHub Actions workflow remains the authoritative pre-deploy CI gate.
+Run `npm run ci` before promotion and check the GitHub Actions CI result for the deployed commit.
